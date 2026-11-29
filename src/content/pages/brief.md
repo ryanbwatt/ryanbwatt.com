@@ -6,7 +6,8 @@ description: Ryan Watt's daily enterprise AI news brief, played as a five-minute
 
 I get a brief on enterprise AI every morning, and I was skimming it rather than
 learning from it. So the run that writes the brief also writes a short quiz
-from it, and the quiz lives on my phone's Home Screen.
+from it, and the quiz lives on my phone's Home Screen. It's at
+[brief-game.pages.dev](https://brief-game.pages.dev).
 
 **A round.** Six to eight questions, each built from a news item or job posting
 in that day's brief: true or false, who did it, a number to guess, and what it
