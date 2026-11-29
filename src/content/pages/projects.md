@@ -42,3 +42,6 @@ avatars.
 buying at the top of the art and luxury markets, what they paid, and what it
 says about how wealthy families protect and grow capital. It runs on a
 Perplexity Computer automation.
+
+**[Brief](/brief).** My daily enterprise AI news brief, turned into a
+five-minute quiz on my phone. Questions I miss come back for review.
