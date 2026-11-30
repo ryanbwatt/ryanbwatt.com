@@ -334,3 +334,34 @@ timeline and its script are gone; years are plain text in each role.
 the point. The timeline's hover is lost; bring it back by reverting this
 decision's commit, not by adding new type sizes.
 
+## 17. Clinton Hill is an app behind a password, not a page
+
+**Context.** I'm looking for a two-bedroom in Clinton Hill and wanted one
+list of what's on StreetEasy, Zillow, Craigslist, RentHop and Corcoran,
+scored against what I care about, with an email when something new fits. A
+couple of other people use it too.
+
+**Decision.** `/clinton-hill` is an app page like `/admin`: Pages Functions
+in `functions/clinton-hill/`, logic in `rentals/`, its own inline styles and
+one inline script. It is unlisted: not in the nav, the sitemap or Projects,
+and every response says `noindex`. A shared password (the slug, held in
+`CH_PASSWORD` so it can change without a deploy) sets a signed 30-day cookie.
+Listings live in their own D1 database, `clinton-hill`, never in this
+repository, which is public. A Claude scheduled run collects listings each
+morning and posts them to `/clinton-hill/api/ingest`; the same request sends
+one digest to confirmed subscribers, through Resend from
+`listings@ryanwatt.ca`, when something new matches the shared defaults.
+
+**Consequence.** The password is a speed bump, not security: anyone who
+knows the URL knows it. That is the intended level, since nothing behind it
+is secret beyond listings that are public anyway. What it costs:
+
+- A second script on the site, inline on this page only, and a third-party
+  sender (Resend) with DNS records on `ryanwatt.ca`.
+- Anyone with the password can change the defaults the email uses. They can't
+  make it send on days with nothing new: that rule is in code, not settings.
+- Private anchors (a home address for the distance score) are entered on the
+  page and stored in D1, not committed.
+- Collection depends on what the sites let a scheduled run read. A failed
+  source is reported, never treated as "nothing listed", so it can't mark
+  listings off market.
