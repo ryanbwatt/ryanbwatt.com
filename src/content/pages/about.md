@@ -8,7 +8,8 @@ description: Ryan Watt is the technical owner of AI adoption for enterprise cust
 
 I'm the technical owner of AI adoption for enterprise customers at
 [Kaltura](https://corp.kaltura.com). I studied psychology and art history at
-Columbia, where I rowed Division I.
+Columbia, where I rowed Division I. I spend most of my free time running or
+looking at art.
 
 [ryanbwatt@gmail.com](mailto:ryanbwatt@gmail.com),
 [LinkedIn](https://www.linkedin.com/in/ryanwattny/),
