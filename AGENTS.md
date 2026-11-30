@@ -170,7 +170,7 @@ and tests are in `scripts/ledger.js` and `scripts/ledger.test.mjs`.
 | --- | --- |
 | `npm run dev` | Dev server on :4321 |
 | `npm run verify` | Type check, tests, then production build |
-| `npm test` | Tests for the visit logging in `analytics/` and the ledger sync |
+| `npm test` | Tests for the visit logging in `analytics/`, the ledger sync and `rentals/` |
 | `npm run ledger -- <log>` | Copy public rows of the time log into `/workflows` |
 | `npm run build` | Static build to `dist/` |
 
@@ -204,6 +204,26 @@ with tests (`npm test`). Rules:
   hosting networks (`CLOUD_ASNS` in `analytics/report.js`) and one-hit homepage
   visits with no referrer or tag. It is computed at read time, so changing the
   list re-counts history and `log.js` is untouched.
+
+## Clinton Hill rental search
+
+`/clinton-hill` is an unlisted app page, like `/admin` (decision 17). It is
+not a site page and doesn't follow the page rules above: own inline styles,
+one inline script, a full-width table. Nothing for it goes in `public/`,
+`src/`, the nav or the sitemap.
+
+- `functions/clinton-hill/index.js` is the password gate and the page;
+  `functions/clinton-hill/api/[[path]].js` routes the API.
+- `rentals/` holds the logic, tested in `rentals/rentals.test.mjs`.
+  `match.js` is shared by the page, the API and the email, and must stay free
+  of DOM and Workers APIs; everything in it lives inside `makeMatcher()` so it
+  can be sent to the browser as text.
+- Data lives in the D1 database `clinton-hill` (binding `CH_DB`), never in
+  the repository. `rentals/schema.sql` and `SCHEMA` in `rentals/db.js` must
+  stay identical (a test checks); add columns, don't change them.
+- Secrets: `CH_PASSWORD`, `CH_COOKIE_SECRET`, `CH_INGEST_TOKEN`,
+  `RESEND_API_KEY`. Without the first two and the binding, nothing is served.
+- Never commit a listing, a subscriber or a private address.
 
 ## Deployment
 

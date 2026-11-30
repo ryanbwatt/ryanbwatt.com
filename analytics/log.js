@@ -113,7 +113,8 @@ export function pathOf(url) {
 }
 
 // Only successful page views by GET. Not assets, not prefetches, not the
-// admin page itself.
+// admin page itself, and not the Clinton Hill page's API (its HTML replies,
+// such as the unsubscribe confirmation, are not page views).
 export function shouldLog(request, response) {
   if (request.method !== "GET") return false;
   if (response.status !== 200) return false;
@@ -121,6 +122,7 @@ export function shouldLog(request, response) {
   if (/prefetch|prerender/i.test(request.headers.get("sec-purpose") || "")) return false;
   const path = new URL(request.url).pathname;
   if (path === "/admin" || path.startsWith("/admin/")) return false;
+  if (path.startsWith("/clinton-hill/api/")) return false;
   return true;
 }
 

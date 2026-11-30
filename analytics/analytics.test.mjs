@@ -50,6 +50,8 @@ test("only successful HTML page views are logged", () => {
   assert.equal(shouldLog(new Request("https://x.test/nope"), missing), false);
   assert.equal(shouldLog(new Request("https://x.test/a.jpg"), image), false);
   assert.equal(shouldLog(new Request("https://x.test/admin"), page), false);
+  assert.equal(shouldLog(new Request("https://x.test/clinton-hill"), page), true);
+  assert.equal(shouldLog(new Request("https://x.test/clinton-hill/api/unsubscribe?t=x"), page), false);
   assert.equal(shouldLog(new Request("https://x.test/about", { method: "POST" }), page), false);
   assert.equal(
     shouldLog(new Request("https://x.test/about", { headers: { "sec-purpose": "prefetch" } }), page),
