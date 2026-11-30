@@ -54,17 +54,6 @@ target KPI by 7.3%. $2.5M+ in new ARR since 2023.
 
 </details>
 
-**[Artsy](https://www.artsy.net).** Account Executive, 2022.
-Brought galleries onto the world's largest online art marketplace, at 300% of target.
-
-<details><summary>More</summary>
-
-Full-cycle sales for small and mid-sized galleries, from prospecting through
-onboarding and customer success. Reported to the VP of Global Sales &
-Partnerships. 300% of artwork supply target and 140% net retention.
-
-</details>
-
 **Kaltura.** Senior Customer Success Manager, Media & Telecom (promoted), 2021–2022.
 Strategic broadcaster and publisher accounts, including O'Reilly Media and Atmosphere TV.
 
