@@ -46,9 +46,9 @@ Frontmatter: `title` (required), `nav` (`false` to publish unlisted), `order`
 (lower sorts first; otherwise alphabetical), `description` (meta only).
 
 Current nav order is explicit, not alphabetical: About (1), Experience (2),
-Favorites (3), Photos (4), Contact (5, hidden), Projects (6), Workflows (7),
-Athletics (8, at `/athletics`), Writing (9, shown since Nov 2026;
-it stays last). About also carries the contact details, below the intro. The
+Favorites (3), Contact (5, hidden), Projects (6), Workflows (7),
+Athletics (8, at `/athletics`), Writing (9), Clinton Hill (10, added in
+`Base.astro`, not a Markdown page), Photos (11, last since Nov 30 2026). About also carries the contact details, below the intro. The
 homepage renders the About page (no intro gate since Nov 2026), with About
 marked current in the nav. The "Ryan Watt" title is plain text, not a link.
 Colophon was removed. Interests was folded into About; Goals was removed.
@@ -207,10 +207,11 @@ with tests (`npm test`). Rules:
 
 ## Clinton Hill rental search
 
-`/clinton-hill` is an unlisted app page, like `/admin` (decision 17). It is
-not a site page and doesn't follow the page rules above: own inline styles,
-one inline script, a full-width table. Nothing for it goes in `public/`,
-`src/`, the nav or the sitemap.
+`/clinton-hill` is an app page behind a password, like `/admin` (decision 17).
+It is not a site page and doesn't follow the page rules above: own inline
+styles, one inline script, a full-width table. Since Nov 30 2026 it has one
+nav link (in `src/layouts/Base.astro`); otherwise nothing for it goes in
+`public/`, `src/` or the sitemap.
 
 - `functions/clinton-hill/index.js` is the password gate and the page;
   `functions/clinton-hill/api/[[path]].js` routes the API.
