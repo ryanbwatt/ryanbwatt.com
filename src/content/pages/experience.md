@@ -10,8 +10,8 @@ AT&T, PwC, General Motors, Thomson Reuters and the United Nations, and earlier
 for J.P. Morgan Chase, Vanguard and NVIDIA. Top Performer three years running,
 with $2.5M+ in new ARR since 2023.
 
-**[Kaltura](https://corp.kaltura.com).** Senior Account Manager, Emerging Markets, 2026–present.
-Technical owner of AI adoption for enterprise accounts including AT&T, PwC, General Motors, Thomson Reuters and the United Nations, from first deployment through renewal.
+**[Kaltura](https://corp.kaltura.com).** Senior Account Manager, Emerging Markets, Sep 2026–present.
+Getting Kaltura's AI agents used inside existing enterprise accounts (AT&T, PwC, General Motors, Thomson Reuters, the United Nations), from first deployment through renewal. Part of the AI Business Development team.
 
 <details><summary>More</summary>
 
@@ -24,8 +24,8 @@ customers.
 
 </details>
 
-**[Revin](https://revin.ai).** Head of Customer Success, 2026.
-Built customer success from zero, AI-first, scaling the CS and Forward Deployed Engineering team from 2 to 8 people as customers grew from 30 to 100+.
+**[Revin](https://revin.ai).** Head of Customer Success, Jan–Sep 2026.
+Built customer success from scratch at an AI revenue copilot for home-services companies. Grew the CS and forward-deployed engineering team from 2 to 8, cut onboarding from 60–100 days to under 2 weeks, and ran the ServiceTitan and Salesforce integrations while revenue grew about 4x.
 
 <details><summary>More</summary>
 
@@ -36,8 +36,8 @@ from 2 to 8 people. Customers went from 30 to 100+ and revenue grew 4x.
 
 </details>
 
-**Kaltura.** Senior Customer Success Manager, Enterprise, 2022–2026.
-AI rollouts for J.P. Morgan Chase, NVIDIA, Vanguard and ADP, and $2.5M+ in new ARR.
+**Kaltura.** Senior Customer Success Manager, Enterprise, 2022–Jan 2026.
+Owned AI rollouts and expansion for global enterprises including J.P. Morgan Chase, Vanguard, NVIDIA and ADP. Ran adoption for J.P. Morgan's internal knowledge platform (350K employees) and brought in $2.5M+ in new ARR. Top Performer three years running.
 
 <details><summary>More</summary>
 
@@ -54,8 +54,8 @@ target KPI by 7.3%. $2.5M+ in new ARR since 2023.
 
 </details>
 
-**Kaltura.** Senior Customer Success Manager, Media & Telecom (promoted), 2021–2022.
-Strategic broadcaster and publisher accounts, including O'Reilly Media and Atmosphere TV.
+**Kaltura.** Senior Customer Success Manager, Media & Telecom, 2021–2022.
+Promoted to run large broadcaster and publisher accounts (O'Reilly Media, Atmosphere TV, MBN). Led a company-wide margin project after Kaltura's July 2021 IPO.
 
 <details><summary>More</summary>
 
@@ -67,7 +67,7 @@ improvement initiative after Kaltura's July 2021 IPO.
 </details>
 
 **Kaltura.** Customer Success Manager, Media & Telecom, 2020–2021.
-Adoption, retention and expansion for 50+ broadcaster and publisher accounts, including ESPN, CBS and PBS.
+Kept 50+ broadcaster and publisher accounts (ESPN, CBS, PBS, The Weather Channel) live and growing on Kaltura's cloud TV platform.
 
 <details><summary>More</summary>
 
