@@ -225,6 +225,53 @@ nav link (in `src/layouts/Base.astro`); otherwise nothing for it goes in
 - Secrets: `CH_PASSWORD`, `CH_COOKIE_SECRET`, `CH_INGEST_TOKEN`,
   `RESEND_API_KEY`. Without the first two and the binding, nothing is served.
 - Never commit a listing, a subscriber or a private address.
+- An unknown location passes the distance filter and scores 0 for it. Ingest
+  fills missing `lat`/`lng` from the US Census geocoder (no key), at most 40
+  addresses a run, and sets `south_of_myrtle` from the point when it's null.
+- The digest goes out only when New listings (max 5), Close calls (new today,
+  missing exactly one rule; max 3) or Price drops (on listings already sent;
+  max 3) has something. The `sent` table keeps a listing to one email per
+  subscriber, and a price drop to one email per new price.
+
+### The daily run
+
+A Claude scheduled task, "Clinton Hill listings", at 06:30
+America/New_York. `CH_INGEST_TOKEN` is in its environment, never in the
+prompt, the repository or a log. The prompt:
+
+```
+Find two-bedroom rentals in Clinton Hill and Fort Greene, Brooklyn, listed on
+StreetEasy, Zillow, Craigslist, RentHop and Corcoran. Try each site once. If a
+site blocks the request (403, a captcha, or no results), report it as
+"failed: <reason>" and move on. No workarounds.
+
+For each listing, read the listing page and record: address, unit, price,
+net_effective, beds, baths, sqft, broker_fee, building_type (brownstone,
+walkup, elevator, new_dev or unknown), floor (a number, garden, basement, top
+or unknown), on_park_ave (true/false), south_of_myrtle (true/false if clear),
+lat and lng if the page shows them, photo_url (the first photo's direct image
+URL, https, or null), light and ceilings (the listing's own words, or null),
+laundry (in_unit, building, none or unknown), dogs (yes, no or unknown),
+contact_name, contact_phone, contact_email, and sources: [{ site, url }]. Merge
+the same apartment found on two sites into one listing with both sources.
+Never guess a value: leave it null or unknown.
+
+POST it as JSON to https://ryanwatt.ca/clinton-hill/api/ingest with header
+"Authorization: Bearer $CH_INGEST_TOKEN":
+{ "run_id": "<now, ISO UTC>", "sources": { "streeteasy": "ok", ... },
+  "listings": [ ... ] }
+
+Reply starting "From Claude – Clinton Hill listings:" with the response
+counts (new, updated, off_market, geocoded, matched_new, close_new,
+price_drops, emailed) and each source's status.
+```
+
+### Sunday check
+
+The web manager reports `/clinton-hill` as Broken unless the latest run
+(`/clinton-hill/api/listings`, `run.id`) is under 26 hours old with at least
+2 of 5 sources `ok`, and at least half of active listings have a location and
+a photo.
 
 ## Deployment
 

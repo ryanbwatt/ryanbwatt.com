@@ -119,6 +119,7 @@ const BODY = `<p id="stale" class="warn" hidden></p>
 <p>Get new matches by email each morning.<br>
 <input type="email" id="email" required aria-label="Email" placeholder="you@example.com"> <button type="submit">Subscribe</button> <span id="subnote" class="note"></span></p>
 </form>
+<p class="note">One email around 6:30 AM when there's something new.</p>
 
 <p id="footer" class="note"></p>
 <noscript><p>This page needs JavaScript.</p></noscript>`;
@@ -256,7 +257,9 @@ function app(M) {
           "<tr>" +
           '<td><input type="checkbox" data-id="' + h(l.id) + '"' + (picked.has(l.id) ? " checked" : "") + ' aria-label="Compare ' + h(label(l)) + '"></td>' +
           "<td>" + s + (marks.length ? "<br>" + h(marks.join(", ")) : "") + "</td>" +
-          '<td class="nowrap">' + h(label(l)) + (l.beds !== null ? "<br>" + h(l.beds + " bd" + (l.baths ? ", " + l.baths + " ba" : "")) : "") + "</td>" +
+          '<td class="nowrap">' +
+          (l.photo_url ? '<img src="' + h(l.photo_url) + '" width="120" alt="" loading="lazy" referrerpolicy="no-referrer" style="display: block; margin-bottom: 4px;">' : "") +
+          h(label(l)) + (l.beds !== null ? "<br>" + h(l.beds + " bd" + (l.baths ? ", " + l.baths + " ba" : "")) : "") + "</td>" +
           '<td class="nowrap">' + rentCell(l) + "</td>" +
           "<td>" + h(M.TYPE_LABEL[l.building_type] || "Unknown") + (l.year_built ? "<br>" + h(l.year_built) : "") + "</td>" +
           "<td>" + h(M.floorLabel(l)) + "</td>" +
