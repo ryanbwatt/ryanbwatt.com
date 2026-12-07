@@ -343,7 +343,9 @@ couple of other people use it too.
 
 **Decision.** `/clinton-hill` is an app page like `/admin`: Pages Functions
 in `functions/clinton-hill/`, logic in `rentals/`, its own inline styles and
-one inline script. It is unlisted: not in the nav, the sitemap or Projects,
+one inline script. Since Dec 2026 those styles follow the Brief app (warm
+paper, cards, serif headings, dark mode), not the site's rules, which are for
+pages, not apps. It is unlisted: not in the nav, the sitemap or Projects,
 and every response says `noindex`. A shared password (the slug, held in
 `CH_PASSWORD` so it can change without a deploy) sets a signed 30-day cookie.
 Listings live in their own D1 database, `clinton-hill`, never in this
