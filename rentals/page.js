@@ -124,7 +124,10 @@ const BODY = `<p id="stale" class="warn" hidden></p>
 <noscript><p>This page needs JavaScript.</p></noscript>`;
 
 export function renderApp() {
-  const script = `const M = ${MATCHER_SOURCE};\n(${app.toString()})(M);`;
+  // Wrangler's bundler (keepNames) wraps functions in __name(fn, "name"); the
+  // helper exists in the Worker but not in the browser, so .toString()'d code
+  // that hits it throws and the page sticks on "Loading…". Define a no-op.
+  const script = `var __name = (f) => f;\nconst M = ${MATCHER_SOURCE};\n(${app.toString()})(M);`;
   return shell("Clinton Hill", `${BODY}\n<script>\n${script}\n</script>`);
 }
 
