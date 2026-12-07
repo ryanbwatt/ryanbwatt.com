@@ -1,6 +1,6 @@
 ---
 title: Workflows
-order: 7
+nav: false
 description: The work Ryan Watt has handed to AI, the hours it gives back, the $40 a month stack it runs on, and prompts anyone can reuse.
 ---
 

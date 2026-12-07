@@ -46,7 +46,7 @@ Frontmatter: `title` (required), `nav` (`false` to publish unlisted), `order`
 (lower sorts first; otherwise alphabetical), `description` (meta only).
 
 Current nav order is explicit, not alphabetical: About (1), Experience (2),
-Favorites (3), Contact (5, hidden), Projects (6), Workflows (7),
+Favorites (3), Contact (5, hidden), Projects (6), Workflows (hidden since Dec 2026, still at `/workflows`),
 Athletics (8, at `/athletics`), Writing (9), Clinton Hill (10, added in
 `Base.astro`, not a Markdown page), Photos (11, last since Nov 30 2026). About also carries the contact details, below the intro. The
 homepage renders the About page (no intro gate since Nov 2026), with About
