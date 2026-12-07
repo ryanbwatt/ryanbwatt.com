@@ -140,9 +140,13 @@ Facts kept in step with LinkedIn: technical owner of AI adoption at Kaltura
 (official title Senior Account Manager, Emerging Markets); current customers
 AT&T, PwC, General Motors, Thomson Reuters and the United Nations (State Farm
 and Raytheon in the role's full description); earlier book J.P. Morgan Chase,
-Vanguard and NVIDIA, always in the past tense; J.P. Morgan knowledge platform,
-350K employees, KPI beaten by 7.3%; 2024 Top Performer is the full year (not H1);
-Top Performer three years running, $2.5M+ new ARR since 2023; Revin CS and
+Vanguard and NVIDIA, always in the past tense (ADP and Liberty Mutual also
+named in that role, O'Reilly Media and Atmosphere TV in the Media & Telecom
+role; naming Kaltura customers on the site is approved, Dec 2026); J.P. Morgan
+knowledge platform, 350K employees, KPI beaten by 7.3%; 2024 Top Performer is
+the full year (not H1); H1 2025 Top Performer worldwide and the 2025 Top Net
+Booking Award are approved; Top Performer three years running, $2.5M+ new ARR
+since 2023; Revin CS and
 Forward Deployed Engineering team scaled from 2 to 8 people; Kaltura Media &
 Telecom 50+ accounts; U.S. national champion (team) at Columbia.
 

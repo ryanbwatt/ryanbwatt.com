@@ -13,7 +13,7 @@ interface Props {
   /**
    * Render this page as if it were another path, for the nav highlight only.
    * The homepage shows About, so it passes "/about" and the About link is
-   * marked current. Canonical URL and Search Console tag still use the real path.
+   * marked current. The Search Console tag still uses the real path.
    */
   as?: string;
 }
@@ -41,7 +41,7 @@ const person = {
   "@type": "Person",
   "@id": `${siteUrl}/#ryan-watt`,
   name: "Ryan Watt",
-  url: `${siteUrl}/about`,
+  url: `${siteUrl}/`,
   image: portrait,
   jobTitle: "Technical owner of AI adoption",
   worksFor: { "@type": "Organization", name: "Kaltura", url: "https://corp.kaltura.com" },
@@ -68,11 +68,15 @@ const current =
     .replace(/\/index$/, "/")
     .replace(/(.)\/+$/, "$1") || "/";
 
-const canonical = `${siteUrl}${current === "/" ? "/" : current}`;
+// The homepage and /about show the same page, so both name the homepage as
+// canonical: one URL collects every signal for a search on "Ryan Watt"
+// (decision 18). The nav still marks About as current on both.
+const isProfile = current === "/" || current === "/about";
+const canonical = `${siteUrl}${isProfile ? "/" : current}`;
 const metaDescription =
   description ?? "Ryan Watt lives in Brooklyn and works on enterprise accounts at Kaltura.";
 const jsonLd = JSON.stringify(
-  current === "/about"
+  isProfile
     ? {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
@@ -97,7 +101,7 @@ const jsonLd = JSON.stringify(
     {current === "/" && (
       <meta name="google-site-verification" content="__Vq7hWX2Wd2Vi5eMeNJJJlKsIX-zo9BS3SYBUGgL-Q" />
     )}
-    <meta property="og:type" content={current === "/about" ? "profile" : "website"} />
+    <meta property="og:type" content={isProfile ? "profile" : "website"} />
     <meta property="og:site_name" content="Ryan Watt" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={metaDescription} />
