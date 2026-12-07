@@ -365,3 +365,21 @@ is secret beyond listings that are public anyway. What it costs:
 - Collection depends on what the sites let a scheduled run read. A failed
   source is reported, never treated as "nothing listed", so it can't mark
   listings off market.
+
+## 18. The homepage is the one URL for my name
+
+**Context.** The homepage and `/about` render the same page, and each named
+itself as canonical. Search engines saw two copies of the page that should
+answer a search for "Ryan Watt", and the `ProfilePage` markup was only on the
+copy at `/about`. In December 2026 a name search didn't return the site at all.
+
+**Decision.** Both URLs now name `https://ryanwatt.ca/` as canonical, both
+carry the `ProfilePage` block, and the `Person` URL is the homepage. The
+sitemap lists `/` instead of `/about`. `/about` keeps working and the nav
+still marks About as current. This replaces decision 13's "`/about` stays as
+the canonical About URL".
+
+**Consequence.** Every link to either address counts toward one page, and the
+root domain is what shows in results. Getting found still depends on things
+outside the repository: Search Console indexing, and links to the site from
+the profiles in `sameAs` (LinkedIn, GitHub, Instagram).
