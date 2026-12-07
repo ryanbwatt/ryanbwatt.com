@@ -365,3 +365,7 @@ is secret beyond listings that are public anyway. What it costs:
 - Collection depends on what the sites let a scheduled run read. A failed
   source is reported, never treated as "nothing listed", so it can't mark
   listings off market.
+- Most listings arrive without coordinates (Dec 2026: none of 37 had them), so
+  an unknown location passes rather than failing every listing, and ingest
+  asks the US Census geocoder, a free public service with no key. Its
+  answer is approximate; the email says "location unverified" when there is none.

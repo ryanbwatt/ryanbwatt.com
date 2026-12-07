@@ -6,7 +6,10 @@
 // nothing outside itself. No DOM, no Workers APIs. Tests: rentals.test.mjs.
 //
 // Rule for unknowns: an unknown value never passes a filter and never earns
-// points. A listing with no stated laundry is not "maybe in-unit".
+// points. A listing with no stated laundry is not "maybe in-unit". Two
+// exceptions: dogs under "yes_or_unknown", and location, since most listings
+// arrive without coordinates. An unknown location passes, scores 0 distance
+// points and is listed by unverified().
 
 function makeMatcher() {
   const WEIGHTS = {
@@ -142,7 +145,7 @@ function makeMatcher() {
     }
     if (c.anchors.length) {
       const near = nearestAnchor(l, c);
-      if (!near || near.miles > c.max_anchor_miles) out.push("distance");
+      if (near && near.miles > c.max_anchor_miles) out.push("distance");
     }
     return out;
   }
@@ -198,8 +201,6 @@ function makeMatcher() {
     if (upstairs(listing)) parts.push(floorLabel(listing));
     if (said(listing.light)) parts.push(`light: "${listing.light.trim().slice(0, 80)}"`);
     if (said(listing.ceilings)) parts.push(`ceilings: "${listing.ceilings.trim().slice(0, 80)}"`);
-    const near = nearestAnchor(listing, criteria);
-    if (near) parts.push(`${near.miles.toFixed(1)} mi from ${near.name}`);
     if (listing.laundry === "in_unit") parts.push("in-unit laundry");
     return parts.join(", ") || "meets the filters";
   }
@@ -207,6 +208,7 @@ function makeMatcher() {
   // What the listing doesn't say, so it can be asked.
   function unverified(listing) {
     const out = [];
+    if (typeof listing.lat !== "number" || typeof listing.lng !== "number") out.push("location");
     if (!["in_unit", "building", "none"].includes(listing.laundry)) out.push("laundry");
     if (!["yes", "no"].includes(listing.dogs)) out.push("dogs");
     if (!said(listing.broker_fee)) out.push("broker fee");

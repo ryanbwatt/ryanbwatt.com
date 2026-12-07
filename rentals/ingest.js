@@ -225,3 +225,31 @@ export function planIngest(existing, run, { repeat = false } = {}) {
     sources: sourceList,
   };
 }
+
+// The price before today's drop, or null when the price didn't fall today.
+export function priceDrop(listing, day) {
+  const h = listing.price_history || [];
+  if (h.length < 2) return null;
+  const [prev, last] = h.slice(-2);
+  return last.date === day && last.price < prev.price ? prev.price : null;
+}
+
+// Myrtle Ave from Flatbush Ave Ext to Classon Ave, west to east, from the
+// Census geocoder (100, 300, 450, 550 Myrtle Ave).
+// ponytail: four points, right for Fort Greene and Clinton Hill only; past either end the nearest segment is extended.
+const MYRTLE = [
+  [-73.9829, 40.6936],
+  [-73.9738, 40.6932],
+  [-73.9674, 40.6932],
+  [-73.9619, 40.6938],
+];
+
+// 1 south of Myrtle, 0 north, null when the point is unknown.
+export function southOfMyrtle(lat, lng) {
+  if (typeof lat !== "number" || typeof lng !== "number") return null;
+  let i = 0;
+  while (i < MYRTLE.length - 2 && lng > MYRTLE[i + 1][0]) i++;
+  const [[x1, y1], [x2, y2]] = [MYRTLE[i], MYRTLE[i + 1]];
+  const line = y1 + ((lng - x1) * (y2 - y1)) / (x2 - x1);
+  return lat < line ? 1 : 0;
+}

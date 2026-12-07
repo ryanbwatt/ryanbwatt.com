@@ -13,10 +13,64 @@ import {
   writeListings,
 } from "./db.js";
 import { renderDigest, sendEmail, SITE } from "./email.js";
-import { parseRun, planIngest } from "./ingest.js";
-import { matches, score } from "./match.js";
+import { listingId, parseRun, planIngest, priceDrop, southOfMyrtle } from "./ingest.js";
+import { failures, matches, score } from "./match.js";
 
 const siteOf = (env) => (env.CH_SITE || SITE).replace(/\/$/, "");
+
+const TOP_MAX = 5;
+const CLOSE_MAX = 3;
+const DROPS_MAX = 3;
+// ponytail: Pages Functions allow 50 outbound calls a request on the free plan; geocodes past this wait for the next run.
+const GEOCODE_MAX = 40;
+
+const dropKey = (l) => `${l.id}|drop:${l.price}`;
+const hasPoint = (l) => typeof l.lat === "number" && typeof l.lng === "number";
+
+// { lat, lng } from the US Census geocoder, or null. Never throws.
+export async function geocode(address, fetchImpl = fetch) {
+  const q = /brooklyn/i.test(address) ? address : `${address}, Brooklyn, NY`;
+  const url =
+    "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress" +
+    `?benchmark=Public_AR_Current&format=json&address=${encodeURIComponent(q)}`;
+  try {
+    const res = await fetchImpl(url, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const c = (await res.json())?.result?.addressMatches?.[0]?.coordinates;
+    return c && typeof c.x === "number" && typeof c.y === "number" ? { lat: c.y, lng: c.x } : null;
+  } catch {
+    return null;
+  }
+}
+
+// Fills lat/lng and south_of_myrtle on active listings that lack them, and
+// returns the changed copies. Addresses already placed (another unit in the
+// building, or an earlier run) are reused, not looked up again. A failed
+// lookup leaves the listing as it was; the next run tries again.
+async function locate(listings, fetchImpl) {
+  const key = (l) => listingId(l.address, "");
+  const known = new Map();
+  for (const l of listings) if (hasPoint(l)) known.set(key(l), { lat: l.lat, lng: l.lng });
+  const active = listings.filter((l) => !l.off_market_at);
+  const lookups = new Map();
+  for (const l of active) if (!hasPoint(l) && !known.has(key(l))) lookups.set(key(l), l.address);
+  await Promise.all(
+    [...lookups].slice(0, GEOCODE_MAX).map(async ([k, address]) => {
+      const point = await geocode(address, fetchImpl);
+      if (point) known.set(k, point);
+    }),
+  );
+  const rows = [];
+  let geocoded = 0;
+  for (const l of active) {
+    const point = hasPoint(l) ? null : known.get(key(l));
+    const next = { ...l, ...point };
+    next.south_of_myrtle ??= southOfMyrtle(next.lat, next.lng);
+    if (point) geocoded++;
+    if (point || next.south_of_myrtle !== (l.south_of_myrtle ?? null)) rows.push(next);
+  }
+  return { rows, geocoded };
+}
 
 export function unsubscribeUrl(env, token) {
   return `${siteOf(env)}/clinton-hill/api/unsubscribe?t=${encodeURIComponent(token)}`;
@@ -40,18 +94,49 @@ export async function ingest(env, body, { dryRun = false, fetchImpl = fetch } = 
 
   const after = new Map(existing);
   for (const row of plan.rows) after.set(row.id, row);
-  const fresh = [...after.values()]
-    .filter((l) => l.first_seen === run.run_id && !l.off_market_at && matches(l, criteria))
-    .map((listing) => ({ listing, score: score(listing, criteria) }))
-    .sort((a, b) => b.score - a.score || (a.listing.price ?? 1e9) - (b.listing.price ?? 1e9));
+  const toWrite = new Map(plan.rows.map((r) => [r.id, r]));
+  const located = await locate([...after.values()], fetchImpl);
+  for (const row of located.rows) {
+    after.set(row.id, row);
+    toWrite.set(row.id, row);
+  }
+
+  const active = [...after.values()].filter((l) => !l.off_market_at);
+  const isNew = (l) => l.first_seen === run.run_id;
+  const rank = (list) =>
+    list
+      .map((listing) => ({ listing, score: score(listing, criteria) }))
+      .sort((a, b) => b.score - a.score || (a.listing.price ?? 1e9) - (b.listing.price ?? 1e9));
+  const fresh = rank(active.filter((l) => isNew(l) && matches(l, criteria)));
+  const close = rank(active.filter((l) => isNew(l) && failures(l, criteria).length === 1)).map((i) => ({
+    ...i,
+    miss: failures(i.listing, criteria)[0],
+  }));
+  const drops = active
+    .map((listing) => ({ listing, from: priceDrop(listing, run.run_id.slice(0, 10)) }))
+    .filter((d) => d.from !== null);
 
   const subscribers = await activeSubscribers(db);
-  const counts = { ...plan.counts, matched_new: fresh.length };
+  const counts = {
+    ...plan.counts,
+    geocoded: located.geocoded,
+    matched_new: fresh.length,
+    close_new: close.length,
+    price_drops: drops.length,
+  };
+  const digest = (top, near, down, token) =>
+    renderDigest({
+      top: top.slice(0, TOP_MAX),
+      total: top.length,
+      close: near.slice(0, CLOSE_MAX),
+      drops: down.slice(0, DROPS_MAX),
+      criteria,
+      unsubscribeUrl: unsubscribeUrl(env, token),
+      site: siteOf(env),
+    });
 
   if (dryRun) {
-    const preview = fresh.length
-      ? renderDigest({ items: fresh, criteria, unsubscribeUrl: unsubscribeUrl(env, "PREVIEW"), site: siteOf(env) })
-      : null;
+    const preview = fresh.length || close.length || drops.length ? digest(fresh, close, drops, "PREVIEW") : null;
     return {
       status: 200,
       body: {
@@ -65,25 +150,31 @@ export async function ingest(env, body, { dryRun = false, fetchImpl = fetch } = 
     };
   }
 
-  await writeListings(db, plan.rows);
+  await writeListings(db, [...toWrite.values()]);
 
-  // One digest per subscriber, never repeating a listing they already got.
-  // Retrying a run is safe: the `sent` table is the guard, not the run id.
+  // One digest per subscriber, only when a section has something. A listing
+  // goes out in Top or Close calls once per subscriber; a price drop repeats
+  // it once per drop (keyed by the new price). Retrying a run is safe: the
+  // `sent` table is the guard, not the run id.
   let emailed = 0;
   const errors = [];
   for (const sub of subscribers) {
     const already = await sentTo(db, sub.email);
-    const items = fresh.filter((i) => !already.has(i.listing.id));
-    if (!items.length) continue;
-    const message = renderDigest({
-      items,
-      criteria,
-      unsubscribeUrl: unsubscribeUrl(env, sub.token),
-      site: siteOf(env),
-    });
+    const top = fresh.filter((i) => !already.has(i.listing.id));
+    const near = close.filter((i) => !already.has(i.listing.id)).slice(0, CLOSE_MAX);
+    const down = drops
+      .filter((d) => already.has(d.listing.id) && !already.has(dropKey(d.listing)))
+      .slice(0, DROPS_MAX);
+    if (!top.length && !near.length && !down.length) continue;
+    const message = digest(top, near, down, sub.token);
     const sent = await sendEmail(env, sub.email, message, fetchImpl);
     if (sent.ok) {
-      await recordSent(db, sub.email, items.map((i) => i.listing.id), run.run_id);
+      const ids = [
+        ...top.slice(0, TOP_MAX).map((i) => i.listing.id),
+        ...near.map((i) => i.listing.id),
+        ...down.map((d) => dropKey(d.listing)),
+      ];
+      await recordSent(db, sub.email, ids, run.run_id);
       emailed++;
     } else {
       errors.push(`${sub.email}: ${sent.error}`);
