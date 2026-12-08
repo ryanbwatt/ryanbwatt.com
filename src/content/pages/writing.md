@@ -4,9 +4,9 @@ order: 9
 description: Essays Ryan Watt is working on, about enterprise AI adoption, technology and attention.
 ---
 
-**The Diffusion Gap.**
+**[The Diffusion Gap](/diffusion-gap).**
 Why big companies use so little of what AI can do, and who closes the gap.
-Status: outlining.
+December 2026.
 
 **The AI Productivity Paradox.**
 Why hours with AI tools can feel like progress when they aren't.
