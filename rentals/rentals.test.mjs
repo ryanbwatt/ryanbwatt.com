@@ -17,7 +17,16 @@ import {
   unverified,
 } from "./match.js";
 import { SCHEMA } from "./db.js";
-import { listingId, parseRun, planIngest, priceDrop, southOfMyrtle } from "./ingest.js";
+import { isListingUrl, listingId, parseRun, planIngest, priceDrop, southOfMyrtle } from "./ingest.js";
+
+test("search and building pages aren't listing links", () => {
+  assert.equal(isListingUrl("https://streeteasy.com/for-rent/clinton-hill/price:4000-7500%7Cbeds%3E=2"), false);
+  assert.equal(isListingUrl("https://www.zillow.com/b/550-clinton-ave-brooklyn-ny-ChtKPR/"), false);
+  assert.equal(isListingUrl("https://www.zillow.com/clinton-hill-brooklyn-new-york-ny/rentals/"), false);
+  assert.equal(isListingUrl("https://streeteasy.com/building/10-lex/4d"), true);
+  assert.equal(isListingUrl("https://www.zillow.com/homedetails/10-Lexington-Ave-APT-4D-Brooklyn-NY-11238/2059002052_zpid/"), true);
+  assert.equal(isListingUrl("https://www.craigslist.org/view/d/brooklyn-2br/abc"), true);
+});
 import { digestSubject, renderDigest } from "./email.js";
 import { makeCookie, MAX_AGE } from "./gate.js";
 import { renderApp } from "./page.js";

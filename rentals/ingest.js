@@ -55,13 +55,17 @@ function cleanFloor(v) {
   return Number.isFinite(n) && n >= 1 && n <= 60 ? String(n) : "unknown";
 }
 
+// Search results, area indexes and building pages aren't a listing: drop them.
+const NOT_LISTING = /streeteasy\.com\/for-rent\/|zillow\.com\/b\/|\/rentals\/?(\?|$)|\/search\b/i;
+export const isListingUrl = (url) => !NOT_LISTING.test(url);
+
 function cleanSources(v) {
   if (!Array.isArray(v)) return [];
   const out = [];
   for (const s of v) {
     const site = text(s && s.site, 40);
     const url = text(s && s.url, 1000);
-    if (!site || !url || !/^https?:\/\//i.test(url)) continue;
+    if (!site || !url || !/^https?:\/\//i.test(url) || !isListingUrl(url)) continue;
     const key = site.toLowerCase();
     if (!out.some((o) => o.site === key && o.url === url)) out.push({ site: key, url });
   }
@@ -144,7 +148,7 @@ function mergeFields(old, fresh) {
     if (v === null || v === undefined || v === "unknown") continue;
     out[k] = v;
   }
-  const sources = [...(old.sources || [])];
+  const sources = (old.sources || []).filter((s) => isListingUrl(s.url));
   for (const s of fresh.sources || []) {
     if (!sources.some((o) => o.site === s.site && o.url === s.url)) sources.push(s);
   }
