@@ -56,8 +56,24 @@ function cleanFloor(v) {
 }
 
 // Search results, area indexes and building pages aren't a listing: drop them.
-const NOT_LISTING = /streeteasy\.com\/for-rent\/|zillow\.com\/b\/|\/rentals\/?(\?|$)|\/search\b/i;
-export const isListingUrl = (url) => !NOT_LISTING.test(url);
+// Tested on host + path only, so a query string can't trip it.
+const NOT_LISTING = [
+  /^(www\.)?streeteasy\.com\/for-rent\//i,
+  /^(www\.)?streeteasy\.com\/building\/[^/]+\/?$/i, // building, no unit
+  /^(www\.)?zillow\.com\/(b|apartments)\//i,
+  /^(www\.)?renthop\.com\/apartments-for-rent/i,
+  /\/rentals(\/|$)/i,
+  /\/search(\/|$)/i,
+];
+export function isListingUrl(url) {
+  try {
+    const u = new URL(url);
+    const path = u.host + u.pathname;
+    return !NOT_LISTING.some((re) => re.test(path));
+  } catch {
+    return false;
+  }
+}
 
 function cleanSources(v) {
   if (!Array.isArray(v)) return [];
@@ -203,7 +219,10 @@ export function planIngest(existing, run, { repeat = false } = {}) {
     for (const old of existing.values()) {
       if (seen.has(old.id) || old.off_market_at) continue;
       const missed = { ...(old.missed || {}) };
-      const sites = [...new Set((old.sources || []).map((s) => s.site))];
+      // No sources left (their links were search pages): count misses
+      // against every site this run read, so it can still go off market.
+      const own = [...new Set((old.sources || []).map((s) => s.site))];
+      const sites = own.length ? own : Object.keys(run.sources).filter((s) => okSource(run.sources[s]));
       let changed = false;
       for (const site of sites) {
         if (okSource(run.sources[site])) {

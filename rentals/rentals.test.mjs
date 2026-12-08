@@ -20,12 +20,32 @@ import { SCHEMA } from "./db.js";
 import { isListingUrl, listingId, parseRun, planIngest, priceDrop, southOfMyrtle } from "./ingest.js";
 
 test("search and building pages aren't listing links", () => {
-  assert.equal(isListingUrl("https://streeteasy.com/for-rent/clinton-hill/price:4000-7500%7Cbeds%3E=2"), false);
-  assert.equal(isListingUrl("https://www.zillow.com/b/550-clinton-ave-brooklyn-ny-ChtKPR/"), false);
-  assert.equal(isListingUrl("https://www.zillow.com/clinton-hill-brooklyn-new-york-ny/rentals/"), false);
-  assert.equal(isListingUrl("https://streeteasy.com/building/10-lex/4d"), true);
-  assert.equal(isListingUrl("https://www.zillow.com/homedetails/10-Lexington-Ave-APT-4D-Brooklyn-NY-11238/2059002052_zpid/"), true);
-  assert.equal(isListingUrl("https://www.craigslist.org/view/d/brooklyn-2br/abc"), true);
+  for (const url of [
+    "https://streeteasy.com/for-rent/some-area/price:1-2",
+    "https://streeteasy.com/building/example-building",
+    "https://www.zillow.com/b/example-building-XyZ/",
+    "https://www.zillow.com/apartments/brooklyn-ny/example/1AB/",
+    "https://www.zillow.com/some-area-ny/rentals/",
+    "https://www.zillow.com/some-area-ny/rentals/2-_beds/",
+    "https://www.renthop.com/apartments-for-rent/some-area",
+    "not a url",
+  ]) assert.equal(isListingUrl(url), false, url);
+  for (const url of [
+    "https://streeteasy.com/building/example-building/9z",
+    "https://streeteasy.com/rental/1?from=/search",
+    "https://www.zillow.com/homedetails/1-Example-St-Brooklyn-NY-00000/1_zpid/",
+    "https://www.craigslist.org/view/d/example/abc",
+  ]) assert.equal(isListingUrl(url), true, url);
+});
+
+test("a listing whose only links were search pages still goes off market", () => {
+  const listing = good({ sources: [{ site: "streeteasy", url: "https://streeteasy.com/for-rent/some-area" }] });
+  let stored = new Map(planIngest(new Map(), parseRun(run("2026-11-30T11:30:00Z", [listing])).run).rows.map((r) => [r.id, r]));
+  assert.deepEqual(stored.get(listing.id).sources, []);
+  for (const id of ["2026-12-01T11:30:00Z", "2026-12-02T11:30:00Z"]) {
+    for (const r of planIngest(stored, parseRun(run(id, [], { streeteasy: "ok" })).run).rows) stored.set(r.id, r);
+  }
+  assert.equal(stored.get(listing.id).off_market_at, "2026-12-02T11:30:00Z");
 });
 import { digestSubject, renderDigest } from "./email.js";
 import { makeCookie, MAX_AGE } from "./gate.js";

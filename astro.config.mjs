@@ -2,7 +2,7 @@
 import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
 
-const OFFSITE = /^https?:\/\/(?!(www\.)?ryanwatt\.ca(\/|$))/i;
+const OFFSITE = /^https?:\/\/(?!(www\.)?ryanwatt\.ca([/?#:]|$))/i;
 
 export default defineConfig({
   site: "https://ryanwatt.ca",
@@ -30,8 +30,10 @@ export default defineConfig({
           },
           // Hand-written <a> tags in the Markdown stay raw HTML.
           raw(node, ctx) {
-            const value = node.value.replace(/<a (?![^>]*target=)([^>]*href="([^"]*)")/gi, (m, attrs, href) =>
-              OFFSITE.test(href) ? `<a target="_blank" rel="noopener" ${attrs}` : m,
+            // Left alone if it already sets target or rel.
+            const value = node.value.replace(
+              /<a\s(?![^>]*(?<![\w-])(?:target|rel)\s*=)([^>]*(?<![\w-])href\s*=\s*(["']?)([^"'\s>]*)\2)/gi,
+              (m, attrs, q, href) => (OFFSITE.test(href) ? `<a target="_blank" rel="noopener" ${attrs}` : m),
             );
             if (value !== node.value) ctx.setField(node, "value", value);
           },
