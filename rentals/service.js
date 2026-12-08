@@ -14,7 +14,7 @@ import {
 } from "./db.js";
 import { renderDigest, sendEmail, SITE } from "./email.js";
 import { listingId, parseRun, planIngest, priceDrop, southOfMyrtle } from "./ingest.js";
-import { failures, matches, score } from "./match.js";
+import { bedRank, failures, matches, score } from "./match.js";
 
 const siteOf = (env) => (env.CH_SITE || SITE).replace(/\/$/, "");
 
@@ -106,7 +106,7 @@ export async function ingest(env, body, { dryRun = false, fetchImpl = fetch } = 
   const rank = (list) =>
     list
       .map((listing) => ({ listing, score: score(listing, criteria) }))
-      .sort((a, b) => b.score - a.score || (a.listing.price ?? 1e9) - (b.listing.price ?? 1e9));
+      .sort((a, b) => bedRank(a.listing) - bedRank(b.listing) || b.score - a.score || (a.listing.price ?? 1e9) - (b.listing.price ?? 1e9));
   const fresh = rank(active.filter((l) => isNew(l) && matches(l, criteria)));
   const close = rank(active.filter((l) => isNew(l) && failures(l, criteria).length === 1)).map((i) => ({
     ...i,

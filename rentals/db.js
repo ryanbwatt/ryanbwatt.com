@@ -254,3 +254,14 @@ export async function addAttempt(db, key, minute) {
     db.prepare("DELETE FROM attempts WHERE minute < ?").bind(minute),
   ]);
 }
+
+// An agent's name and phone typed in on the page. Ingest keeps them, since it
+// never overwrites a field with an empty one (ingest.js, mergeFields).
+export async function setContact(db, id, name, phone) {
+  await ensureSchema(db);
+  const res = await db
+    .prepare("UPDATE listings SET contact_name = COALESCE(?, contact_name), contact_phone = ? WHERE id = ?")
+    .bind(name || null, phone, id)
+    .run();
+  return Boolean((res.meta && res.meta.changes) ?? res.changes);
+}

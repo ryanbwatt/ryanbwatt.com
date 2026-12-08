@@ -241,6 +241,15 @@ function makeMatcher() {
     return parts.join(", ");
   }
 
+  // Display order by bedrooms: 2 first (the target), then 3, then 4+, then
+  // anything unknown or smaller. Score breaks ties inside a group.
+  function bedRank(l) {
+    if (l.beds === 2) return 0;
+    if (l.beds === 3) return 1;
+    if (typeof l.beds === "number" && l.beds > 3) return 2;
+    return 3;
+  }
+
   return {
     WEIGHTS,
     SEED,
@@ -256,6 +265,7 @@ function makeMatcher() {
     why,
     unverified,
     describe,
+    bedRank,
   };
 }
 
@@ -276,6 +286,7 @@ export const {
   why,
   unverified,
   describe,
+  bedRank,
 } = M;
 
 // The same code as text, for the page's inline script. Evaluates to the
