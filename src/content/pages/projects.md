@@ -4,7 +4,7 @@ order: 6
 description: Everything Ryan Watt has built, one line each.
 ---
 
-- [Garibaldi Park](/garibaldi-park). A framework for helping small businesses run on AI, applied to MCG and StayRooted.
+- Garibaldi Park. A framework for helping small businesses run on AI.
 - [Clinton Hill](/clinton-hill). Daily digest of new apartment listings near home. Password protected.
 - [Gallery Assistant](https://gallery-assistant.pages.dev/). Sorts a gallery's collector inquiries and drafts replies. Demo data is fictional.
 - Gallery Skills. Claude Skills for press releases, artwork records and collector emails; a press kit went from 2 hours to 30 minutes.
