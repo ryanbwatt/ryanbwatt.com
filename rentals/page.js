@@ -311,7 +311,7 @@ function app(M) {
   }
 
   function sourceLinks(l) {
-    return (l.sources || []).map((s) => '<a href="' + h(s.url) + '" rel="noopener">' + h(siteName(s.site)) + "</a>");
+    return (l.sources || []).map((s) => '<a href="' + h(s.url) + '" target="_blank" rel="noopener">' + h(siteName(s.site)) + "</a>");
   }
 
   function day(iso) {
