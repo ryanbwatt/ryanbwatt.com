@@ -11,7 +11,7 @@ I'm the technical owner of AI adoption for enterprise customers at
 Columbia, where I rowed Division I. I spend most of my free time running or
 looking at art.
 
-[ryanbwatt@gmail.com](mailto:ryanbwatt@gmail.com),
+<!--email_off--><a href="mailto:ryanbwatt@gmail.com">ryanbwatt&#64;gmail.com</a><!--/email_off-->,
 [LinkedIn](https://www.linkedin.com/in/ryanwattny/),
 [Instagram](https://www.instagram.com/ryanwatt.ca/),
 [GitHub](https://github.com/ryanbwatt)
