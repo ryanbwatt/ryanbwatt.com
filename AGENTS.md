@@ -146,6 +146,18 @@ Top Performer three years running, $2.5M+ new ARR since 2023; Revin CS and
 Forward Deployed Engineering team scaled from 2 to 8 people; Kaltura Media &
 Telecom 50+ accounts; U.S. national champion (team) at Columbia.
 
+**Summaries travel with the facts.** Each page's `description` is its meta
+description and its line in `/llms.txt`, which agents read first. When a role,
+title, employer, customer list or other fact above changes, update the
+`description` of About and Experience (and of any other page that states it)
+in the same PR. If the contact email or profile links change, update
+`src/pages/llms.txt.ts` too.
+
+**Email stays readable.** Write the address as
+`<!--email_off--><a href="mailto:…">…&#64;…</a><!--/email_off-->`, so
+Cloudflare's email protection doesn't hide it from agents. Ryan chose to keep
+it readable (Dec 2026).
+
 ## Workflows ledger
 
 The Hours saved table on `/workflows` is copied from a private log

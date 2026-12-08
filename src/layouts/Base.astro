@@ -44,7 +44,6 @@ const person = {
   jobTitle: "Technical owner of AI adoption",
   worksFor: { "@type": "Organization", name: "Kaltura", url: "https://corp.kaltura.com" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Columbia University" },
-  homeLocation: { "@type": "Place", name: "Brooklyn, New York" },
   sameAs: [
     "https://www.linkedin.com/in/ryanwattny/",
     "https://www.instagram.com/ryanwatt.ca/",
@@ -68,7 +67,7 @@ const current =
 
 const canonical = `${siteUrl}${current === "/" ? "/" : current}`;
 const metaDescription =
-  description ?? "Ryan Watt lives in Brooklyn and works on enterprise accounts at Kaltura.";
+  description ?? "Ryan Watt is the technical owner of AI adoption for enterprise customers at Kaltura.";
 const jsonLd = JSON.stringify(
   current === "/about"
     ? {
