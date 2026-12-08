@@ -7,6 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 import {
   MATCHER_SOURCE,
   SEED,
+  bedRank,
   WEIGHTS,
   cleanCriteria,
   describe,
@@ -16,7 +17,7 @@ import {
   score,
   unverified,
 } from "./match.js";
-import { SCHEMA } from "./db.js";
+import { SCHEMA, writeListings } from "./db.js";
 import { isListingUrl, listingId, parseRun, planIngest, priceDrop, southOfMyrtle } from "./ingest.js";
 
 test("search and building pages aren't listing links", () => {
@@ -385,7 +386,7 @@ test("gate: form when signed out, app with a valid cookie", async () => {
     request: new Request("https://ryanwatt.ca/clinton-hill", { headers: { cookie: await cookieHeader(env) } }),
     env,
   });
-  assert.match(await signedIn.text(), /Save as default/);
+  assert.match(await signedIn.text(), /Use these filters/);
 });
 
 test("gate: bad password, then the right one", async () => {
@@ -642,4 +643,32 @@ test("subscribe, confirm, unsubscribe", async (t) => {
   assert.equal((await apiCall(env, `unsubscribe?t=${link[1]}`)).status, 200);
   assert.ok(row().unsubscribed_at);
   assert.equal((await apiCall(env, `unsubscribe?t=${link[1]}`, { method: "POST" })).status, 200);
+});
+
+// --- Page order and agent phones -------------------------------------------
+
+test("bedRank: 2 bedrooms first, then 3, then 4+, then the rest", () => {
+  const order = [{ beds: 1 }, { beds: 4 }, { beds: 3 }, { beds: null }, { beds: 2 }, { beds: 5 }]
+    .sort((a, b) => bedRank(a) - bedRank(b))
+    .map((l) => l.beds);
+  assert.deepEqual(order.slice(0, 2), [2, 3]);
+  assert.deepEqual(order.slice(2, 4).sort(), [4, 5]);
+  const M = (0, eval)(MATCHER_SOURCE);
+  assert.equal(M.bedRank({ beds: 3 }), 1, "the browser gets bedRank too");
+});
+
+test("contact: a typed-in agent phone is saved on the listing", async () => {
+  const env = fakeEnv();
+  const cookie = await cookieHeader(env);
+  await apiCall(env, "listings", { headers: { cookie } }); // creates the tables
+  await writeListings(env.CH_DB, [{ id: "1-main-st|2", address: "1 Main St", unit: "2", beds: 2, first_seen: "2026-12-01T11:00:00Z", last_seen: "2026-12-01T11:00:00Z" }]);
+  const post = (body, headers = { cookie }) =>
+    apiCall(env, "contact", { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(body) });
+  assert.equal((await post({ id: "1-main-st|2", phone: "718" }, {})).status, 401, "needs the password");
+  assert.equal((await post({ id: "1-main-st|2", phone: "call me" })).status, 400);
+  assert.equal((await post({ id: "nope", phone: "(718) 555-0100" })).status, 404);
+  const ok = await post({ id: "1-main-st|2", phone: "(718) 555-0100", name: "Dana" });
+  assert.equal(ok.status, 200);
+  const row = env.CH_DB.sql.prepare("SELECT contact_name, contact_phone FROM listings").get();
+  assert.deepEqual({ ...row }, { contact_name: "Dana", contact_phone: "(718) 555-0100" });
 });

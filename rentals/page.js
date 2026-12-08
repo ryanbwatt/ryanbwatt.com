@@ -1,7 +1,7 @@
 // HTML for /clinton-hill: the password form, and the app shell with its one
 // inline script. Not a site page (DECISIONS.md, decision 17): own inline
-// styles, in the Brief app's look (warm paper, cards, serif headings), not the
-// site's. Nothing here goes in public/.
+// styles, in the Brief app's palette with the site's restraint. Nothing here
+// goes in public/.
 //
 // The browser code is app() below, sent as text with the matcher from
 // match.js, so the page filters and scores with exactly the code the email
@@ -10,102 +10,84 @@
 import { MATCHER_SOURCE } from "./match.js";
 import { esc } from "./gate.js";
 
-// Palette and type copied from brief-game/styles.css; layout after the
-// Perplexity "Clinton Hill 2BR Monitor" (stats, tabs, filter card, photo cards).
+// Palette from brief-game/styles.css, set with the site's restraint: one
+// type size (15px; the title is the only other), no capitals labels, no chips,
+// no stat boxes. Listings are a list, not a card grid, so they come first on
+// a phone.
 const STYLE = `
 :root {
   --bg: #f6f4ef; --surface: #fff; --text: #1c1b19; --muted: #6b6862; --line: #e2ded5;
-  --accent: #1f5f5b; --accent-ink: #fff; --good: #2f6b3a; --good-bg: #e7f0e4; --bad: #9a3324; --bad-bg: #f6e5e1;
-  --radius: 12px;
+  --accent: #1f5f5b; --accent-ink: #fff; --bad: #9a3324;
   --serif: "Iowan Old Style", "Charter", "Georgia", serif;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141413; --surface: #1d1d1b; --text: #ecebe6; --muted: #a19e96; --line: #34332f;
-    --accent: #6fb7ad; --accent-ink: #0f1a19; --good: #9ccf9f; --good-bg: #1f2e21; --bad: #f0a493; --bad-bg: #36211c;
-  }
+  :root { --bg: #141413; --surface: #1d1d1b; --text: #ecebe6; --muted: #a19e96; --line: #34332f; --accent: #6fb7ad; --accent-ink: #0f1a19; --bad: #f0a493; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--sans); }
-#app { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+#app { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
 #app.narrow { max-width: 420px; padding-top: 18vh; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
-h1 { font-size: 1.9rem; line-height: 1.15; }
-h2 { font-size: 1.3rem; margin: 28px 0 10px; }
-h3 { font-size: 1.08rem; line-height: 1.3; }
+h1 { font: 600 22px/1.2 var(--serif); margin: 0 0 4px; }
+h2, h3 { font-size: 15px; margin: 0; }
+h2 { margin: 28px 0 4px; }
 p { margin: 0 0 12px; }
 a { color: var(--accent); }
 input, select, button, textarea { font: inherit; color: var(--text); }
-input[type=number], input[type=email], input[type=password], select, textarea {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px;
+input[type=number], input[type=email], input[type=password], input[type=tel], input[type=text], select, textarea {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px;
 }
-input[type=number] { width: 76px; }
-input[type=checkbox] { accent-color: var(--accent); }
-textarea { width: 100%; height: 64px; }
-input:focus-visible, select:focus-visible, button:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.btn { border: 0; border-radius: 8px; padding: 8px 16px; background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; }
-.note, .muted { color: var(--muted); }
-.small { font-size: 0.85rem; }
-.warn { color: var(--bad); }
-.notice { padding: 10px 14px; border-radius: var(--radius); background: var(--bad-bg); color: var(--bad); }
-.eyebrow { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+input[type=number] { width: 84px; }
+input[type=checkbox] { accent-color: var(--accent); margin: 0 4px 0 0; }
+textarea { width: 100%; height: 60px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn { border: 1px solid var(--accent); border-radius: 6px; padding: 6px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; }
+.btn.plain { background: none; color: var(--accent); }
+.btn[disabled] { opacity: 0.6; cursor: default; }
+.muted, .note { color: var(--muted); }
+.warn, .notice { color: var(--bad); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 
-.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-.head p { margin: 4px 0 0; }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 6px; }
+#summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; margin: 12px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+#summary p { margin: 0; flex: 1 1 360px; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
 .dot.stale { background: var(--bad); }
 
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 20px 0; overflow: hidden; }
-.stat { padding: 14px 16px; border-left: 1px solid var(--line); margin-left: -1px; }
-.stat b { display: block; font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; margin: 4px 0 2px; }
+nav.views { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 4px; }
+nav.views button { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+nav.views button[aria-selected="true"] { color: var(--text); text-decoration: none; font-weight: 600; }
 
-.tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin-bottom: 18px; overflow-x: auto; }
-.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 0; color: var(--muted); font-weight: 600; cursor: pointer; white-space: nowrap; }
-.tabs button[aria-selected="true"] { color: var(--text); border-color: var(--accent); }
-.tabs .count { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 99px; background: var(--line); font-size: 0.75rem; text-align: center; }
-
-#filters { padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px 24px; }
+details#filtersbox { margin: 8px 0 0; }
+details#filtersbox summary { color: var(--accent); cursor: pointer; text-decoration: underline; width: max-content; }
+#filters { margin-top: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; display: grid; gap: 14px; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-legend { padding: 0; margin-bottom: 8px; }
-fieldset.wide { grid-column: 1 / -1; }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); cursor: pointer; font-size: 0.88rem; white-space: nowrap; }
-.chip:has(input:checked) { border-color: var(--accent); color: var(--accent); }
-.chip input { margin: 0; }
-.actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
+#filters label { white-space: nowrap; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 12px; border-top: 1px solid var(--line); }
 
-#count { margin: 22px 0 12px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-.listing { overflow: hidden; display: flex; flex-direction: column; }
-.photo { position: relative; aspect-ratio: 4 / 3; background: var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.badge { position: absolute; top: 10px; left: 10px; background: var(--surface); color: var(--text); font-size: 0.78rem; font-weight: 600; padding: 3px 9px; border-radius: 6px; }
-.badge.top { left: auto; right: 10px; background: var(--accent); color: var(--accent-ink); }
-.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.title { display: flex; justify-content: space-between; gap: 12px; }
-.price { text-align: right; white-space: nowrap; }
-.price b { font-family: var(--serif); font-size: 1.3rem; display: block; line-height: 1.2; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font-size: 0.76rem; padding: 2px 8px; border-radius: 6px; border: 1px dashed var(--line); color: var(--muted); }
-.tag.good { border: 0; background: var(--good-bg); color: var(--good); }
-.tag.bad { border: 0; background: var(--bad-bg); color: var(--bad); }
-.tag.mark { border: 1px solid var(--accent); color: var(--accent); }
-.quote { font-family: var(--serif); font-size: 0.95rem; margin: 0; }
-.foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.88rem; }
-.foot .links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.foot label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.group { margin: 26px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.group span { font-weight: 400; color: var(--muted); }
+.item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.thumb { flex: 0 0 112px; width: 112px; height: 84px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.thumb img { width: 112px; height: 84px; object-fit: cover; display: block; }
+.text { flex: 1; min-width: 0; }
+.text p { margin: 2px 0 0; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 8px; }
+.call { font-weight: 600; }
+.links label { cursor: pointer; color: var(--muted); }
+.addphone { display: none; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.addphone.open { display: flex; }
+.addphone input[type=tel] { width: 150px; }
+.addphone input[type=text] { width: 150px; }
 
 .scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
-th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
-tr:last-child > * { border-bottom: 0; }
-thead th, tbody th { font-weight: 600; white-space: nowrap; }
-#subscribe { padding: 18px; max-width: 560px; }
-@media (max-width: 640px) {
-  #app { padding: 20px 14px 48px; }
-  .grid { grid-template-columns: 1fr; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; white-space: nowrap; }
+#subscribe { max-width: 520px; margin-top: 16px; }
+@media (max-width: 560px) {
+  #app { padding: 22px 16px 48px; }
+  .thumb, .thumb img { flex-basis: 84px; width: 84px; height: 64px; }
 }
 `;
 
@@ -151,65 +133,70 @@ export function renderNotConfigured(missing) {
   return shell("Clinton Hill", `<h1>Clinton Hill rentals</h1><p>Not set up yet. Missing: ${esc(missing.join(", "))}.</p>`, true);
 }
 
-const chip = (id, text) => `<label class="chip"><input type="checkbox" id="${id}"> ${text}</label>`;
+const box = (id, text) => `<label><input type="checkbox" id="${id}">${text}</label>`;
 
-const BODY = `<header class="head">
-<div><h1>Clinton Hill rentals</h1><p class="muted" id="sub">StreetEasy, Zillow, Craigslist, RentHop, Corcoran</p></div>
-<p class="small muted" id="footer">Loading…</p>
-</header>
-<p id="stale" class="notice" hidden></p>
+const BODY = `<h1>Clinton Hill rentals</h1>
+<div id="summary">
+<p id="line">Loading…</p>
+<button type="button" class="btn plain" id="refresh">Refresh</button>
+</div>
+<p id="stale" class="warn" hidden></p>
 
-<div class="card stats" id="stats"></div>
-
-<nav class="tabs" role="tablist">
+<nav class="views" role="tablist">
 <button type="button" role="tab" data-tab="listings" aria-selected="true">Listings</button>
-<button type="button" role="tab" data-tab="compare" aria-selected="false">Compare <span class="count" id="n-compare">0</span></button>
-<button type="button" role="tab" data-tab="offmarket" aria-selected="false">Off market <span class="count" id="n-off">0</span></button>
+<button type="button" role="tab" data-tab="compare" aria-selected="false">Compare (<span id="n-compare">0</span>)</button>
+<button type="button" role="tab" data-tab="offmarket" aria-selected="false">Off market (<span id="n-off">0</span>)</button>
 <button type="button" role="tab" data-tab="email" aria-selected="false">Email</button>
 </nav>
 
 <section data-panel="listings">
-<form id="filters" class="card">
-<fieldset><legend class="eyebrow">Beds</legend>
+<details id="filtersbox"><summary>Change filters</summary>
+<form id="filters">
+<div class="row">
+<fieldset><legend>Beds</legend>
 <select id="f-beds"><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
 </fieldset>
-<fieldset><legend class="eyebrow">Show rents</legend>
-<div class="row"><input type="number" id="f-show-lo" step="100" aria-label="Lowest rent shown"> – <input type="number" id="f-show-hi" step="100" aria-label="Highest rent shown"></div>
+<fieldset><legend>Show rents</legend>
+<input type="number" id="f-show-lo" step="100" aria-label="Lowest rent shown"> – <input type="number" id="f-show-hi" step="100" aria-label="Highest rent shown">
 </fieldset>
-<fieldset><legend class="eyebrow">Target rent</legend>
-<div class="row"><input type="number" id="f-target-lo" step="100" aria-label="Target rent from"> – <input type="number" id="f-target-hi" step="100" aria-label="Target rent to"></div>
+<fieldset><legend>Budget</legend>
+<input type="number" id="f-target-lo" step="100" aria-label="Budget from"> – <input type="number" id="f-target-hi" step="100" aria-label="Budget to">
 </fieldset>
-<fieldset><legend class="eyebrow">Dogs</legend>
+</div>
+<div class="row">
+<fieldset><legend>Dogs</legend>
 <select id="f-dogs"><option value="yes_or_unknown">Allowed or not stated</option><option value="yes">Allowed</option><option value="any">Any</option></select>
 </fieldset>
-<fieldset><legend class="eyebrow">Laundry</legend>
+<fieldset><legend>Laundry</legend>
 <select id="f-laundry"><option value="any">Any</option><option value="in_unit_or_building">In unit or building</option><option value="in_unit">In unit</option></select>
 </fieldset>
-<fieldset class="wide"><legend class="eyebrow">Building</legend>
-<div class="row">${chip("f-type-brownstone", "Brownstone")}${chip("f-type-walkup", "Walk-up")}${chip("f-type-elevator", "Elevator")}${chip("f-type-new_dev", "New development")}${chip("f-type-unknown", "Unknown")}</div>
+</div>
+<fieldset><legend>Building</legend>
+<div class="row">${box("f-type-brownstone", "Brownstone")}${box("f-type-walkup", "Walk-up")}${box("f-type-elevator", "Elevator")}${box("f-type-new_dev", "New development")}${box("f-type-unknown", "Unknown")}</div>
 </fieldset>
-<fieldset class="wide"><legend class="eyebrow">Exclude</legend>
-<div class="row">${chip("f-ex-new_dev", "New development")}${chip("f-ex-basement", "Basement")}${chip("f-ex-park_ave", "Park Ave")}${chip("f-myrtle", "North of Myrtle or unknown")}</div>
+<fieldset><legend>Leave out</legend>
+<div class="row">${box("f-ex-new_dev", "New development")}${box("f-ex-basement", "Basement")}${box("f-ex-park_ave", "Park Ave")}${box("f-myrtle", "North of Myrtle or unknown")}</div>
 </fieldset>
-<fieldset class="wide"><legend class="eyebrow">Near</legend>
-<div class="row"><input type="number" id="f-miles" step="0.1" min="0.1" max="5" aria-label="Miles"> <span class="muted">miles of one of these (name, lat, lng per line)</span></div>
-<textarea id="f-anchors" aria-label="Anchors" style="margin-top: 8px;"></textarea>
+<fieldset><legend>Near</legend>
+<div class="row"><span>Within <input type="number" id="f-miles" step="0.1" min="0.1" max="5" aria-label="Miles"> miles of one of these</span></div>
+<textarea id="f-anchors" aria-label="Places, one per line: name, lat, lng" style="margin-top: 6px;"></textarea>
+<p class="muted" style="margin: 2px 0 0;">One per line: name, lat, lng.</p>
 </fieldset>
-<div class="actions"><button type="button" class="btn" id="save">Save as default</button> <a href="#" id="reset">Reset to default</a> <span id="saved" class="note"></span></div>
+<div class="actions"><button type="button" class="btn" id="save">Use these filters</button> <a href="#" id="reset">Back to saved filters</a> <span id="saved" class="note"></span></div>
+<p class="muted" style="margin: 0;">Saved filters are what everyone sees here and what the morning email uses.</p>
 </form>
+</details>
 
-<p id="count"><b>Loading…</b></p>
-<div class="grid" id="grid"></div>
+<div id="list"></div>
 </section>
 
 <section data-panel="compare" hidden><div id="compare"></div></section>
 
-<section data-panel="offmarket" hidden><div class="card scroll"><table id="offtable"></table></div></section>
+<section data-panel="offmarket" hidden><div class="scroll"><table id="offtable"></table></div></section>
 
 <section data-panel="email" hidden>
-<form id="subscribe" class="card">
-<h3>New matches by email</h3>
-<p class="muted">One email in the morning, only when something new matches the saved defaults.</p>
+<form id="subscribe">
+<p>One email in the morning, only when something new matches the saved filters.</p>
 <div class="row"><input type="email" id="email" required aria-label="Email" placeholder="you@example.com"> <button type="submit" class="btn">Subscribe</button></div>
 <p id="subnote" class="note" style="margin: 8px 0 0;"></p>
 </form>
@@ -236,17 +223,18 @@ function app(M) {
   const siteName = (s) => SITE_NAMES[s] || s;
   const TYPES = ["brownstone", "walkup", "elevator", "new_dev", "unknown"];
   const EXCLUDES = ["new_dev", "basement", "park_ave"];
+  const GROUPS = ["2 bedrooms", "3 bedrooms", "4+ bedrooms", "Other"];
   const label = (l) => {
     const unit = String(l.unit || "").replace(/^#/, "");
     return unit ? l.address + " #" + unit : l.address;
   };
   const tel = (p) => "tel:" + String(p || "").replace(/[^\d+]/g, "");
   const quote = (s) => (s ? "“" + s.slice(0, 80) + (s.length > 80 ? "…" : "") + "”" : "");
-  const tag = (text, kind) => '<span class="tag' + (kind ? " " + kind : "") + '">' + h(text) + "</span>";
 
   let data = null;
   let defaults = null;
   let criteria = null;
+  let checkedAt = null;
   const picked = new Set();
 
   function fillForm(c) {
@@ -302,10 +290,12 @@ function app(M) {
 
   function contactLinks(l) {
     const out = [];
-    if (l.contact_phone) out.push('<a href="' + h(tel(l.contact_phone)) + '">Call' + (l.contact_name ? " " + h(l.contact_name) : "") + "</a>");
+    if (l.contact_phone) {
+      out.push('<a class="call" href="' + h(tel(l.contact_phone)) + '">Call ' + h(l.contact_name || "agent") + " " + h(l.contact_phone) + "</a>");
+    }
     if (l.contact_email) {
       const subject = "Inquiry: " + label(l);
-      out.push('<a href="mailto:' + h(l.contact_email) + "?subject=" + h(encodeURIComponent(subject)) + '">Email</a>');
+      out.push('<a href="mailto:' + h(l.contact_email) + "?subject=" + h(encodeURIComponent(subject)) + '">Email agent</a>');
     }
     return out;
   }
@@ -319,90 +309,119 @@ function app(M) {
     return new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" }).format(new Date(iso));
   }
 
+  // 2 bedrooms first, then 3, then the rest; best score first inside each.
   function scored() {
     return data.listings
       .filter((l) => M.matches(l, criteria))
       .map((l) => ({ l, s: M.score(l, criteria) }))
-      .sort((a, b) => b.s - a.s || (a.l.price || 1e9) - (b.l.price || 1e9));
+      .sort((a, b) => M.bedRank(a.l) - M.bedRank(b.l) || b.s - a.s || (a.l.price || 1e9) - (b.l.price || 1e9));
   }
 
-  function median(nums) {
-    const a = nums.filter((n) => typeof n === "number").sort((x, y) => x - y);
-    if (!a.length) return null;
-    const m = Math.floor(a.length / 2);
-    return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2);
-  }
-
-  function featureTags(l) {
+  function details(l) {
     const out = [];
-    if (l.dogs === "yes") out.push(tag("Dogs allowed", "good"));
-    else if (l.dogs === "no") out.push(tag("No dogs", "bad"));
-    else out.push(tag("Dogs not stated"));
-    if (l.laundry === "in_unit") out.push(tag("Laundry in unit", "good"));
-    else if (l.laundry === "building") out.push(tag("Laundry in building", "good"));
-    else if (l.laundry === "none") out.push(tag("No laundry", "bad"));
-    else out.push(tag("Laundry not stated"));
-    if (l.broker_fee) out.push(tag(l.broker_fee.length > 40 ? l.broker_fee.slice(0, 40) + "…" : l.broker_fee, /no fee|no broker/i.test(l.broker_fee) ? "good" : ""));
-    if (l.outdoor) out.push(tag("Outdoor space", "good"));
-    return out.join("");
+    if (l.dogs === "yes") out.push("dogs allowed");
+    else if (l.dogs === "no") out.push("no dogs");
+    else out.push("dogs not stated");
+    if (l.laundry === "in_unit") out.push("laundry in unit");
+    else if (l.laundry === "building") out.push("laundry in building");
+    else if (l.laundry === "none") out.push("no laundry");
+    else out.push("laundry not stated");
+    if (l.broker_fee) out.push(l.broker_fee.length > 40 ? l.broker_fee.slice(0, 40) + "…" : l.broker_fee);
+    if (l.outdoor) out.push("outdoor space");
+    return out.join(", ");
   }
 
-  function card(l, s, i, latest) {
+  function item(l, s, latest) {
     const marks = [];
-    if (latest && l.first_seen === latest) marks.push(tag("New", "mark"));
-    if (priceDrop(l)) marks.push(tag("Price drop", "mark"));
+    if (latest && l.first_seen === latest) marks.push("New");
+    const drop = priceDrop(l);
+    if (drop) marks.push("Was " + money(drop));
     const type = M.TYPE_LABEL[l.building_type] || "Unknown building";
-    const photo = l.photo_url
-      ? '<img src="' + h(l.photo_url) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
-      : "No photo";
+    const thumb = l.photo_url
+      ? '<img src="' + h(l.photo_url) + '" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+      : "";
     const facts = [
       l.beds !== null && l.beds !== undefined ? l.beds + " bd" : "",
       l.baths ? l.baths + " ba" : "",
       l.sqft ? l.sqft + " ft²" : "",
       M.floorLabel(l),
-      l.year_built ? "Built " + l.year_built : "",
+      type,
     ].filter(Boolean);
+    const net = typeof l.net_effective === "number" && l.net_effective !== l.price ? " (" + money(l.net_effective) + " net)" : "";
     const evidence = [l.light && "Light: " + quote(l.light), l.ceilings && "Ceilings: " + quote(l.ceilings)].filter(Boolean);
     const near = M.nearestAnchor(l, criteria);
-    const net = typeof l.net_effective === "number" && l.net_effective !== l.price ? money(l.net_effective) + " net" : "";
-    const drop = priceDrop(l);
+    const contact = contactLinks(l);
+    const phoneBit = l.contact_phone
+      ? ""
+      : '<a href="#" data-addphone="' + h(l.id) + '">' + (contact.length ? "Add agent phone" : "No agent phone yet. Add one") + "</a>";
     return (
-      '<article class="card listing">' +
-      '<div class="photo">' + photo + '<span class="badge">' + h(type) + "</span>" + (i === 0 ? '<span class="badge top">Top match</span>' : "") + "</div>" +
-      '<div class="body">' +
-      '<div class="title"><div><h3>' + h(label(l)) + "</h3>" +
-      '<div class="small muted">' + h(facts.join(" · ")) + "</div></div>" +
-      '<div class="price"><b>' + money(l.price) + "</b>" +
-      '<span class="small muted">' + [net, drop ? "was " + money(drop) : ""].filter(Boolean).map(h).join("<br>") + "</span></div></div>" +
-      (marks.length ? '<div class="tags">' + marks.join("") + "</div>" : "") +
-      '<div class="tags">' + featureTags(l) + "</div>" +
-      evidence.map((e) => '<p class="quote">' + h(e) + "</p>").join("") +
-      '<div class="small muted">Score ' + s + " · first seen " + h(day(l.first_seen)) + (near ? " · " + h(near.miles.toFixed(2) + " mi to " + near.name) : "") + "</div>" +
-      '<div class="foot"><span class="links">' + sourceLinks(l).concat(contactLinks(l)).join("") + "</span>" +
-      '<label><input type="checkbox" data-id="' + h(l.id) + '"' + (picked.has(l.id) ? " checked" : "") + ' aria-label="Compare ' + h(label(l)) + '"> Compare</label></div>' +
+      '<article class="item">' +
+      '<div class="thumb">' + thumb + "</div>" +
+      '<div class="text">' +
+      "<h3>" + h(label(l)) + ". " + money(l.price) + h(net) + (marks.length ? ' <span class="muted">' + h(marks.join(" · ")) + "</span>" : "") + "</h3>" +
+      "<p>" + h(facts.join(" · ")) + "</p>" +
+      '<p class="muted">' + h(details(l)) + "</p>" +
+      evidence.map((e) => '<p class="muted">' + h(e) + "</p>").join("") +
+      '<p class="muted">First seen ' + h(day(l.first_seen)) + (near ? " · " + h(near.miles.toFixed(2) + " mi to " + near.name) : "") + " · score " + s + "</p>" +
+      '<div class="links">' + contact.concat(sourceLinks(l)).join("") + phoneBit +
+      '<label><input type="checkbox" data-id="' + h(l.id) + '"' + (picked.has(l.id) ? " checked" : "") + ' aria-label="Compare ' + h(label(l)) + '">Compare</label></div>' +
+      (l.contact_phone
+        ? ""
+        : '<form class="addphone" data-form="' + h(l.id) + '">' +
+          '<input type="tel" name="phone" placeholder="Agent phone" aria-label="Agent phone" required>' +
+          '<input type="text" name="name" placeholder="Name (optional)" aria-label="Agent name">' +
+          '<button type="submit" class="btn">Save</button> <span class="note"></span></form>') +
       "</div></article>"
+    );
+  }
+
+  function summaryLine(rows) {
+    const run = data.run;
+    const [lo, hi] = criteria.price_target;
+    const inBudget = rows.filter(({ l }) => typeof l.price === "number" && l.price >= lo && l.price <= hi).length;
+    const latest = run && run.id;
+    const fresh = latest ? rows.filter(({ l }) => l.first_seen === latest).length : 0;
+    const parts = [
+      "<b>" + rows.length + " match" + (rows.length === 1 ? "" : "es") + "</b>",
+      inBudget + " in budget (" + money(lo) + "–" + money(hi) + ")",
+      fresh + " new",
+    ];
+    if (!run) return parts.join(" · ") + '<br><span class="dot stale"></span>No runs yet.';
+    const now = new Date(data.now);
+    const at = new Date(run.id);
+    const opts = { timeZone: "America/New_York" };
+    const time = new Intl.DateTimeFormat("en-US", { ...opts, hour: "numeric", minute: "2-digit" }).format(at);
+    const dayKey = (d) => new Intl.DateTimeFormat("en-CA", { ...opts, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+    const yesterday = new Date(now.getTime() - 86400000);
+    const when = dayKey(at) === dayKey(now) ? "today" : dayKey(at) === dayKey(yesterday) ? "yesterday" : "on " + day(run.id);
+    const failed = (run.sources || []).filter((s) => !s.ok).map((s) => siteName(s.site));
+    const hours = (now - at) / 3600000;
+    const checked = checkedAt
+      ? ", checked " + new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(checkedAt)
+      : "";
+    return (
+      parts.join(" · ") +
+      '<br><span class="muted"><span class="dot' + (hours > 26 || failed.length ? " stale" : "") + '"></span>Listings collected ' + h(time) + " ET " + h(when) + h(checked) +
+      (failed.length ? ". " + h(failed.join(" and ")) + " could not be read." : ".") + "</span>"
     );
   }
 
   function render() {
     const rows = scored();
     const latest = data.run && data.run.id;
-    const [lo, hi] = criteria.price_target;
-    const inTarget = rows.filter(({ l }) => typeof l.price === "number" && l.price >= lo && l.price <= hi).length;
-    const med = median(rows.map(({ l }) => (typeof l.net_effective === "number" ? l.net_effective : l.price)));
-    const fresh = latest ? rows.filter(({ l }) => l.first_seen === latest).length : 0;
-    const stat = (title, value, note) => '<div class="stat"><span class="eyebrow">' + h(title) + "</span><b>" + h(value) + '</b><span class="small muted">' + h(note) + "</span></div>";
-    $("stats").innerHTML =
-      stat("Matches", rows.length, "of " + data.listings.length + " tracked") +
-      stat("In target", inTarget, money(lo) + "–" + money(hi)) +
-      stat("Median rent", med === null ? "—" : money(med), "net effective, matches") +
-      stat("New today", fresh, "since the last run") +
-      stat("Off market", (data.off_market || []).length, "last 60 days");
-    $("sub").textContent = criteria.beds_min + "+ bedrooms · " + money(lo) + "–" + money(hi) + " target · StreetEasy, Zillow, Craigslist, RentHop, Corcoran";
-    $("count").innerHTML = "<b>" + rows.length + " match" + (rows.length === 1 ? "" : "es") + '</b> <span class="muted">· best first</span>';
-    $("grid").innerHTML = rows.length
-      ? rows.map(({ l, s }, i) => card(l, s, i, latest)).join("")
-      : '<p class="muted">Nothing matches these filters.</p>';
+    $("line").innerHTML = summaryLine(rows);
+    if (!rows.length) {
+      $("list").innerHTML = '<p class="muted" style="margin-top: 20px;">Nothing matches these filters.</p>';
+    } else {
+      let html = "";
+      for (let g = 0; g < GROUPS.length; g++) {
+        const inGroup = rows.filter(({ l }) => M.bedRank(l) === g);
+        if (!inGroup.length) continue;
+        html += '<h2 class="group">' + GROUPS[g] + " <span>" + inGroup.length + "</span></h2>";
+        html += inGroup.map(({ l, s }) => item(l, s, latest)).join("");
+      }
+      $("list").innerHTML = html;
+    }
     renderCompare();
   }
 
@@ -411,11 +430,10 @@ function app(M) {
     $("n-compare").textContent = list.length;
     if (list.length < 2) {
       $("compare").innerHTML =
-        '<p class="muted">' + (list.length ? "Tick one or two more listings to compare." : "Tick Compare on two or three listings to see them side by side.") + "</p>";
+        '<p class="muted" style="margin-top: 16px;">' + (list.length ? "Tick one or two more listings to compare." : "Tick Compare on two or three listings to see them side by side.") + "</p>";
       return;
     }
     const fields = [
-      ["Score", (l) => M.score(l, criteria)],
       ["Rent", (l) => rentCell(l)],
       ["Beds, baths", (l) => h((l.beds ?? "?") + " bd, " + (l.baths ?? "?") + " ba")],
       ["Size", (l) => h(l.sqft ? l.sqft + " sq ft" : "")],
@@ -431,12 +449,13 @@ function app(M) {
         const n = M.nearestAnchor(l, criteria);
         return n ? h(n.miles.toFixed(2) + " mi to " + n.name) : "";
       }],
+      ["Score", (l) => M.score(l, criteria)],
       ["Unverified", (l) => h(M.unverified(l).join(", "))],
-      ["Contact", (l) => [l.contact_name ? h(l.contact_name) : ""].concat(contactLinks(l), sourceLinks(l)).filter(Boolean).join("<br>")],
+      ["Contact", (l) => contactLinks(l).concat(sourceLinks(l)).join("<br>")],
     ];
     const head = "<thead><tr><th></th>" + list.map((l) => "<th>" + h(label(l)) + "</th>").join("") + "</tr></thead>";
     const body = "<tbody>" + fields.map(([name, f]) => "<tr><th>" + h(name) + "</th>" + list.map((l) => "<td>" + f(l) + "</td>").join("") + "</tr>").join("") + "</tbody>";
-    $("compare").innerHTML = '<div class="card scroll"><table>' + head + body + "</table></div>";
+    $("compare").innerHTML = '<div class="scroll" style="margin-top: 12px;"><table>' + head + body + "</table></div>";
   }
 
   function renderOff() {
@@ -451,48 +470,34 @@ function app(M) {
       : '<tbody><tr><td class="muted">None in the last 60 days.</td></tr></tbody>';
   }
 
-  function renderFooter() {
+  function renderStale() {
     const run = data.run;
-    const now = new Date(data.now);
-    if (!run) {
-      $("footer").innerHTML = '<span class="dot stale"></span>No runs yet.';
-      $("stale").hidden = false;
-      $("stale").textContent = "No listings have been collected yet.";
-      return;
-    }
-    const at = new Date(run.id);
-    const opts = { timeZone: "America/New_York" };
-    const time = new Intl.DateTimeFormat("en-US", { ...opts, hour: "numeric", minute: "2-digit" }).format(at);
-    const dayKey = (d) => new Intl.DateTimeFormat("en-CA", { ...opts, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-    const yesterday = new Date(now.getTime() - 86400000);
-    const when =
-      dayKey(at) === dayKey(now) ? "today" : dayKey(at) === dayKey(yesterday) ? "yesterday" : "on " + day(run.id);
-    const sources = (run.sources || []).map((s) => siteName(s.site) + " " + (s.ok ? "ok" : "failed")).join(", ");
-    const hours = (now - at) / 3600000;
-    const failed = (run.sources || []).some((s) => !s.ok);
-    $("footer").innerHTML =
-      '<span class="dot' + (hours > 26 || failed ? " stale" : "") + '"></span>Updated ' + h(time) + " ET " + h(when) +
-      (sources ? '<br><span title="' + h(sources) + '">' + h(sources) + "</span>" : "");
-    if (hours > 26) {
-      $("stale").hidden = false;
-      $("stale").textContent = "The last update was " + Math.round(hours) + " hours ago. The daily run may have failed.";
-    }
+    const hours = run ? (new Date(data.now) - new Date(run.id)) / 3600000 : Infinity;
+    $("stale").hidden = hours <= 26;
+    $("stale").textContent = !run
+      ? "No listings have been collected yet."
+      : "The last collection was " + Math.round(hours) + " hours ago. The morning run may have failed.";
   }
 
-  async function load() {
-    const res = await fetch("/clinton-hill/api/listings", { credentials: "same-origin" });
+  // Loads the latest listings from the database. Refresh calls this again; it
+  // shows whatever the morning run last collected, it doesn't collect.
+  async function load({ keepFilters = false } = {}) {
+    const res = await fetch("/clinton-hill/api/listings", { credentials: "same-origin", cache: "no-store" });
     if (res.status === 401) return location.reload();
     if (!res.ok) {
-      $("count").textContent = "Could not load listings (" + res.status + ").";
+      $("line").textContent = "Could not load listings (" + res.status + ").";
       return;
     }
     data = await res.json();
+    checkedAt = new Date();
     defaults = M.cleanCriteria(data.defaults);
-    criteria = defaults;
-    fillForm(criteria);
+    if (!keepFilters || !criteria) {
+      criteria = defaults;
+      fillForm(criteria);
+    }
     render();
     renderOff();
-    renderFooter();
+    renderStale();
   }
 
   for (const tab of document.querySelectorAll("[data-tab]")) {
@@ -502,23 +507,73 @@ function app(M) {
     });
   }
 
+  $("refresh").addEventListener("click", async () => {
+    const b = $("refresh");
+    b.disabled = true;
+    b.textContent = "Refreshing…";
+    try {
+      await load({ keepFilters: true });
+    } finally {
+      b.disabled = false;
+      b.textContent = "Refresh";
+    }
+  });
+
   $("filters").addEventListener("input", () => {
     if (!data) return;
     criteria = readForm();
+    $("saved").textContent = "";
     render();
   });
 
-  $("grid").addEventListener("change", (e) => {
+  $("list").addEventListener("change", (e) => {
     const id = e.target.dataset && e.target.dataset.id;
     if (!id) return;
     if (e.target.checked && picked.size >= 3) {
       e.target.checked = false;
-      $("count").innerHTML = '<b>Three at a time.</b> <span class="muted">Untick one to compare another.</span>';
+      window.alert("Three at a time. Untick one to compare another.");
       return;
     }
     if (e.target.checked) picked.add(id);
     else picked.delete(id);
     renderCompare();
+  });
+
+  $("list").addEventListener("click", (e) => {
+    const id = e.target.dataset && e.target.dataset.addphone;
+    if (!id) return;
+    e.preventDefault();
+    const form = [...document.querySelectorAll("[data-form]")].find((f) => f.dataset.form === id);
+    if (form) {
+      form.classList.toggle("open");
+      if (form.classList.contains("open")) form.phone.focus();
+    }
+  });
+
+  $("list").addEventListener("submit", async (e) => {
+    const form = e.target;
+    const id = form.dataset && form.dataset.form;
+    if (!id) return;
+    e.preventDefault();
+    const note = form.querySelector(".note");
+    note.textContent = "Saving…";
+    const res = await fetch("/clinton-hill/api/contact", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id, phone: form.phone.value, name: form.elements.name.value }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      note.textContent = body.error || "Not saved (" + res.status + ").";
+      return;
+    }
+    const l = data.listings.find((x) => x.id === id);
+    if (l) {
+      l.contact_phone = body.contact_phone;
+      if (body.contact_name) l.contact_name = body.contact_name;
+    }
+    render();
   });
 
   $("reset").addEventListener("click", (e) => {
@@ -532,7 +587,7 @@ function app(M) {
 
   $("save").addEventListener("click", async () => {
     if (!data) return;
-    if (!window.confirm("This changes the default for everyone and for the morning email")) return;
+    if (!window.confirm("Use these filters for everyone on this page and for the morning email?")) return;
     const res = await fetch("/clinton-hill/api/defaults", {
       method: "PUT",
       credentials: "same-origin",

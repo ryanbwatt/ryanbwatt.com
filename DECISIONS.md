@@ -343,9 +343,12 @@ couple of other people use it too.
 
 **Decision.** `/clinton-hill` is an app page like `/admin`: Pages Functions
 in `functions/clinton-hill/`, logic in `rentals/`, its own inline styles and
-one inline script. Since Dec 2026 those styles follow the Brief app (warm
-paper, cards, serif headings, dark mode), not the site's rules, which are for
-pages, not apps. It is unlisted: not in the nav, the sitemap or Projects,
+one inline script. Since Dec 2026 those styles take the Brief app's palette
+(warm paper, one serif title, dark mode) with the site's restraint: one type
+size, no capitals labels, chips or stat boxes, and listings as a list rather
+than a card grid, grouped 2 bedrooms, then 3, then 4+. The filters fold behind
+a link so listings are the first thing on a phone. The site's rules are for
+pages, not apps, so the palette and dark mode stay. It is unlisted: not in the nav, the sitemap or Projects,
 and every response says `noindex`. A shared password (the slug, held in
 `CH_PASSWORD` so it can change without a deploy) sets a signed 30-day cookie.
 Listings live in their own D1 database, `clinton-hill`, never in this
@@ -364,6 +367,10 @@ is secret beyond listings that are public anyway. What it costs:
   make it send on days with nothing new: that rule is in code, not settings.
 - Private anchors (a home address for the distance score) are entered on the
   page and stored in D1, not committed.
+- Agent phone numbers come from the morning run when a source shows one, and
+  anyone with the password can type one in on a listing. Ingest never
+  overwrites a phone with an empty field, so a typed-in number survives.
+- Refresh reloads what is in D1. It doesn't collect; only the morning run does.
 - Collection depends on what the sites let a scheduled run read. A failed
   source is reported, never treated as "nothing listed", so it can't mark
   listings off market.

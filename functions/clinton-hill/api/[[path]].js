@@ -11,6 +11,7 @@ import {
   getDefaults,
   putPendingSubscriber,
   saveDefaults,
+  setContact,
   unsubscribe,
 } from "../../../rentals/db.js";
 import { renderConfirm, sendEmail } from "../../../rentals/email.js";
@@ -18,6 +19,8 @@ import { hasValidCookie, html, json, missingConfig, sameSecret } from "../../../
 import { renderMessage } from "../../../rentals/page.js";
 import { confirmUrl, ingest, listingsPayload } from "../../../rentals/service.js";
 
+// 10–15 digits, with the usual separators.
+const PHONE = /^\+?[\d\s().-]{10,24}$/;
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i;
 
 function token() {
@@ -93,6 +96,17 @@ export async function onRequest(context) {
       return json({ defaults: await saveDefaults(env.CH_DB, input, now), updated_at: now });
     }
     return json({ error: "GET or PUT" }, 405);
+  }
+
+  if (route === "contact" && method === "POST") {
+    const input = await body(request);
+    const id = String((input && input.id) || "").slice(0, 300);
+    const phone = String((input && input.phone) || "").trim().slice(0, 40);
+    const name = String((input && input.name) || "").trim().slice(0, 120);
+    if (!id) return json({ error: "id is required" }, 400);
+    if (!PHONE.test(phone) || phone.replace(/\D/g, "").length < 10) return json({ error: "That doesn't look like a phone number." }, 400);
+    const ok = await setContact(env.CH_DB, id, name, phone);
+    return ok ? json({ ok: true, contact_phone: phone, contact_name: name || null }) : json({ error: "listing not found" }, 404);
   }
 
   if (route === "subscribe" && method === "POST") {
