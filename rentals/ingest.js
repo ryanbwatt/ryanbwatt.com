@@ -55,13 +55,33 @@ function cleanFloor(v) {
   return Number.isFinite(n) && n >= 1 && n <= 60 ? String(n) : "unknown";
 }
 
+// Search results, area indexes and building pages aren't a listing: drop them.
+// Tested on host + path only, so a query string can't trip it.
+const NOT_LISTING = [
+  /^(www\.)?streeteasy\.com\/for-rent\//i,
+  /^(www\.)?streeteasy\.com\/building\/[^/]+\/?$/i, // building, no unit
+  /^(www\.)?zillow\.com\/(b|apartments)\//i,
+  /^(www\.)?renthop\.com\/apartments-for-rent/i,
+  /\/rentals(\/|$)/i,
+  /\/search(\/|$)/i,
+];
+export function isListingUrl(url) {
+  try {
+    const u = new URL(url);
+    const path = u.host + u.pathname;
+    return !NOT_LISTING.some((re) => re.test(path));
+  } catch {
+    return false;
+  }
+}
+
 function cleanSources(v) {
   if (!Array.isArray(v)) return [];
   const out = [];
   for (const s of v) {
     const site = text(s && s.site, 40);
     const url = text(s && s.url, 1000);
-    if (!site || !url || !/^https?:\/\//i.test(url)) continue;
+    if (!site || !url || !/^https?:\/\//i.test(url) || !isListingUrl(url)) continue;
     const key = site.toLowerCase();
     if (!out.some((o) => o.site === key && o.url === url)) out.push({ site: key, url });
   }
@@ -144,7 +164,7 @@ function mergeFields(old, fresh) {
     if (v === null || v === undefined || v === "unknown") continue;
     out[k] = v;
   }
-  const sources = [...(old.sources || [])];
+  const sources = (old.sources || []).filter((s) => isListingUrl(s.url));
   for (const s of fresh.sources || []) {
     if (!sources.some((o) => o.site === s.site && o.url === s.url)) sources.push(s);
   }
@@ -199,7 +219,10 @@ export function planIngest(existing, run, { repeat = false } = {}) {
     for (const old of existing.values()) {
       if (seen.has(old.id) || old.off_market_at) continue;
       const missed = { ...(old.missed || {}) };
-      const sites = [...new Set((old.sources || []).map((s) => s.site))];
+      // No sources left (their links were search pages): count misses
+      // against every site this run read, so it can still go off market.
+      const own = [...new Set((old.sources || []).map((s) => s.site))];
+      const sites = own.length ? own : Object.keys(run.sources).filter((s) => okSource(run.sources[s]));
       let changed = false;
       for (const site of sites) {
         if (okSource(run.sources[site])) {
