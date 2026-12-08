@@ -23,12 +23,10 @@ const { title, description, photo, gallery, as } = Astro.props;
 // "About · Ryan Watt"; the homepage is just "Ryan Watt".
 const pageTitle = !title || title === "Ryan Watt" ? "Ryan Watt" : `${title} · Ryan Watt`;
 
-// The nav: listed Markdown pages, plus /clinton-hill, which is a Pages
-// Function (behind its own password), not a page in the collection.
-const nav = [
-  ...(await listedPages()).map((p) => ({ href: `/${p.id}`, title: p.data.title, order: p.data.order ?? Infinity })),
-  { href: "/clinton-hill", title: "Clinton Hill", order: 10 },
-].sort((a, b) => a.order - b.order);
+// The nav: listed Markdown pages. (/clinton-hill is linked from Projects.)
+const nav = (await listedPages())
+  .map((p) => ({ href: `/${p.id}`, title: p.data.title, order: p.data.order ?? Infinity }))
+  .sort((a, b) => a.order - b.order);
 
 // Identity metadata. One preferred portrait, one description and one list of
 // profiles, so search engines and link previews all pick the same photo and

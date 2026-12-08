@@ -4,6 +4,8 @@ order: 6
 description: Everything Ryan Watt has built, one line each.
 ---
 
+- Palladium. Helping small businesses run on AI. MCG, StayRooted, MK Donation Project.
+- [Clinton Hill](/clinton-hill). Daily digest of new apartment listings near home. Password protected.
 - [Gallery Assistant](https://gallery-assistant.pages.dev/). Sorts a gallery's collector inquiries and drafts replies. Demo data is fictional.
 - Gallery Skills. Claude Skills for press releases, artwork records and collector emails; a press kit went from 2 hours to 30 minutes.
 - Account Command Center. Drafts quarterly business reviews from usage data in 45 minutes instead of hours. [GitHub](https://github.com/ryanbwatt/account-command-center).
