@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git pull --ff-only || echo \"!!! WARNING: git pull --ff-only FAILED. This branch may be stale, diverged, or have no upstream. Resolve it before making changes. !!!\""
+          }
+        ]
+      }
+    ]
+  }
+}
