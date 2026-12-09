@@ -268,6 +268,13 @@ contact_name, contact_phone, contact_email, and sources: [{ site, url }]. Merge
 the same apartment found on two sites into one listing with both sources.
 Never guess a value: leave it null or unknown.
 
+Agent contact, every listing:
+- Set contact_name and contact_phone when the source shows them.
+  StreetEasy: the "Listed by" agent; if no direct number, the brokerage's main
+  line, with contact_name "<Brokerage> (office)". Craigslist: the number in the
+  post body, if any. Zillow, RentHop, Corcoran: the listing agent's number.
+- Never invent or guess a number. Leave both fields null if none is shown.
+
 POST it as JSON to https://ryanwatt.ca/clinton-hill/api/ingest with header
 "Authorization: Bearer $CH_INGEST_TOKEN":
 { "run_id": "<now, ISO UTC>", "sources": { "streeteasy": "ok", ... },
@@ -277,6 +284,9 @@ Reply starting "From Claude – Clinton Hill listings:" with the response
 counts (new, updated, off_market, geocoded, matched_new, close_new,
 price_drops, emailed) and each source's status.
 ```
+
+Ingest never overwrites a stored contact with an empty value (mergeFields in
+rentals/ingest.js).
 
 ### Sunday check
 
