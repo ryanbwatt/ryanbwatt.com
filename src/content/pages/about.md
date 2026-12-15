@@ -40,5 +40,3 @@ Engineering team from 2 to 8 while revenue grew 4x.
 
 **Top Performer.** 2023 (199% of quota), 2024 (161%, $1.33M) and H1 2025
 worldwide (120%), plus the 2025 Top Net Booking Award.
-
-**Artsy.** 300% of supply target and 140% net retention selling to galleries.
