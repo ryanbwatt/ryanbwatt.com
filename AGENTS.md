@@ -141,10 +141,11 @@ Facts kept in step with LinkedIn: technical owner of AI adoption at Kaltura
 AT&T, PwC, General Motors, Thomson Reuters and the United Nations (State Farm
 and Raytheon in the role's full description); earlier book J.P. Morgan Chase,
 Vanguard and NVIDIA, always in the past tense; J.P. Morgan knowledge platform,
-350K employees, KPI beaten by 7.3%; 2024 Top Performer is the full year (not H1);
+350K employees, KPI beaten by 7.3%; Top Performer awards are worldwide: 2023, H1 2024 and H1 2025 (161% and $1.33M are full-year 2024 quota figures);
 Top Performer three years running, $2.5M+ new ARR since 2023; Revin CS and
-Forward Deployed Engineering team scaled from 2 to 8 people; Kaltura Media &
-Telecom 50+ accounts; U.S. national champion (team) at Columbia.
+Forward Deployed Engineering team scaled from 2 to 8 people; Kaltura titles: Customer Success Manager, Media & Telecom (Sep 2020–Sep 2022), then Customer Success Manager, Enterprise (Oct 2022–Jan 2026);
+Kaltura Media & Telecom 50+ accounts; Revin Jan–Sep 2026; Columbia BA, Art
+History (concentration in Psychology), May 2020, Dean's List (no Latin honors); U.S. national champion (team) at Columbia.
 
 **Summaries travel with the facts.** Each page's `description` is its meta
 description and its line in `/llms.txt`, which agents read first. When a role,
