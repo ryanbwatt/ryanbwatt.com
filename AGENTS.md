@@ -222,7 +222,9 @@ with tests (`npm test`). Rules:
 
 ## Clinton Hill rental search
 
-`/clinton-hill` is an app page behind a password, like `/admin` (decision 17).
+`/clinton-hill` is an app page like `/admin` (decision 17). Since Dec 2026 anyone can
+view it; the writes (shared filters, agent contacts, email sign-up) still need the
+password, entered at `/clinton-hill?login`.
 It is not a site page and doesn't follow the page rules above: own inline
 styles, one inline script, a full-width table. Since Nov 30 2026 it has one
 nav link (in `src/layouts/Base.astro`); otherwise nothing for it goes in
