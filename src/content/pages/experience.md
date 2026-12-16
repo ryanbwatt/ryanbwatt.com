@@ -14,7 +14,7 @@ and earlier for J.P. Morgan Chase, Vanguard and NVIDIA. Worldwide Top Performer
 Rejoined Kaltura as technical owner of AI adoption for about 20 enterprise accounts, including AT&T, PwC, General Motors, Thomson Reuters and the United Nations, from first deployment through renewal.
 
 - Built a Python MCP server that connects Salesforce, call recordings, tickets and docs and runs my account work as scheduled agent workflows with an approval step. It drafts a quarterly business review from usage data in a few minutes instead of hours ([code](https://github.com/ryanbwatt/account-command-center)).
-- Build working AI avatar and agent demos in code on Kaltura's agent SDK and APIs, tailored to each customer's use case.
+- Build working conversational AI agent demos and proofs of concept in code on Kaltura's agent SDK and APIs, tailored to each customer's use case.
 - Own adoption, renewal and expansion for Fortune 500 accounts, including State Farm and Raytheon.
 - Part of Kaltura's AI Business Development team, bringing Kaltura's agent products to existing customers.
 
@@ -48,5 +48,12 @@ champion and Eastern Sprints champion. Harvard Business School Online CORe.
 
 **Certifications.** AWS Certified Cloud Practitioner.
 
-**Skills.** Python, MCP servers, Claude Code, AI agent and avatar builds on
-Kaltura's agent SDK and APIs, Salesforce, Gong.
+**Technical skills.** AI agents, conversational AI, Model Context Protocol (MCP)
+servers, Claude Code, prompt engineering, proofs of concept, Python, SQL
+(Databricks), REST APIs, Kaltura's agent SDK and APIs, AWS.
+
+**Customer skills.** Customer success, account management, adoption, renewals
+and expansion, customer retention, pricing and packaging, executive
+relationships.
+
+**Tools.** Salesforce, DealHub (CPQ), Gong, Databricks, Cloudflare.

@@ -6,7 +6,7 @@ description: "Ryan Watt's running and rowing results, each linked to the officia
 
 ## Running
 
-Personal bests: marathon 2:41:17 (Chicago, 2022) and half marathon 1:20:29
+PBs: marathon 2:41:17 (Chicago, 2022) and half marathon 1:20:29
 (Staten Island, 2019).
 
 <table id="races">
@@ -15,7 +15,7 @@ Personal bests: marathon 2:41:17 (Chicago, 2022) and half marathon 1:20:29
   </thead>
   <tbody>
       <tr><td>24 Sep 2023</td><td><a href="https://berlin.r.mikatiming.com/2023/?content=detail&idp=HCH3C0OH76EE5&lang=EN_CAP">BMW Berlin Marathon</a></td><td>Marathon</td><td>2:53:31</td><td>264th, M20–29</td></tr>
-      <tr><td>17 Apr 2023</td><td><a href="https://results.baa.org/2023/?content=detail&idp=9TGHS6FF17EDDD&lang=EN_CAP&event=R">Boston Marathon</a></td><td>Marathon</td><td>2:46:06</td><td></td></tr>
+      <tr><td>17 Apr 2023</td><td><a href="https://results.baa.org/2023/?content=detail&idp=9TGHS6FF17EDDD&lang=EN_CAP&event=R">Boston Marathon</a></td><td>Marathon</td><td>2:46:06</td><td>966th, men</td></tr>
       <tr><td>9 Oct 2022</td><td><a href="https://chicago-history.r.mikatiming.com/2025/?content=detail&idp=9TGG963826E8F1&event=MAR_9TGG9638119&lang=EN_CAP">Bank of America Chicago Marathon</a></td><td>Marathon</td><td>2:41:17</td><td>35th, M20–24</td></tr>
       <tr><td>5 Jun 2022</td><td><a href="https://startlinetiming.com/en/races/2022/whistlerhalf/event/30K">Whistler 30K</a></td><td>30K</td><td>2:14:25</td><td>1st of 10, M20–29</td></tr>
       <tr><td>1 May 2022</td><td><a href="https://bmovanmarathon.ca/podium-2022">BMO Vancouver Marathon</a></td><td>Marathon</td><td>2:57:41</td><td>2nd, M20–24</td></tr>
@@ -34,7 +34,7 @@ Full record on [NYRR](https://results.nyrr.org/runner/34525309/races).
 
 ## Rowing
 
-**[Columbia lightweights](https://gocolumbialions.com/sports/lightweight-rowing/roster/ryan-watt/11068).**
+**Columbia lightweights.**
 [IRA national champions](https://gocolumbialions.com/news/2018/6/3/211717595)
 in 2018, and Eastern Sprints team points champions
 ([Jope Cup](https://gocolumbialions.com/news/2018/5/16/211716010)) the same
