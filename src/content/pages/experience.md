@@ -1,7 +1,7 @@
 ---
 title: Experience
 order: 2
-description: Ryan Watt's experience. Technical owner of AI adoption at Kaltura for customers including AT&T, PwC, General Motors, Thomson Reuters and the United Nations, and earlier J.P. Morgan Chase, Vanguard and NVIDIA. Head of Customer Success at Revin.
+description: Ryan Watt's experience. Technical owner of AI adoption at Kaltura for customers including AT&T, PwC, General Motors, Thomson Reuters and the United Nations, and earlier J.P. Morgan Chase, Vanguard and NVIDIA. Head of Customer Success at Revin, January to September 2026. Columbia BA, art history.
 ---
 
 Enterprise customer success and account management in AI and video. Six years
@@ -36,7 +36,7 @@ from 2 to 8 people. Customers went from 30 to 100+ and revenue grew 4x.
 
 </details>
 
-**Kaltura.** Senior Customer Success Manager, Enterprise, 2022–2026.
+**Kaltura.** Customer Success Manager, Enterprise, 2022–2026.
 AI rollouts for J.P. Morgan Chase, NVIDIA, Vanguard and ADP, and $2.5M+ in new ARR.
 
 <details><summary>More</summary>
@@ -49,31 +49,22 @@ target KPI by 7.3%. $2.5M+ in new ARR since 2023.
 
 - 2025 Top Net Booking Award, worldwide
 - H1 2025 Top Performer, worldwide: 120% of quota, $555K
-- 2024 Top Performer, North America: 161% of quota, $1.33M
-- 2023 Top Performer, North America: 199% of quota, $674K
+- H1 2024 Top Performer, worldwide; 161% of 2024 quota, $1.33M
+- 2023 Top Performer, worldwide: 199% of quota, $674K
 
 </details>
 
-**Kaltura.** Senior Customer Success Manager, Media & Telecom (promoted), 2021–2022.
-Strategic broadcaster and publisher accounts, including O'Reilly Media and Atmosphere TV.
-
-<details><summary>More</summary>
-
-Promoted to run a portfolio of large strategic broadcaster and publisher
-accounts, mostly in the US: OTTera, Canela Media, Middle East Broadcasting
-Networks, O'Reilly Media and Atmosphere TV. Led the cross-company margin
-improvement initiative after Kaltura's July 2021 IPO.
-
-</details>
-
-**Kaltura.** Customer Success Manager, Media & Telecom, 2020–2021.
-Adoption, retention and expansion for 50+ broadcaster and publisher accounts, including ESPN, CBS and PBS.
+**Kaltura.** Customer Success Manager, Media & Telecom, 2020–2022.
+Adoption, retention and expansion for 50+ broadcaster and publisher accounts, including ESPN, CBS, PBS and O'Reilly Media.
 
 <details><summary>More</summary>
 
 Ran a portfolio of 50+ broadcaster and publisher accounts on the Cloud
 TV stack, including ESPN, CBS, PBS, WarnerMedia, The Weather Channel and
-MotorTrend.
+MotorTrend, and later large strategic accounts, mostly in the US: OTTera,
+Canela Media, Middle East Broadcasting Networks, O'Reilly Media and Atmosphere
+TV. Led the cross-company margin improvement initiative after Kaltura's July
+2021 IPO.
 
 </details>
 
@@ -100,8 +91,8 @@ internships.
 
 </details>
 
-**Education.** Columbia University, BA in psychology and art history, magna
-cum laude. Varsity lightweight rowing: U.S. National Champion and Eastern
+**Education.** Columbia University, BA in art history (concentration in
+psychology), 2020, Dean's List. Varsity lightweight rowing: U.S. National Champion and Eastern
 Sprints Champion. Harvard Business School Online CORe.
 
 **Certifications.** Google Data Analytics, Google AI & Prompting Essentials,

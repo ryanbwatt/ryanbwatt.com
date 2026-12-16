@@ -7,8 +7,8 @@ description: Ryan Watt is the technical owner of AI adoption for enterprise cust
 <img src="/ryan-watt.jpg" width="128" height="130" alt="Ryan Watt" />
 
 I'm the technical owner of AI adoption for enterprise customers at
-[Kaltura](https://corp.kaltura.com). I studied psychology and art history at
-Columbia, where I rowed Division I. I spend most of my free time running or
+[Kaltura](https://corp.kaltura.com). I studied art history, with a
+concentration in psychology, at Columbia, where I rowed Division I. I spend most of my free time running or
 looking at art.
 
 <!--email_off--><a href="mailto:ryanbwatt@gmail.com">ryanbwatt&#64;gmail.com</a><!--/email_off-->,
@@ -38,5 +38,5 @@ portfolio.
 customer success as an AI-native function. Grew the CS and Forward Deployed
 Engineering team from 2 to 8 while revenue grew 4x.
 
-**Top Performer.** 2023 (199% of quota), 2024 (161%, $1.33M) and H1 2025
-worldwide (120%), plus the 2025 Top Net Booking Award.
+**Top Performer, worldwide.** 2023 (199% of quota), H1 2024 (161% of 2024
+quota, $1.33M) and H1 2025 (120%), plus the 2025 Top Net Booking Award.
