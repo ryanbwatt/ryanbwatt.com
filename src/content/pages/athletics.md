@@ -6,7 +6,7 @@ description: "Ryan Watt's running and rowing results, each linked to the officia
 
 ## Running
 
-Personal bests: marathon 2:41:17 (Chicago, 2022) and half marathon 1:20:29
+PBs: marathon 2:41:17 (Chicago, 2022) and half marathon 1:20:29
 (Staten Island, 2019).
 
 <table id="races">
@@ -34,7 +34,7 @@ Full record on [NYRR](https://results.nyrr.org/runner/34525309/races).
 
 ## Rowing
 
-**[Columbia lightweights](https://gocolumbialions.com/sports/lightweight-rowing/roster/ryan-watt/11068).**
+**Columbia lightweights.**
 [IRA national champions](https://gocolumbialions.com/news/2018/6/3/211717595)
 in 2018, and Eastern Sprints team points champions
 ([Jope Cup](https://gocolumbialions.com/news/2018/5/16/211716010)) the same

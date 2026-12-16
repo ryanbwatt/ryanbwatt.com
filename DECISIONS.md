@@ -264,7 +264,7 @@ rowing team titles are a short section of bold-name items below the table.
 (The Sport / Year filter script, `public/athletics.js`, was removed in Dec
 2026: eleven rows don't need it, and the separate personal-bests table
 repeated two of them.) `/writing` lists published essays, one plain sentence
-each, plus one line on what's next; unwritten titles are not listed. Writing is last in the
+each, and essays in progress as unlinked bold titles with one sentence, no status line. Writing is last in the
 nav. Places show the best category placing (age group, usually) rather than
 overall. Rowing lists team titles (IRA nationals, Jope Cup) linked to the
 Columbia announcement, not individual 3V/4V results. Only results verified
