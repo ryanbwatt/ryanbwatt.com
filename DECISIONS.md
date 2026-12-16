@@ -379,6 +379,12 @@ is secret beyond listings that are public anyway. What it costs:
   asks the US Census geocoder, a free public service with no key. Its
   answer is approximate; the email says "location unverified" when there is none.
 
+**Update, Dec 2026.** Viewing is now public: the page and the listings API need no
+password. The writes stay behind it, entered at `/clinton-hill?login`: saving the
+shared filters changes everyone's morning email, contacts overwrite stored agent
+numbers, and sign-up sends email to any typed address. Opening those to anyone
+would let a stranger rewrite the list or send mail from the site.
+
 ## 18. Experience is the full digital resume, aligned with LinkedIn
 
 **Context.** Experience hid each role's detail behind a "More" dropdown, and

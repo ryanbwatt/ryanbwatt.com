@@ -376,17 +376,20 @@ test("price drop is today's fall only", () => {
 
 // --- The gate --------------------------------------------------------------
 
-test("gate: form when signed out, app with a valid cookie", async () => {
+test("gate: app is public, ?login shows the form unless signed in", async () => {
   const env = fakeEnv();
   const out = await gatePage.onRequestGet({ request: new Request("https://ryanwatt.ca/clinton-hill"), env });
   assert.equal(out.status, 200);
-  assert.match(await out.text(), /type="password"/);
+  assert.match(await out.text(), /Use these filters/);
   assert.equal(out.headers.get("x-robots-tag"), "noindex, nofollow");
+  const login = await gatePage.onRequestGet({ request: new Request("https://ryanwatt.ca/clinton-hill?login"), env });
+  assert.match(await login.text(), /type="password"/);
   const signedIn = await gatePage.onRequestGet({
-    request: new Request("https://ryanwatt.ca/clinton-hill", { headers: { cookie: await cookieHeader(env) } }),
+    request: new Request("https://ryanwatt.ca/clinton-hill?login", { headers: { cookie: await cookieHeader(env) } }),
     env,
   });
   assert.match(await signedIn.text(), /Use these filters/);
+  assert.equal((await apiCall(env, "listings")).status, 200, "listings are public");
 });
 
 test("gate: bad password, then the right one", async () => {
@@ -434,14 +437,15 @@ test("gate: forged and expired cookies, and the API without a cookie", async () 
   const expired = await cookieHeader(env, Date.now() - (MAX_AGE + 60) * 1000);
   for (const cookie of [forged, other, expired, "ch=garbage", ""]) {
     const page = await gatePage.onRequestGet({
-      request: new Request("https://ryanwatt.ca/clinton-hill", { headers: { cookie } }),
+      request: new Request("https://ryanwatt.ca/clinton-hill?login", { headers: { cookie } }),
       env,
     });
     assert.match(await page.text(), /type="password"/, `cookie "${cookie.slice(0, 20)}" should not get in`);
-    const res = await apiCall(env, "listings", { headers: { cookie } });
+    const res = await apiCall(env, "defaults", { method: "PUT", headers: { cookie, "content-type": "application/json" }, body: "{}" });
     assert.equal(res.status, 401);
   }
-  assert.equal((await apiCall(env, "listings", { headers: { cookie: await cookieHeader(env) } })).status, 200);
+  const good = await apiCall(env, "defaults", { method: "PUT", headers: { cookie: await cookieHeader(env), "content-type": "application/json" }, body: "{}" });
+  assert.equal(good.status, 200);
 });
 
 test("nothing is served without the secrets", async () => {

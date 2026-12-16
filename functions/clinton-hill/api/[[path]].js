@@ -1,6 +1,7 @@
 // /clinton-hill/api/* — JSON for the page, the shared defaults, email
-// subscriptions, and the daily ingest. Every route needs the page cookie
-// except ingest (bearer token), confirm and unsubscribe (their own tokens).
+// subscriptions, and the daily ingest. Reading listings is public. Every write
+// needs the page cookie, except ingest (bearer token), confirm and unsubscribe
+// (their own tokens).
 //
 // Env: CH_PASSWORD, CH_COOKIE_SECRET, CH_INGEST_TOKEN, RESEND_API_KEY
 // (secrets); CH_DB (D1 binding); optional CH_FROM, CH_SITE.
@@ -77,12 +78,14 @@ export async function onRequest(context) {
       : html(renderMessage("Not found", "That link is not valid any more.", "warn"), 404);
   }
 
-  // --- Everything else needs the page cookie -----------------------------
-
-  if (!(await hasValidCookie(request, env.CH_COOKIE_SECRET))) return json({ error: "password required" }, 401);
-
   if (route === "listings" && method === "GET") {
     return json(await listingsPayload(env));
+  }
+
+  // --- Everything else (writes) needs the page cookie ----------------------
+
+  if (!(await hasValidCookie(request, env.CH_COOKIE_SECRET))) {
+    return json({ error: "Only the owner can change this. Sign in at /clinton-hill?login." }, 401);
   }
 
   if (route === "defaults") {
