@@ -20,8 +20,9 @@ decisions, is in [DECISIONS.md](DECISIONS.md).
 
 ## What this is
 
-A deliberate reconstruction of [patrickcollison.com](https://patrickcollison.com)
-— not an homage to its restraint, but a copy of its actual construction.
+Modeled closely on [patrickcollison.com](https://patrickcollison.com): not an
+homage to its restraint, but a study of how it is actually built, rebuilt from
+scratch in my own code.
 
 His site is not minimally designed. It is *undesigned*: a page from the mid
 2000s that was never revisited. 13px Helvetica on white. Default-blue
