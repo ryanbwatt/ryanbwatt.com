@@ -116,11 +116,13 @@ sips -Z 500  -s format jpeg -s formatOptions 80 in.jpg --out public/photos/thumb
 
 ## Experience
 
-Each role is one paragraph in the house pattern, **Company.** title, years,
-then one sentence, followed by a native `<details><summary>More</summary>`
-holding the full description. Leave blank lines inside it so the Markdown is
-parsed. The timeline that used to sit in the left column was removed in Nov
-2026 (decision 16); the years are plain text in each role.
+The site's digital resume, written to match LinkedIn line for line (decision
+18). Each role is **Company.** title, Month Year–Month Year, then one opening
+sentence, then a plain `- ` list of results with the hands-on part and the
+outcome. No `<details>` dropdowns: everything is on the page. LinkedIn carries
+the same opening sentence and results; the site may add more, never different
+numbers. The timeline that used to sit in the left column was removed in Nov
+2026 (decision 16).
 
 ## How a page is written
 
@@ -144,7 +146,7 @@ Vanguard and NVIDIA, always in the past tense; J.P. Morgan knowledge platform,
 350K employees, KPI beaten by 7.3%; Top Performer awards are worldwide: 2023, H1 2024 and H1 2025 (161% and $1.33M are full-year 2024 quota figures);
 Top Performer three years running, $2.5M+ new ARR since 2023; Revin CS and
 Forward Deployed Engineering team scaled from 2 to 8 people; Kaltura titles: Customer Success Manager, Media & Telecom (Sep 2020–Sep 2022), then Customer Success Manager, Enterprise (Oct 2022–Jan 2026);
-Kaltura Media & Telecom 50+ accounts; Revin Jan–Sep 2026; Columbia BA, Art
+Kaltura Media & Telecom about 50 accounts; pricing and packaging initiative (43% margins, $840K) sits in the Media & Telecom role, after the July 2021 IPO; Revin Jan–Sep 2026; Columbia BA, Art
 History (concentration in Psychology), May 2020, Dean's List (no Latin honors); U.S. national champion (team) at Columbia.
 
 **Summaries travel with the facts.** Each page's `description` is its meta
