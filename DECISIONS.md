@@ -378,3 +378,20 @@ is secret beyond listings that are public anyway. What it costs:
   an unknown location passes rather than failing every listing, and ingest
   asks the US Census geocoder, a free public service with no key. Its
   answer is approximate; the email says "location unverified" when there is none.
+
+## 18. Experience is the full digital resume, aligned with LinkedIn
+
+**Context.** Experience hid each role's detail behind a "More" dropdown, and
+the numbers had drifted from LinkedIn and the resume (50+ vs about 50 accounts,
+which role the pricing work sits under). Recruiters and agents read both.
+
+**Decision.** No dropdowns. Each role shows its opening sentence and a plain
+list of results, the same text LinkedIn carries, plus anything longer the site
+can hold (award detail, account lists). Titles and dates follow the resume on
+file, except Revin, shown January to September 2026. One number per fact
+across the site, LinkedIn and the resume.
+
+**Consequence.** The page is longer and reads like a resume, which is the
+point. Any fact change now lands on LinkedIn and this page together, with the
+`description` updated in the same PR.
+
