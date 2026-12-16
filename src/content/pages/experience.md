@@ -13,7 +13,7 @@ and earlier for J.P. Morgan Chase, Vanguard and NVIDIA. Worldwide Top Performer
 **[Kaltura](https://corp.kaltura.com).** Senior Account Manager, Emerging Markets, September 2026–present.
 Rejoined Kaltura as technical owner of AI adoption for about 20 enterprise accounts, including AT&T, PwC, General Motors, Thomson Reuters and the United Nations, from first deployment through renewal.
 
-- Built a Python MCP server that connects Salesforce, call recordings, tickets and docs and runs my account work as scheduled agent workflows with an approval step. It drafts a quarterly business review from usage data in 45 minutes instead of hours ([code](https://github.com/ryanbwatt/account-command-center)).
+- Built a Python MCP server that connects Salesforce, call recordings, tickets and docs and runs my account work as scheduled agent workflows with an approval step. It drafts a quarterly business review from usage data in a few minutes instead of hours, and the drafts are better than the ones I wrote by hand ([code](https://github.com/ryanbwatt/account-command-center)).
 - Build working AI avatar and agent demos in code on Kaltura's agent SDK and APIs, tailored to each customer's use case.
 - Own adoption, renewal and expansion for Fortune 500 accounts, including State Farm and Raytheon.
 - Part of Kaltura's AI Business Development team, bringing Kaltura's agent products to existing customers.
