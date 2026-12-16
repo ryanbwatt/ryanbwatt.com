@@ -27,7 +27,7 @@ Before and after are my time per run, start to finish, including review.
 Monthly hours saved is the time saved per run multiplied by how often it
 runs.
 
-## My $40/month AI stack
+## My $40 a month AI stack
 
 What I pay for myself. Employer workspaces are separate, paid for by the
 employer, and never share data with this stack.
@@ -35,7 +35,7 @@ employer, and never share data with this stack.
 | Job | Tool | A month | What it does |
 | --- | --- | --- | --- |
 | Research | Perplexity Pro | $20 | Anything that needs a current, cited source: companies, markets, people |
-| Drafting and Skills | Claude Pro | $20 | Thinking, first drafts, and writing the Skills that make a task repeatable |
+| Drafting and Skills | Claude Pro | $20 | Thinking, first drafts and writing the Skills that make a task repeatable |
 | Local execution | Claude Code, GitHub, Cloudflare Pages | $0 extra | Changes files and runs scripts and scheduled jobs; GitHub versions every Skill and site; Cloudflare deploys on every push |
 
 How a task gets routed:

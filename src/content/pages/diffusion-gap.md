@@ -1,10 +1,8 @@
 ---
 title: The Diffusion Gap
 nav: false
-description: Why big companies use so little of what AI can do, and who closes the gap. Ryan Watt, December 2026.
+description: Why big companies use so little of what AI can do, and who closes the gap. By Ryan Watt.
 ---
-
-**The Diffusion Gap**
 
 Large companies have bought AI faster than they have learned to use it. Most of the value is still sitting in the space between the two.
 
@@ -26,7 +24,7 @@ Small businesses have no one in that seat. The owner does it or it does not happ
 
 That is the part of the gap I find most interesting, and the one I plan to write about next.
 
-**Sources**
+## Sources
 
 - McKinsey, [The State of AI in 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
 - U.S. Census Bureau, [The Microstructure of AI Diffusion](https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html)

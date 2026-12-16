@@ -22,6 +22,13 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     `- [About](${base}/): who Ryan is, selected work and how to reach him.`,
     "",
+    "## AI work",
+    "",
+    "- [Account Command Center](https://github.com/ryanbwatt/account-command-center): Python MCP server that runs account work as scheduled agent workflows with an approval step.",
+    `- [The Diffusion Gap](${base}/diffusion-gap)`,
+    `- [Workflows](${base}/workflows)`,
+    `- [Prompts](${base}/prompts)`,
+    "",
     "## Pages",
     "",
     ...lines,
@@ -30,6 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     "- [LinkedIn](https://www.linkedin.com/in/ryanwattny/)",
     "- [GitHub](https://github.com/ryanbwatt)",
+    "- [Instagram](https://www.instagram.com/ryanwatt.ca/)",
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

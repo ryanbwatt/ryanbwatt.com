@@ -132,7 +132,10 @@ The same few patterns on every page, so nothing reads as designed:
   No larger or smaller text, no grey dimming, no hover effects on text.
 - **Bold only opens an item.** `**Name.** Then a plain sentence.` The name is a
   link when there's somewhere to go. Never bold a phrase mid-sentence.
-- **Lists of links stay plain:** `[Title](url) — one plain sentence.`
+- **Lists of links stay plain:** `[Title](url). One plain sentence.` List items
+  are never bold. The separator is a period, never a dash: no em dashes in
+  prose. Nothing is bold unless an item follows it, so no bold titles or bold
+  pseudo-headings.
 - **Headings (`##`) only to split a long page** into sections (Athletics,
   Workflows). Short pages use bold-name items instead.
 - **Clear language.** Short sentences, concrete numbers, no slogans, no
@@ -144,7 +147,7 @@ AT&T, PwC, General Motors, Thomson Reuters and the United Nations (State Farm
 and Raytheon in the role's full description); earlier book J.P. Morgan Chase,
 Vanguard and NVIDIA, always in the past tense; J.P. Morgan knowledge platform,
 350K employees, KPI beaten by 7.3%; Top Performer awards are worldwide: 2023, H1 2024 and H1 2025 (161% and $1.33M are full-year 2024 quota figures);
-Top Performer three years running, $2.5M+ new ARR since 2023; Revin CS and
+Worldwide Top Performer 2023, H1 2024 and H1 2025, $2.5M+ new ARR from 2023 to 2025; Revin CS and
 Forward Deployed Engineering team scaled from 2 to 8 people; Kaltura titles: Customer Success Manager, Media & Telecom (Sep 2020–Sep 2022), then Customer Success Manager, Enterprise (Oct 2022–Jan 2026);
 Kaltura Media & Telecom about 50 accounts; pricing and packaging initiative (43% margins, $840K) sits in the Media & Telecom role, after the July 2021 IPO; Revin Jan–Sep 2026; Columbia BA, Art
 History (concentration in Psychology), May 2020, Dean's List (no Latin honors); U.S. national champion (team) at Columbia.

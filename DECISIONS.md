@@ -259,11 +259,12 @@ to list essays as I publish them on LinkedIn.
 
 **Decision.** `/athletics` (nav label "Athletics", formerly "Athletic Resume"; the URL stays
 `/athletics` so the submitted sitemap and any links keep working) is a hand-written HTML table in Markdown, one
-`<tr>` per result, each linked to the official record. `public/athletics.js`
-(served raw, like gallery.js) builds Sport / Year dropdowns from
-the rows' `data-` attributes; without JavaScript the dropdowns stay hidden
-and every row shows. `/writing` is a list of titles with one sentence each,
-marked Forthcoming until the post exists, then linked. Writing is last in the
+`<tr>` per result, each linked to the official record. Running results only;
+rowing team titles are a short section of bold-name items below the table.
+(The Sport / Year filter script, `public/athletics.js`, was removed in Dec
+2026: eleven rows don't need it, and the separate personal-bests table
+repeated two of them.) `/writing` lists published essays, one plain sentence
+each, plus one line on what's next; unwritten titles are not listed. Writing is last in the
 nav. Places show the best category placing (age group, usually) rather than
 overall. Rowing lists team titles (IRA nationals, Jope Cup) linked to the
 Columbia announcement, not individual 3V/4V results. Only results verified

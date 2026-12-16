@@ -13,7 +13,8 @@ interface Props {
   /**
    * Render this page as if it were another path, for the nav highlight only.
    * The homepage shows About, so it passes "/about" and the About link is
-   * marked current. Canonical URL and Search Console tag still use the real path.
+   * marked current. The Search Console tag still uses the real path; /about and the
+   * homepage share the canonical "/".
    */
   as?: string;
 }
@@ -39,9 +40,22 @@ const person = {
   "@type": "Person",
   "@id": `${siteUrl}/#ryan-watt`,
   name: "Ryan Watt",
-  url: `${siteUrl}/about`,
+  url: `${siteUrl}/`,
   image: portrait,
-  jobTitle: "Technical owner of AI adoption",
+  email: "mailto:ryanbwatt@gmail.com",
+  jobTitle: "Senior Account Manager, Emerging Markets",
+  description:
+    "Technical owner of AI adoption for enterprise customers at Kaltura; previously Head of Customer Success at Revin.",
+  knowsAbout: [
+    "Customer success",
+    "Enterprise account management",
+    "AI adoption",
+    "Forward deployed engineering",
+    "AI agents",
+    "Model Context Protocol (MCP)",
+    "Python",
+    "Salesforce",
+  ],
   worksFor: { "@type": "Organization", name: "Kaltura", url: "https://corp.kaltura.com" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Columbia University" },
   sameAs: [
@@ -65,11 +79,13 @@ const current =
     .replace(/\/index$/, "/")
     .replace(/(.)\/+$/, "$1") || "/";
 
-const canonical = `${siteUrl}${current === "/" ? "/" : current}`;
+// The homepage and /about serve the same page, so both point at "/".
+const page = as ?? current;
+const canonical = `${siteUrl}${current === "/" || current === "/about" ? "/" : current}`;
 const metaDescription =
   description ?? "Ryan Watt is the technical owner of AI adoption for enterprise customers at Kaltura.";
 const jsonLd = JSON.stringify(
-  current === "/about"
+  page === "/about"
     ? {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
@@ -94,7 +110,7 @@ const jsonLd = JSON.stringify(
     {current === "/" && (
       <meta name="google-site-verification" content="__Vq7hWX2Wd2Vi5eMeNJJJlKsIX-zo9BS3SYBUGgL-Q" />
     )}
-    <meta property="og:type" content={current === "/about" ? "profile" : "website"} />
+    <meta property="og:type" content={page === "/about" ? "profile" : "website"} />
     <meta property="og:site_name" content="Ryan Watt" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={metaDescription} />

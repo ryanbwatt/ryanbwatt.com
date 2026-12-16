@@ -10,7 +10,7 @@ from it, and the quiz lives on my phone's Home Screen. It's at
 [brief-game.pages.dev](https://brief-game.pages.dev).
 
 **A round.** Six to eight questions, each built from a news item or job posting
-in that day's brief: true or false, who did it, a number to guess, and what it
+in that day's brief: true or false, who did it, a number to guess and what it
 means for a customer team. Every answer is followed by a two-sentence takeaway
 and a link to the source. The last screen lists three things I could say to a
 customer that day.

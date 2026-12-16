@@ -24,7 +24,7 @@ estimates a missing number; it asks for it.
 
 **[Usage against contract](https://github.com/ryanbwatt/account-command-center/blob/main/.claude/skills/account-audit/SKILL.md).**
 Compares contracted commits with actual usage and answers three questions:
-upsell, churn risk, and what can't be seen from the data.
+upsell, churn risk and what can't be seen from the data.
 
 **Exhibition press kit.** One brief in, everything a gallery sends out for a
 show:
