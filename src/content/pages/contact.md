@@ -1,7 +1,6 @@
 ---
 title: Contact
-order: 5
-nav: false
+order: 8
 description: How to reach Ryan Watt.
 ---
 

@@ -8,22 +8,16 @@ Personal site. Astro turns Markdown into static HTML and does nothing else.
 tags, no pagination, no drafts workflow — all absent on purpose. A page is a
 durable thing revised in place. Do not add blog machinery.
 
-**2. The site must not look designed.** It is a deliberate reconstruction of
-patrickcollison.com: 13px Helvetica on white, blue underlined links, nav in a
-narrow column at the top right, text in a fixed 500px column set 200px in from
-the left, and most of the page empty. Nothing is centred. Nothing scales to
-fill the window. There are no rules, cards, shadows, gradients, or accents.
-
-The things that make a page look template-built, all of which were removed and
-none of which should come back:
-
-- centred content, or `max-width` containers that fill the viewport
-- descriptions or blurbs beside nav links
-- hairline rules between list items
-- an intro paragraph or hero on the homepage (it shows the About page as is)
-- fluid `clamp()` typography, or any type scale
-- webfonts, CSS variables, dark mode, `text-wrap`, `color-mix`
-- an `<h1>` echoing the page title above the text
+**2. Humble, not decorated.** (Revised December 2026; it used to be a
+reconstruction of patrickcollison.com, see DECISIONS.md 19.) Black on white,
+Helvetica throughout, regular weight, hierarchy from size and space. No lines or
+rules, no cards, shadows, gradients, accents or colour. Little text: nobody
+reads it, so say it in a sentence. The menu is a vertical list in the right-hand
+third of every page. The homepage is a scroll of one plain statement per screen,
+each leading to a page, and the menu text grows with the scroll. It says "Ryan",
+not "Ryan Watt", and the name is never set as a header at the top. Do not add
+decoration for its own sake. Still no webfonts, CSS variables, dark mode or
+`<h1>` echoing the page title on text pages.
 
 **3. The stylesheet is hand-written and served raw.** `public/style.css` goes
 to the browser exactly as typed — no bundler, no hashing, no minification. It

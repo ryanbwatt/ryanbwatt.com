@@ -1,6 +1,6 @@
 ---
 title: Photos
-order: 11
+order: 7
 description: Photos by Ryan Watt from Vancouver, Brooklyn, Greece and elsewhere.
 gallery: true
 ---

@@ -1,16 +1,51 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
 
-// The homepage is the About page: photo, one line, contact details. A first
-// visitor lands on who Ryan is, with no gate or blank page in front of it.
-// /about still exists and is the canonical About URL; the nav marks About as
-// the current page here too.
+// The homepage is a scroll: one plain statement per screen, each leading to a
+// page. The menu on the right grows with the scroll (see public/home.js).
+// Description comes from About so search results say the same thing.
 const about = await getEntry("pages", "about");
-if (!about) throw new Error("src/content/pages/about.md is missing");
-const { Content } = await render(about);
 ---
 
-<Base title="Ryan Watt" description={about.data.description} as="/about">
-  <Content />
+<Base title="Ryan Watt" description={about?.data.description} home>
+  <section>
+    <h1 class="m">Hi, I’m Ryan.</h1>
+  </section>
+  <section data-page="/about">
+    <div>
+      <h2 class="m">I studied art history at Columbia.</h2>
+      <a class="go m" href="/about">About →</a>
+    </div>
+  </section>
+  <section data-page="/athletics">
+    <div>
+      <h2 class="m">I rowed there. I still run.</h2>
+      <a class="go m" href="/athletics">Athletics →</a>
+    </div>
+  </section>
+  <section data-page="/experience">
+    <div>
+      <h2 class="m">Now I help large companies adopt AI.</h2>
+      <a class="go m" href="/experience">Experience →</a>
+    </div>
+  </section>
+  <section data-page="/projects">
+    <div>
+      <h2 class="m">On the side, I build agents.</h2>
+      <a class="go m" href="/projects">Projects →</a>
+    </div>
+  </section>
+  <section data-page="/photos">
+    <div>
+      <h2 class="m">I take photographs.</h2>
+      <a class="go m" href="/photos">Photos →</a>
+    </div>
+  </section>
+  <section data-page="/contact">
+    <div>
+      <h2 class="m">Say hello.</h2>
+      <!--email_off--><a class="go m" href="mailto:ryanbwatt@gmail.com">ryanbwatt&#64;gmail.com →</a><!--/email_off-->
+    </div>
+  </section>
 </Base>

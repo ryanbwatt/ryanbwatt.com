@@ -396,3 +396,22 @@ across the site, LinkedIn and the resume.
 point. Any fact change now lands on LinkedIn and this page together, with the
 `description` updated in the same PR.
 
+## 19. A scroll homepage and a plainer site
+
+**Context.** The site started as a study of patrickcollison.com: 13px Helvetica, blue
+links, a 500px column and a name-and-links homepage. It read as borrowed, and
+the homepage did nothing to move a visitor onward. Research into personal sites
+of people at Anthropic and other AI builders showed short pages, one line per
+item and almost no copy.
+
+**Decision.** Keep black, white and Helvetica, but drop the imitation. The
+homepage is a scroll of one statement per screen, each leading to a page, and
+the menu (a vertical list in the right-hand third on every page) grows with the
+scroll. No name header, no horizontal lines, regular weight, less text. "Ryan"
+on the homepage, not the full name. Contact joins the menu and the page order
+follows the order of the scroll.
+
+**Consequence.** One small script, `public/home.js`, and a CSS animation. The
+stylesheet is rewritten, still hand-written and served raw. To go back to the
+previous look, revert the merge of this change; the old stylesheet is in git
+history. Rule 2 in CLAUDE.md was rewritten to match.
