@@ -6,8 +6,8 @@ description: "Ryan Watt's running and rowing results, each linked to the officia
 
 ## Running
 
-PBs: marathon 2:41:17 (Chicago, 2022) and half marathon 1:20:29
-(Staten Island, 2019).
+PBs: marathon 2:41:17 (Chicago) and half marathon 1:20:29
+(Staten Island).
 
 <table id="races">
   <thead>
@@ -40,7 +40,7 @@ in 2018, and Eastern Sprints team points champions
 ([Jope Cup](https://gocolumbialions.com/news/2018/5/16/211716010)) the same
 year.
 
-**Before Columbia.** Two-time Canadian high school national champion, rowing
+**Before Columbia.** Seven-time Canadian national champion, rowing
 for St. George's School in Vancouver, and named to the
 [2016 Canadian junior national team](https://www.row2k.com/news/6-16-2016/canada--junior-national-team-selected-by-rca/101580/)
 (men's sweep).
