@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryan</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#000;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#000;text-decoration:none}
+
+section{min-height:100vh;padding:0 8vw;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;position:relative}
+h1,h2{margin:0;font-weight:500;font-size:84px;line-height:1.02;letter-spacing:-0.045em;max-width:1100px}
+h1{font-size:168px;letter-spacing:-0.06em}
+.go{display:inline-block;margin-top:40px;font-size:20px;letter-spacing:-0.01em}
+.go span{display:inline-block;transition:transform .25s}
+.go:hover span{transform:translateX(8px)}
+.go:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* small fixed index for people who want to jump */
+#index{position:fixed;left:8vw;bottom:32px;display:flex;gap:24px;font-size:13px;line-height:18px;z-index:5;mix-blend-mode:difference;color:#fff}
+#index a{color:#fff}
+#index a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.hint{position:absolute;left:8vw;bottom:80px;font-size:14px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* movement: each statement rises and sharpens as it enters, and eases out as it leaves */
+@supports (animation-timeline:view()){
+  .m{animation:in linear both;animation-timeline:view();animation-range:entry 5% entry 75%}
+  .m2{animation:in linear both;animation-timeline:view();animation-range:entry 25% entry 100%}
+  @keyframes in{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:none}}
+  section .out{animation:out linear both;animation-timeline:view();animation-range:exit 10% exit 80%}
+  @keyframes out{to{opacity:.0;transform:translateY(-60px)}}
+}
+.alt{align-items:flex-end;text-align:right}
+
+@media(max-width:720px){h1{font-size:76px}h2{font-size:42px}.go{font-size:17px}#index{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m,.m2,.out,.hint{animation:none!important}}
+</style>
+</head>
+<body>
+
+<section>
+  <div class="out"><h1 class="m">Hi, I’m Ryan.</h1></div>
+  <div class="hint">Scroll ↓</div>
+</section>
+
+<section>
+  <div class="out"><h2 class="m">I studied art history at Columbia.</h2>
+  <a class="go m2" href="/about">About <span>→</span></a></div>
+</section>
+
+<section class="alt">
+  <div class="out"><h2 class="m">I rowed there. I still run.</h2>
+  <a class="go m2" href="/athletics">Athletics <span>→</span></a></div>
+</section>
+
+<section>
+  <div class="out"><h2 class="m">Now I help large companies adopt AI.</h2>
+  <a class="go m2" href="/experience">Experience <span>→</span></a></div>
+</section>
+
+<section class="alt">
+  <div class="out"><h2 class="m">On the side, I build agents.</h2>
+  <a class="go m2" href="/projects">Projects <span>→</span></a></div>
+</section>
+
+<section>
+  <div class="out"><h2 class="m">I take photographs.</h2>
+  <a class="go m2" href="/photos">Photos <span>→</span></a></div>
+</section>
+
+<section class="alt">
+  <div><h2 class="m">Say hello.</h2>
+  <a class="go m2" href="mailto:ryanbwatt@gmail.com">ryanbwatt@gmail.com <span>→</span></a></div>
+</section>
+
+<nav id="index"><a href="/about">About</a><a href="/experience">Experience</a><a href="/projects">Projects</a><a href="/writing">Writing</a><a href="/favorites">Favorites</a><a href="/athletics">Athletics</a><a href="/photos">Photos</a><a href="/contact">Contact</a></nav>
+</body>
+</html>
