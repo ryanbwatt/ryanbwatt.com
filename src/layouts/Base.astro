@@ -17,9 +17,11 @@ interface Props {
    * homepage share the canonical "/".
    */
   as?: string;
+  /** The scrolling homepage: no text column, the page supplies its own sections. */
+  home?: boolean;
 }
 
-const { title, description, photo, gallery, as } = Astro.props;
+const { title, description, photo, gallery, as, home } = Astro.props;
 
 // "About · Ryan Watt"; the homepage is just "Ryan Watt".
 const pageTitle = !title || title === "Ryan Watt" ? "Ryan Watt" : `${title} · Ryan Watt`;
@@ -82,7 +84,7 @@ const current =
 
 // The homepage and /about serve the same page, so both point at "/".
 const page = as ?? current;
-const canonical = `${siteUrl}${current === "/" || current === "/about" ? "/" : current}`;
+const canonical = `${siteUrl}${current}`;
 const metaDescription =
   description ?? "Ryan Watt is the technical owner of AI adoption for enterprise customers at Kaltura.";
 const jsonLd = JSON.stringify(
@@ -121,35 +123,29 @@ const jsonLd = JSON.stringify(
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json" is:inline set:html={jsonLd} />
   </head>
-  <body class={photo ? "full-bleed" : undefined}>
-    {/* photo → single full-bleed image; gallery → scrolling captioned column;
-        otherwise the standard text column. */}
-    <div id="menu">
-      <span class="title">Ryan Watt</span>
-      <ul>
-        {nav.map((item) => (
-          <li>
-            <a href={item.href} aria-current={(as ?? current) === item.href ? "page" : undefined}>
-              {item.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-    {photo ? (
+  <body class={home ? "home" : photo ? "full-bleed" : undefined}>
+    <nav id="menu" aria-label="Pages">
+      {!home && <a href="/">Home</a>}
+      {nav.map((item) => (
+        <a href={item.href} aria-current={(as ?? current) === item.href ? "page" : undefined}>
+          {item.title}
+        </a>
+      ))}
+    </nav>
+    {home ? (
+      <slot />
+    ) : photo ? (
       <div id="photo-frame" style={`background-image: url(${photo})`} />
     ) : gallery ? (
       <div id="gallery">
         <slot />
       </div>
     ) : (
-      <>
-        <div id="left">&nbsp;</div>
-        <div id="content">
-          <slot />
-        </div>
-      </>
+      <div id="content">
+        <slot />
+      </div>
     )}
+    {home && <script is:inline src="/home.js" defer></script>}
     {gallery && <script is:inline src="/gallery.js" defer></script>}
   </body>
 </html>

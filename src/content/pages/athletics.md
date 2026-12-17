@@ -1,6 +1,6 @@
 ---
 title: Athletics
-order: 8
+order: 2
 description: "Ryan Watt's running and rowing results, each linked to the official record."
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Favorites
-order: 3
+order: 6
 description: Books, films and articles Ryan Watt recommends.
 ---
 

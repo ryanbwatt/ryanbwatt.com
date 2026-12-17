@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryan</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity}
+body{margin:0;background:#fff;color:#000;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+a{color:#000}
+
+section{min-height:100vh;padding:0 8vw;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+h1,h2{margin:0;font-weight:400;font-size:44px;line-height:1.15;letter-spacing:-0.02em;max-width:min(720px,52vw)}
+.go{display:inline-block;margin-top:20px;text-underline-offset:4px}
+
+/* The menu: a vertical list in the right-hand third. Its text grows with the
+   scroll: the item for the part of the page you are on is largest and its
+   neighbours fall away. Sizes are set by the script below. */
+#index{position:fixed;z-index:10;top:18vh;left:66.66vw;width:33.33vw;padding:0 8vw 0 0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+#index a{display:block;font-size:14px;text-decoration:none;padding:3px 0;white-space:nowrap}
+#index a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* the only motion: each statement fades in as it arrives */
+@supports (animation-timeline:view()){
+  .m{animation:in linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
+  @keyframes in{from{opacity:0}to{opacity:1}}
+}
+
+@media(max-width:720px){h1,h2{font-size:30px;max-width:none}#index{position:static;width:auto;padding:0 8vw 40px;flex-direction:row;flex-wrap:wrap;gap:0 20px}}
+@media(prefers-reduced-motion:reduce){.m{animation:none!important}}
+</style>
+</head>
+<body>
+
+<section>
+  <div><h1 class="m">Hi, I’m Ryan.</h1></div>
+  
+</section>
+
+<section>
+  <div><h2 class="m">I studied art history at Columbia.</h2>
+  <a class="go m" href="/about">About →</a></div>
+</section>
+
+<section>
+  <div><h2 class="m">I rowed there. I still run.</h2>
+  <a class="go m" href="/athletics">Athletics →</a></div>
+</section>
+
+<section>
+  <div><h2 class="m">Now I help large companies adopt AI.</h2>
+  <a class="go m" href="/experience">Experience →</a></div>
+</section>
+
+<section>
+  <div><h2 class="m">On the side, I build agents.</h2>
+  <a class="go m" href="/projects">Projects →</a></div>
+</section>
+
+<section>
+  <div><h2 class="m">I take photographs.</h2>
+  <a class="go m" href="/photos">Photos →</a></div>
+</section>
+
+<section>
+  <div><h2 class="m">Say hello.</h2>
+  <a class="go m" href="mailto:ryanbwatt@gmail.com">ryanbwatt@gmail.com →</a></div>
+</section>
+
+<nav id="index"><a href="/about">About</a><a href="/athletics">Athletics</a><a href="/experience">Experience</a><a href="/projects">Projects</a><a href="/writing">Writing</a><a href="/favorites">Favorites</a><a href="/photos">Photos</a><a href="/contact">Contact</a></nav>
+<script>
+/* Grow the menu with the scroll. Each screen maps to a menu item (Writing and
+   Favorites have no screen of their own, so they swell as you pass them). */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||innerWidth<=720)return;
+  var items=[].slice.call(document.querySelectorAll("#index a"));
+  var anchor=[-1,0,1,2,3,6,7]; /* menu position of screen 0..6 */
+  function update(){
+    var t=Math.max(0,Math.min(anchor.length-1,scrollY/innerHeight));
+    var i=Math.floor(t),f=t-i,j=Math.min(i+1,anchor.length-1);
+    var pos=anchor[i]+(anchor[j]-anchor[i])*f;
+    items.forEach(function(a,k){
+      var d=Math.abs(k-pos);
+      a.style.fontSize=(14+26*Math.max(0,1-d/2.2))+"px";
+    });
+  }
+  addEventListener("scroll",update,{passive:true});addEventListener("resize",update);update();
+})();
+</script>
+</body>
+</html>

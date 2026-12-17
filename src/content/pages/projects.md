@@ -1,6 +1,6 @@
 ---
 title: Projects
-order: 6
+order: 4
 description: Everything Ryan Watt has built, one line each.
 ---
 
