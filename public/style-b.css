@@ -3,9 +3,9 @@
    sans for labels. Hierarchy comes from size, weight and space, never colour. */
 
 body {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font-size: 17px;
-  line-height: 28px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 26px;
   color: #000;
   background: #fff;
   margin: 0;
@@ -24,9 +24,10 @@ body {
 }
 
 #menu .title {
-  font-size: 28px;
+  font-size: 26px;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: #000;
 }
 
@@ -83,8 +84,8 @@ body {
 #content h1,
 #content h3 {
   margin: 1.6em 0 0;
-  font-size: 17px;
-  line-height: 28px;
+  font-size: 16px;
+  line-height: 26px;
 }
 
 #content h2 {
@@ -92,7 +93,7 @@ body {
   clear: left;
   width: 160px;
   margin: 0 0 0 -200px;
-  padding-top: 32px;
+  padding-top: 31px;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 11px;
   font-weight: 700;
@@ -337,8 +338,8 @@ body.agent {
 
 @media (max-width: 720px) {
   body {
-    font-size: 16px;
-    line-height: 26px;
+    font-size: 15px;
+    line-height: 24px;
   }
 
   #menu {
@@ -397,7 +398,8 @@ body.agent {
 
 #menu .title {
   font-size: 72px;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: -0.04em;
 }
 
 #menu ul {
@@ -411,8 +413,8 @@ body.agent {
 #content {
   margin: 56px 48px 100px 48px;
   max-width: 640px;
-  font-size: 19px;
-  line-height: 30px;
+  font-size: 18px;
+  line-height: 29px;
 }
 
 #content h2 {
@@ -442,8 +444,8 @@ body.agent {
   }
   #content {
     margin: 32px 24px 60px;
-    font-size: 17px;
-    line-height: 28px;
+    font-size: 16px;
+    line-height: 26px;
   }
   #content h2 {
     margin-top: 2.4em;
