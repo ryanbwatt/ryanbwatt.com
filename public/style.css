@@ -1,136 +1,140 @@
 /* ryanwatt.ca
-   Written by hand. No variables, no preprocessor, no build step — this file
-   is served exactly as it appears here, at /style.css.
-
-   The layout is floats and fixed pixel widths on purpose. The page is not
-   centred and does not fill the window: the nav sits in a narrow column at
-   the top right, the text sits in a 500px column set in from the left, and
-   everything else is empty. */
+   Written by hand, served raw. Black on white, one serif for reading and one
+   sans for labels. Hierarchy comes from size, weight and space, never colour. */
 
 body {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 13px;
-  line-height: 18px;
-  color: #333;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 17px;
+  line-height: 28px;
+  color: #000;
   background: #fff;
   margin: 0;
 }
 
-/* Nav. Same on every page. */
+/* Header: the name in large type at the left, the pages in small sans caps at
+   the right. The page you are on is underlined. */
 
 #menu {
-  float: right;
-  width: 150px;
-  margin-top: 30px;
-  margin-right: 20px;
-  text-align: right;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  padding: 36px 48px 0;
 }
 
 #menu .title {
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.01em;
   color: #000;
 }
 
 #menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
   list-style-type: none;
   margin: 0;
   padding: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 #menu a {
-  display: inline-block;
-  color: #0864c7;
-}
-
-/* The page you're currently on goes black, keeping the underline. The only
-   state in the nav, and the only thing marking where you are. */
-
-#menu a[aria-current="page"] {
   color: #000;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
 }
 
-/* An empty column holding the text away from the left edge. It has no
-   content and no height; it exists only to take up 200px. */
+#menu a:hover,
+#menu a[aria-current="page"] {
+  border-bottom-color: #000;
+}
 
 #left {
-  float: left;
-  width: 200px;
-  height: 1px;
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
+  display: none;
 }
 
-/* Text. Set down from the top by the same distance the nav sits below the top
-   edge — so the column begins level with where the menu ends rather than at the
-   very top. One value, easy to move. */
+/* Text. A reading column set in from the left; section headings hang in the
+   margin beside the text they introduce, like a catalogue label. */
 
 #content {
-  float: left;
-  width: 500px;
-  margin-top: 150px;
-  margin-bottom: 60px;
+  margin: 120px 48px 100px 260px;
+  max-width: 560px;
+}
+
+#content p,
+#content ul,
+#content ol {
+  margin: 0 0 1em;
 }
 
 #content a {
-  color: #0864c7;
+  color: #000;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-/* One type size on every page. A heading is the body size in bold, the same
-   as the bold name that opens an item ("**Name.** Text."), so a page never
-   gets larger or smaller text than 13px. */
-
 #content h1,
-#content h2,
 #content h3 {
-  margin: 0;
-  font-size: 13px;
-  line-height: 18px;
+  margin: 1.6em 0 0;
+  font-size: 17px;
+  line-height: 28px;
 }
 
 #content h2 {
-  margin-top: 2em;
+  float: left;
+  clear: left;
+  width: 160px;
+  margin: 0 0 0 -200px;
+  padding-top: 32px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-#content h3 {
-  margin-top: 1.5em;
+#content h2 + * {
+  margin-top: 2.6em;
 }
 
 #content li {
-  margin-bottom: 0.7em;
+  margin-bottom: 0.5em;
 }
 
 #content blockquote {
-  margin-left: 0;
-  padding-left: 12px;
-  border-left: 1px solid #ddd;
-  color: #777;
+  margin: 0 0 1em;
+  padding-left: 20px;
+  border-left: 1px solid #000;
+  font-style: italic;
 }
 
 #content pre,
 #content code {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 #content pre {
   overflow-x: auto;
 }
 
-/* Markdown emits a bare <img> as a raw HTML block, so it gets no paragraph
-   margin of its own. */
-
 #content img {
   max-width: 100%;
-  margin-bottom: 13px;
+  margin-bottom: 20px;
 }
-
-/* A small logo inline with the text it names. */
 
 #content p img {
   margin: 0 2px -3px 0;
 }
 
-/* Photos page. A single image, edge to edge, inset by a border the width of
-   the nav column on every side. No text column, no left gutter. */
+/* Photos page. One image inside the margins, or a grid of thumbnails. */
 
 body.full-bleed {
   margin: 0;
@@ -138,35 +142,22 @@ body.full-bleed {
 
 #photo-frame {
   position: fixed;
-  top: 150px;
-  right: 150px;
-  bottom: 150px;
-  left: 150px;
+  top: 120px;
+  right: 48px;
+  bottom: 48px;
+  left: 48px;
   background-size: contain;
   background-repeat: no-repeat;
-  background-position: center;
+  background-position: left center;
 }
-
-/* Photos. A grid of thumbnails, three across, evenly spaced, filling left to
-   right and then down. No captions in this view.
-
-   Horizontal grid (the rule for anything laid across the page): the left edge
-   sits at 200px, level with the text column, and the width is divided into an
-   odd number of equal columns — 3 here — separated by a fixed 20px gutter. The
-   gutter is the horizontal spacing unit; nothing is placed off a column's left
-   edge. Same 200px left and 150px top as the text pages, so the grid's corner
-   lines up with the headshot on About. */
 
 #gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  max-width: 760px;
-  margin: 0 auto 60px 200px;
-  /* The 150px drop is padding, not margin: the grid is the first in-flow child
-     here (the nav floats), and a top margin would collapse through <body> and
-     take the floated nav down with it. Padding keeps the nav pinned at top. */
-  padding-top: 150px;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 48px 80px 260px;
+  padding-top: 120px;
 }
 
 #gallery figure {
@@ -177,11 +168,6 @@ body.full-bleed {
   display: block;
 }
 
-/* All the photos are 3:2; width 100% with height auto keeps each thumbnail's
-   own aspect ratio, so a future portrait shot would keep its shape too. The
-   drag/select-off pair, with the context-menu handler in gallery.js, turns off
-   the one-click save — it doesn't lock the files down, nothing on the open web
-   can, it just removes the obvious grab. */
 #gallery img {
   display: block;
   width: 100%;
@@ -192,7 +178,7 @@ body.full-bleed {
 }
 
 #gallery figcaption {
-  display: none; /* captions belong to the enlarged view, not the grid */
+  display: none;
 }
 
 /* Lightbox. Click a thumbnail and the photo takes over the screen on white:
@@ -244,7 +230,7 @@ body.full-bleed {
 .lb-cap {
   margin-top: 8px; /* tight under the image */
   text-align: left; /* left-justified to the image */
-  color: #333;
+  color: #000;
 }
 
 /* Close and the arrows: solid black, and kept at the body text size so their
@@ -313,93 +299,72 @@ body.agent {
   border: 0;
 }
 
-/* Experience "More". A native <details> under each role's one line, pulled
-   up against it. The triangle is the browser's own; only the link blue and
-   the pointer are set. */
-
-#content details {
-  margin: -13px 0 13px;
-}
-
-#content summary {
-  color: #0864c7;
-  cursor: pointer;
-}
-
-/* Tables (Athletics). Left-aligned, no borders, no stripes: a column of
-   text that happens to line up. */
+/* Tables: a column of text that happens to line up. */
 
 #content table {
   border-collapse: collapse;
   width: 100%;
-  margin-bottom: 13px;
+  margin-bottom: 1em;
 }
 
 #content th,
 #content td {
   text-align: left;
   vertical-align: top;
-  padding: 0 12px 4px 0;
+  padding: 0 16px 6px 0;
 }
 
 #content th {
   font-weight: normal;
-  color: #000;
 }
 
-#content h2 + table,
-#content h2 + p {
-  margin-top: 6px;
-}
-
-/* The results table runs past the 500px text column, at
-   least to the gallery's right edge (200 + 760), and no cell wraps: one race,
-   one line. */
-
-#content #races {
-  width: 760px;
+#content #races,
+#content #ledger {
+  width: 900px;
 }
 
 #races td {
   white-space: nowrap;
 }
 
-/* The Workflows ledger gets the same width as the results table, so five
-   columns fit without wrapping every cell. */
-
-#content #ledger {
-  width: 760px;
+#content details {
+  margin: -12px 0 1em;
 }
 
-/* Phones. The fixed columns above are wider than a phone screen, so they
-   stack. This is the one rule here that answers to a device the rest of the
-   layout predates — without it the site is unreadable on a phone. */
+#content summary {
+  cursor: pointer;
+}
 
 @media (max-width: 720px) {
-  #menu {
-    float: none;
-    width: auto;
-    margin: 20px 20px 0 20px;
-    text-align: left;
+  body {
+    font-size: 16px;
+    line-height: 26px;
   }
 
-  #left {
-    display: none;
+  #menu {
+    padding: 24px 24px 0;
   }
 
   #content {
-    float: none;
-    width: auto;
-    margin: 20px;
+    margin: 48px 24px 60px;
+    max-width: none;
   }
 
-  /* Three across on a phone too, but without the desktop top drop — the nav
-     already stacks above the grid here. */
-  #gallery {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 20px;
+  #content h2 {
+    float: none;
+    width: auto;
+    margin: 2.4em 0 0;
     padding-top: 0;
+  }
+
+  #content h2 + * {
+    margin-top: 0.6em;
+  }
+
+  #gallery {
+    gap: 8px;
+    margin: 0 24px 60px;
+    padding-top: 48px;
   }
 
   #content #races,
@@ -414,9 +379,9 @@ body.agent {
   }
 
   #photo-frame {
-    top: 160px;
-    right: 20px;
-    bottom: 20px;
-    left: 20px;
+    top: 130px;
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
   }
 }
