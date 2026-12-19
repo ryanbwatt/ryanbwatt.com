@@ -19,30 +19,30 @@
     return at(s.getAttribute("data-page"));
   });
   var here = at(location.pathname.replace(/\.html$/, ""));
+  // Where the reading position sits: between menu item a and menu item b,
+  // a fraction f of the way. The size profiles of a and b are blended rather
+  // than sliding through the items in between, so the homepage screens need
+  // not follow the menu order.
   function position() {
     if (screens.length) {
       var last = screens.length - 1;
       var first = document.querySelector("section"); // below the strip on phones
       var t = Math.max(0, Math.min(last, (scrollY - first.offsetTop) / first.offsetHeight));
       var i = Math.floor(t), j = Math.min(i + 1, last);
-      return screens[i] + (screens[j] - screens[i]) * (t - i);
+      return [screens[i], screens[j], t - i];
     }
     var room = document.documentElement.scrollHeight - innerHeight;
-    var next = Math.min(here + 1, items.length - 1);
-    return here + (room > 0 ? (next - here) * Math.min(1, scrollY / room) : 0);
+    return [here, Math.min(here + 1, items.length - 1), room > 0 ? Math.min(1, scrollY / room) : 0];
   }
   function update() {
-    var pos = position(), phone = innerWidth <= 720;
-    items.forEach(function (a, k) {
-      a.style.fontSize = phone
-        ? 14 + 16 * Math.max(0, 1 - Math.abs(k - pos) / 1.6) + "px"
-        : 14 + 26 * Math.max(0, 1 - Math.abs(k - pos) / 2.2) + "px";
+    var p = position(), a = p[0], b = p[1], f = p[2], phone = innerWidth <= 720;
+    var near = function (k, at) { return Math.max(0, 1 - Math.abs(k - at) / (phone ? 1.6 : 2.2)); };
+    items.forEach(function (el, k) {
+      el.style.fontSize = 14 + (phone ? 16 : 26) * ((1 - f) * near(k, a) + f * near(k, b)) + "px";
     });
     if (!phone) return;
-    var lo = Math.max(0, Math.floor(pos)), hi = Math.min(lo + 1, items.length - 1);
-    var mid = function (a) { return a.offsetLeft + a.offsetWidth / 2; };
-    var c = pos < 0 ? 0 : mid(items[lo]) + (mid(items[hi]) - mid(items[lo])) * (pos - lo);
-    menu.scrollLeft = c - menu.clientWidth / 2;
+    var mid = function (k) { return k < 0 ? 0 : items[k].offsetLeft + items[k].offsetWidth / 2; };
+    menu.scrollLeft = (1 - f) * mid(a) + f * mid(b) - menu.clientWidth / 2;
   }
   if (!screens.length && here < 0) return;
   addEventListener("scroll", update, { passive: true });
