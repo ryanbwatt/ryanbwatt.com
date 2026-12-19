@@ -11,10 +11,9 @@ interface Props {
    */
   gallery?: boolean;
   /**
-   * Render this page as if it were another path, for the nav highlight only.
-   * The homepage shows About, so it passes "/about" and the About link is
-   * marked current. The Search Console tag still uses the real path; /about and the
-   * homepage share the canonical "/".
+   * Render this page as if it were another path, for the nav highlight and the
+   * ProfilePage block only. Unused since the scroll homepage (#62): "/" and
+   * "/about" are separate pages, each with its own canonical.
    */
   as?: string;
   /** The scrolling homepage: no text column, the page supplies its own sections. */
@@ -82,7 +81,6 @@ const current =
     .replace(/\/index$/, "/")
     .replace(/(.)\/+$/, "$1") || "/";
 
-// The homepage and /about serve the same page, so both point at "/".
 const page = as ?? current;
 const canonical = `${siteUrl}${current}`;
 const metaDescription =
