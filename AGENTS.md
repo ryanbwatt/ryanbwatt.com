@@ -136,6 +136,13 @@ The same few patterns on every page, so nothing reads as designed:
 - **Clear language.** Short sentences, concrete numbers, no slogans, no
   rule-of-three lines, no jargon a friend wouldn't use.
 
+**Essays and talks** (the pieces listed on `/writing`, published with
+`nav: false`) open with the title as a `#` line, since they have no nav entry
+to name them. Every factual claim links its source inline, on the words that
+make the claim, to the primary source (the paper, the agency table, the
+company's own statement). No Sources list at the end. Fewest words that carry
+the argument: the essay is an organization of its sources plus Ryan's view.
+
 Facts kept in step with LinkedIn: technical owner of AI adoption at Kaltura
 (official title Senior Account Manager, Emerging Markets); current customers
 AT&T, PwC, General Motors, Thomson Reuters and the United Nations (State Farm
