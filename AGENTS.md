@@ -16,7 +16,8 @@ reads it, so say it in a sentence. The menu is a vertical list in the right-hand
 third of every page. The homepage is a scroll of one plain statement per screen,
 each leading to a page, and the menu text grows with the scroll. On other
 pages it keeps moving: the current page starts largest and the size glides to
-the next page by the bottom (`public/menu.js`, Dec 2026). The About headshot is
+the next page by the bottom (`public/menu.js`, Dec 2026). On phones the menu is
+a strip pinned to the top, and the largest word slides to its middle. The About headshot is
 round. Its first
 screen says "Hi, I'm Ryan Watt." (full name since Dec 2026, so name searches
 match); otherwise the name is never set as a header at the top. Do not add
