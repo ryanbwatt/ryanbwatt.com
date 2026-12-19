@@ -422,10 +422,22 @@ body.agent {
     width: 100%;
   }
 
+  /* Races: every event's name carries its distance, so phones drop that
+     column and the rest fits a 390px screen. */
+  #races th:nth-child(3),
+  #races td:nth-child(3) {
+    display: none;
+  }
+
   #races td:nth-child(2),
-  #races td:nth-child(3),
+  #races td:nth-child(4),
   #races td:nth-child(5) {
     white-space: normal;
+  }
+
+  #races th:last-child,
+  #races td:last-child {
+    padding-right: 0;
   }
 
   #photo-frame {
@@ -433,6 +445,12 @@ body.agent {
     right: 24px;
     bottom: 24px;
     left: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  #races td:first-child {
+    white-space: normal;
   }
 }
 
