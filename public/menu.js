@@ -49,15 +49,10 @@
     menu.scrollLeft = (1 - f) * mid(a) + f * mid(b) - menu.clientWidth / 2;
   }
   if (!screens.length && here < 0) return;
-  // One update per frame, however many scroll events arrive in it.
-  var queued = false;
-  var schedule = function () {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function () { queued = false; update(); });
-  };
+  // Browsers already fire scroll once per frame; deferring to
+  // requestAnimationFrame would only make the menu trail the page by a frame.
   menu.classList.add("grow");
-  addEventListener("scroll", schedule, { passive: true });
-  addEventListener("resize", schedule);
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
   update();
 })();
