@@ -359,8 +359,21 @@ body.agent {
   width: 54vw;
 }
 
-#races td {
+/* Dates, distances and times stay on one line; event names and places wrap,
+   so the table stops short of the menu at laptop widths. */
+#races td:nth-child(1),
+#races td:nth-child(3),
+#races td:nth-child(4) {
   white-space: nowrap;
+}
+
+/* Narrow laptops and tablets: drop Distance (each event name carries it), as
+   on phones, so the table still clears the menu. */
+@media (max-width: 1000px) {
+  #races th:nth-child(3),
+  #races td:nth-child(3) {
+    display: none;
+  }
 }
 
 #content details {

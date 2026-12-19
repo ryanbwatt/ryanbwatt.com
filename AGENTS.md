@@ -54,18 +54,20 @@ Colophon was removed. Interests was folded into About; Goals was removed.
 
 ## Layout grid
 
-Every page hangs off the same two numbers. The left edge is **200px** — the
-text column, the About headshot, and the photo grid all begin there. Content
-starts **150px down** from the top, level with where the nav column ends, not at
-the very edge (`#content` and `#gallery`). On the gallery the drop is
-`padding-top`, not `margin-top`: the grid is the first in-flow child there, and
-a top margin would collapse through `<body>` and pull the floated nav down with
-it.
+Every page hangs off the same two numbers, both relative to the window since
+the Dec 2026 redesign. The left edge is **8vw**: the text column, the About
+headshot, the homepage screens and the photo grid all begin there. Content
+starts **18vh down**, level with the top of the menu (`#menu`, `#content` and
+`#gallery`). The menu takes the right-hand third, from 66.66vw. On the gallery
+the drop is `padding-top`, not `margin-top`: the grid is the first in-flow
+child there, and a top margin would collapse through `<body>`.
 
 Anything laid across the page follows an odd-column model (7 / 5 / 3 / 1):
-divide the width from the 200px edge into an odd number of equal columns with a
-fixed **20px gutter**, and place nothing off a column's left edge. The photo
-grid is the worked example — 3 columns, 20px gutter.
+divide the width between the 8vw edge and the menu into an odd number of equal
+columns with a fixed gutter, and place nothing off a column's left edge. The
+photo grid is the worked example: 3 columns, 24px gutter. Anything wider than
+the text column (the race and ledger tables) must still end left of the menu;
+check at 721px and 1280px.
 
 ## Images
 

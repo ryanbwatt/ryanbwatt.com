@@ -3,7 +3,8 @@ import { allPages } from "../lib/pages";
 
 // /llms.txt (https://llmstxt.org): a plain-text map of the site for AI agents.
 // Built from each page's own title and description, so it can't drift from
-// the pages. The facts live on the pages; edit them there.
+// the pages. The facts live on the pages; edit them there. Each page is listed
+// once, under Pages; AI work holds only what lives off the site.
 export const GET: APIRoute = async ({ site }) => {
   const base = (site?.toString() ?? "https://ryanwatt.ca/").replace(/\/$/, "");
   const pages = await allPages();
@@ -25,9 +26,6 @@ export const GET: APIRoute = async ({ site }) => {
     "## AI work",
     "",
     "- [Account Command Center](https://github.com/ryanbwatt/account-command-center): Python MCP server that runs account work as scheduled agent workflows with an approval step.",
-    `- [The Diffusion Gap](${base}/diffusion-gap)`,
-    `- [Workflows](${base}/workflows)`,
-    `- [Prompts](${base}/prompts)`,
     "",
     "## Pages",
     "",
