@@ -54,6 +54,17 @@ a {
   font-size: 36px;
 }
 
+/* With the script on, every word is set at the largest size and scaled down
+   with a transform, so the scroll only repaints and never re-lays out the
+   text. Scaling down, not up, keeps the glyphs sharp. */
+@media (min-width: 721px) {
+  #menu.grow a {
+    font-size: 40px;
+    transform-origin: 0 50%;
+    will-change: transform;
+  }
+}
+
 /* Text. One reading column, set in from the left. */
 
 #content {
@@ -117,17 +128,12 @@ a {
 /* Homepage. One statement per screen; each fades in as it arrives and leads on
    to a page. */
 
-html:has(body.home) {
-  scroll-snap-type: y proximity;
-}
-
 .home section {
   min-height: 100vh;
   padding: 0 8vw;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  scroll-snap-align: start;
 }
 
 .home h1,
