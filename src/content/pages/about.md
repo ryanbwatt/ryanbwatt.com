@@ -4,7 +4,7 @@ order: 1
 description: Ryan Watt works in customer success and enterprise account management in AI. Technical owner of AI adoption for enterprise customers at Kaltura, previously Head of Customer Success at Revin, growing its CS and forward-deployed engineering team from 2 to 8. Columbia, former Division I rower.
 ---
 
-<img src="/ryan-watt.jpg" width="128" height="130" alt="Ryan Watt" />
+<img class="headshot" src="/ryan-watt.jpg" width="128" height="128" alt="Ryan Watt" />
 
 I'm the technical owner of AI adoption for enterprise customers at
 [Kaltura](https://corp.kaltura.com). I build the AI demos and proofs of concept
@@ -14,7 +14,8 @@ free time running or looking at art.
 
 <!--email_off--><a href="mailto:ryanbwatt@gmail.com">ryanbwatt&#64;gmail.com</a><!--/email_off-->
 [GitHub](https://github.com/ryanbwatt),
-[LinkedIn](https://www.linkedin.com/in/ryanwattny/)
+[LinkedIn](https://www.linkedin.com/in/ryanwattny/),
+[Instagram](https://www.instagram.com/ryanwatt.ca/)
 
 ## Selected work
 

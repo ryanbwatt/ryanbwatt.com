@@ -14,6 +14,7 @@ PBs: marathon 2:41:17 (Chicago) and half marathon 1:20:29
     <tr><th>Date</th><th>Event</th><th>Distance</th><th>Time</th><th>Place</th></tr>
   </thead>
   <tbody>
+      <tr><td>5 Jun 2027</td><td><a href="https://raceroster.com/events/2026/111338/whistler-half-marathon">Whistler 32K</a></td><td>32K</td><td>Next race</td><td></td></tr>
       <tr><td>24 Sep 2023</td><td><a href="https://berlin.r.mikatiming.com/2023/?content=detail&idp=HCH3C0OH76EE5&lang=EN_CAP">BMW Berlin Marathon</a></td><td>Marathon</td><td>2:53:31</td><td>264th, M20–29</td></tr>
       <tr><td>17 Apr 2023</td><td><a href="https://results.baa.org/2023/?content=detail&idp=9TGHS6FF17EDDD&lang=EN_CAP&event=R">Boston Marathon</a></td><td>Marathon</td><td>2:46:06</td><td>966th, men</td></tr>
       <tr><td>9 Oct 2022</td><td><a href="https://chicago-history.r.mikatiming.com/2025/?content=detail&idp=9TGG963826E8F1&event=MAR_9TGG9638119&lang=EN_CAP">Bank of America Chicago Marathon</a></td><td>Marathon</td><td>2:41:17</td><td>35th, M20–24</td></tr>

@@ -16,9 +16,9 @@ a {
   color: #000;
 }
 
-/* Menu. A vertical list in the right-hand third, on every page. On the
-   homepage its text grows with the scroll (public/home.js); on other pages the
-   page you are on is the large one. */
+/* Menu. A vertical list in the right-hand third, on every page. Its text grows
+   with the scroll (public/menu.js); with no script, the page you are on is the
+   large one. */
 
 #menu {
   position: fixed;
@@ -104,6 +104,11 @@ a {
 
 #content p img {
   margin: 0 2px -3px 0;
+}
+
+#content img.headshot {
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 /* Homepage. One statement per screen; each fades in as it arrives and leads on
