@@ -26,3 +26,12 @@ Small businesses have no one in that seat. The owner does it or it does not happ
 
 That is the part of the gap I find most interesting, and the one I plan to write about next.
 
+
+## Sources
+
+- McKinsey, [The State of AI in 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
+- U.S. Census Bureau, [The Microstructure of AI Diffusion](https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html)
+- Statistics Canada, [AI use by businesses, Q2 2026](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm)
+- Statistics Canada, [Planned AI use, Q3 2026](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm)
+- Paul David, [The Dynamo and the Computer](http://dklevine.com/archive/refs4115.pdf) (1990)
+- Demirer, Musolff and Yang, [Writing Code vs. Shipping Code](https://www.nber.org/papers/w35275) (NBER, 2026)

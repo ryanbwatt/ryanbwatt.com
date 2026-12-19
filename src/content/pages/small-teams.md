@@ -21,3 +21,15 @@ The evidence is not all one way. In a [2025 trial](https://metr.org/blog/2025-07
 And small firms are not yet the ones using it. In the U.S., [37% of firms with 250 or more employees use AI](https://census.gov/library/stories/2026/05/ai-use-businesses.html), against under 20% of firms with four or fewer, and use among firms under 20 people has not changed significantly. In Europe, [AI use among firms with 10 to 49 employees](https://ec.europa.eu/eurostat/statistics-explained/index.php/Use_of_artificial_intelligence_in_enterprises) rose from 6% in 2023 to 29% in 2026, more than four times over. Use among large firms only doubled, though they still lead at 71%.
 
 The trials say one person with AI can match a pair working without it. The surveys say most small firms have not started. Large companies have to rewire how work gets done to get the same benefit, as I wrote in [The Diffusion Gap](/diffusion-gap). A small team only has to begin.
+
+## Sources
+
+- Dell'Acqua et al., [The Cybernetic Teammate](https://cep.lse.ac.uk/_NEW/PUBLICATIONS/abstract.asp?index=12590) (Organization Science, 2026)
+- Harvard Business School, [When AI Joins the Team, Better Ideas Surface](https://www.library.hbs.edu/working-knowledge/when-ai-joins-the-team-better-ideas-surface) (2025)
+- Brynjolfsson, Li and Raymond, [Generative AI at Work](https://arxiv.org/abs/2304.11771) (2023)
+- J. Richard Hackman, interviewed by Diane Coutu, [Why Teams Don't Work](https://bu.edu/sph/files/2019/01/Why-Teams-Don%E2%80%99t-Work.pdf) (Harvard Business Review, 2009)
+- Wu, Wang and Evans, [Large Teams Develop and Small Teams Disrupt Science and Technology](https://par.nsf.gov/servlets/purl/10109889) (Nature, 2019)
+- METR, [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) (2025)
+- Humlum and Vestergaard, [Large Language Models, Small Labor Market Effects](https://bfi.uchicago.edu/working-paper/large-language-models-small-labor-market-effects/) (2025)
+- U.S. Census Bureau, [Large Firms With at Least 20 Employees Biggest AI Users](https://census.gov/library/stories/2026/05/ai-use-businesses.html) (2026)
+- Eurostat, [Use of Artificial Intelligence in Enterprises](https://ec.europa.eu/eurostat/statistics-explained/index.php/Use_of_artificial_intelligence_in_enterprises) (2026)

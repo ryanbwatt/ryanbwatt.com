@@ -144,7 +144,8 @@ The same few patterns on every page, so nothing reads as designed:
 `nav: false`) open with the title as a `#` line, since they have no nav entry
 to name them. Every factual claim links its source inline, on the words that
 make the claim, to the primary source (the paper, the agency table, the
-company's own statement). No Sources list at the end. Fewest words that carry
+company's own statement), and every source is also listed under a `## Sources`
+heading at the end. Fewest words that carry
 the argument: the essay is an organization of its sources plus Ryan's view.
 
 Facts kept in step with LinkedIn: technical owner of AI adoption at Kaltura
