@@ -1,6 +1,6 @@
 ---
 title: Writing
-order: 5
+order: 4
 description: Essays by Ryan Watt on enterprise AI adoption, technology and attention.
 ---
 

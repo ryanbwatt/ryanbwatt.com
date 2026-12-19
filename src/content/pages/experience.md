@@ -1,6 +1,6 @@
 ---
 title: Experience
-order: 3
+order: 2
 description: Ryan Watt's experience. Senior Account Manager, Emerging Markets, and technical owner of AI adoption at Kaltura for customers including AT&T, PwC, General Motors, Thomson Reuters and the United Nations, and earlier J.P. Morgan Chase, Vanguard and NVIDIA. Head of Customer Success at Revin, January to September 2026, building the CS and forward-deployed engineering team from 2 to 8. Worldwide Top Performer 2023, H1 2024 and H1 2025. Skills include Python, MCP servers and AI agent builds. Columbia BA, art history.
 ---
 
