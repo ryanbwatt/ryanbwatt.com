@@ -4,6 +4,8 @@ import Base from "../layouts/Base.astro";
 
 // The homepage is a scroll: one plain statement per screen, each leading to a
 // page. The menu on the right grows with the scroll (see public/menu.js).
+// Keep the screens in menu order: the large word (and, on phones, the strip)
+// follows them, so a screen out of order sends it back up the list mid-scroll.
 // Description comes from About so search results say the same thing.
 const about = await getEntry("pages", "about");
 ---
@@ -18,12 +20,6 @@ const about = await getEntry("pages", "about");
       <a class="go m" href="/about">About →</a>
     </div>
   </section>
-  <section data-page="/athletics">
-    <div>
-      <h2 class="m">I rowed there. I still run.</h2>
-      <a class="go m" href="/athletics">Athletics →</a>
-    </div>
-  </section>
   <section data-page="/experience">
     <div>
       <h2 class="m">Now I help large companies adopt AI.</h2>
@@ -34,6 +30,12 @@ const about = await getEntry("pages", "about");
     <div>
       <h2 class="m">On the side, I build agents.</h2>
       <a class="go m" href="/projects">Projects →</a>
+    </div>
+  </section>
+  <section data-page="/athletics">
+    <div>
+      <h2 class="m">I rowed in college. I still run.</h2>
+      <a class="go m" href="/athletics">Athletics →</a>
     </div>
   </section>
   <section data-page="/photos">
