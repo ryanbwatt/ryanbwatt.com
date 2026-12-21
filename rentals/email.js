@@ -187,11 +187,11 @@ export function renderConfirm({ confirmUrl }) {
     subject: "Confirm Clinton Hill listings",
     html: `<!doctype html>
 <html><body style="${STYLE} margin: 0; padding: 20px;">
-<p style="margin: 0 0 18px;">Someone with the Clinton Hill password asked to send new listings to this address each morning.</p>
+<p style="margin: 0 0 18px;">Someone asked on the Clinton Hill rentals page to send new listings to this address each morning.</p>
 <p style="margin: 0 0 18px;"><a href="${esc(confirmUrl)}" ${A}>Confirm</a></p>
 <p style="margin: 0;">If that wasn't you, ignore this. Nothing will be sent.</p>
 </body></html>`,
-    text: `Someone with the Clinton Hill password asked to send new listings to this address each morning.\n\nConfirm: ${confirmUrl}\n\nIf that wasn't you, ignore this. Nothing will be sent.`,
+    text: `Someone asked on the Clinton Hill rentals page to send new listings to this address each morning.\n\nConfirm: ${confirmUrl}\n\nIf that wasn't you, ignore this. Nothing will be sent.`,
   };
 }
 

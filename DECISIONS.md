@@ -335,7 +335,7 @@ timeline and its script are gone; years are plain text in each role.
 the point. The timeline's hover is lost; bring it back by reverting this
 decision's commit, not by adding new type sizes.
 
-## 17. Clinton Hill is an app behind a password, not a page
+## 17. Clinton Hill is an app, not a page
 
 **Context.** I'm looking for a two-bedroom in Clinton Hill and wanted one
 list of what's on StreetEasy, Zillow, Craigslist, RentHop and Corcoran,
@@ -350,26 +350,29 @@ size, no capitals labels, chips or stat boxes, and listings as a list rather
 than a card grid, grouped 2 bedrooms, then 3, then 4+. The filters fold behind
 a link so listings are the first thing on a phone. The site's rules are for
 pages, not apps, so the palette and dark mode stay. It is unlisted: not in the nav, the sitemap or Projects,
-and every response says `noindex`. A shared password (the slug, held in
-`CH_PASSWORD` so it can change without a deploy) sets a signed 30-day cookie.
+and every response says `noindex`. Until Dec 2026 a shared password (the
+slug) set a signed cookie; it was removed so the people using it can open
+it without one. The search covers Clinton Hill, Fort Greene and, since Dec
+2026, Brooklyn Heights.
 Listings live in their own D1 database, `clinton-hill`, never in this
 repository, which is public. A Claude scheduled run collects listings each
 morning and posts them to `/clinton-hill/api/ingest`; the same request sends
 one digest to confirmed subscribers, through Resend from
 `listings@ryanwatt.ca`, when something new matches the shared defaults.
 
-**Consequence.** The password is a speed bump, not security: anyone who
-knows the URL knows it. That is the intended level, since nothing behind it
-is secret beyond listings that are public anyway. What it costs:
+**Consequence.** Anyone with the link can read it, which is fine: the
+listings are public anyway. The one private thing, a home anchor, never
+leaves the server (anchors not named in `SEED` are dropped from every API
+response). Writes are limited per visitor. What it costs:
 
 - A second script on the site, inline on this page only, and a third-party
   sender (Resend) with DNS records on `ryanwatt.ca`.
-- Anyone with the password can change the defaults the email uses. They can't
+- Anyone with the link can change the defaults the email uses. They can't
   make it send on days with nothing new: that rule is in code, not settings.
 - Private anchors (a home address for the distance score) are entered on the
   page and stored in D1, not committed.
 - Agent phone numbers come from the morning run when a source shows one, and
-  anyone with the password can type one in on a listing. Ingest never
+  anyone with the link can type one in on a listing. Ingest never
   overwrites a phone with an empty field, so a typed-in number survives.
 - Refresh reloads what is in D1. It doesn't collect; only the morning run does.
 - Collection depends on what the sites let a scheduled run read. A failed

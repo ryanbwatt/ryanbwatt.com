@@ -1,12 +1,8 @@
-// The password gate for /clinton-hill. The password is the slug, so this is
-// a speed bump against strangers and crawlers, not security (DECISIONS.md,
-// decision 17). What it does guarantee: the cookie can't be forged without
-// CH_COOKIE_SECRET, and nothing is served without it.
-//
-// Cookie: ch=<expiry ms>.<HMAC-SHA256(expiry, CH_COOKIE_SECRET) hex>
-
-export const COOKIE = "ch";
-export const MAX_AGE = 2592000; // 30 days, seconds
+// HTTP helpers for /clinton-hill: responses, secret comparison and the
+// per-visitor rate limit on writes. The page has no password since Dec 2026
+// (DECISIONS.md, decision 17); anyone with the link can read and write, so
+// writes are limited per visitor, keyed by CH_COOKIE_SECRET so no IP is
+// stored. (The name is from when it signed the password cookie.)
 
 const enc = new TextEncoder();
 
@@ -32,27 +28,6 @@ export async function sameSecret(given, expected) {
   return diff === 0;
 }
 
-export async function makeCookie(secret, now = Date.now()) {
-  const expiry = now + MAX_AGE * 1000;
-  const value = `${expiry}.${await hmacHex(secret, String(expiry))}`;
-  return `${COOKIE}=${value}; HttpOnly; Secure; SameSite=Lax; Path=/clinton-hill; Max-Age=${MAX_AGE}`;
-}
-
-function cookieValue(request) {
-  const header = request.headers.get("cookie") || "";
-  const m = header.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`));
-  return m ? m[1] : "";
-}
-
-export async function hasValidCookie(request, secret, now = Date.now()) {
-  if (!secret) return false;
-  const value = cookieValue(request);
-  const m = value.match(/^(\d{10,16})\.([0-9a-f]{64})$/);
-  if (!m) return false;
-  if (Number(m[1]) < now) return false;
-  return sameSecret(m[2], await hmacHex(secret, m[1]));
-}
-
 // A per-visitor key for rate limiting that never stores the IP itself.
 export async function visitorKey(request, secret) {
   const ip = request.headers.get("cf-connecting-ip") || "";
@@ -65,7 +40,7 @@ export function minuteOf(now = Date.now()) {
 
 // The secrets the page needs before it will serve anything.
 export function missingConfig(env) {
-  return ["CH_PASSWORD", "CH_COOKIE_SECRET"].filter((k) => !env[k]).concat(env.CH_DB ? [] : ["CH_DB binding"]);
+  return ["CH_COOKIE_SECRET"].filter((k) => !env[k]).concat(env.CH_DB ? [] : ["CH_DB binding"]);
 }
 
 const BASE_HEADERS = {
