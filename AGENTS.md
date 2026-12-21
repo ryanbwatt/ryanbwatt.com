@@ -234,13 +234,15 @@ with tests (`npm test`). Rules:
 
 ## Clinton Hill rental search
 
-`/clinton-hill` is an app page behind a password, like `/admin` (decision 17).
+`/clinton-hill` is an app page like `/admin` (decision 17), open to anyone
+with the link since Dec 2026 (it had a password before). It covers Clinton
+Hill, Fort Greene and, since Dec 2026, Brooklyn Heights.
 It is not a site page and doesn't follow the page rules above: own inline
 styles, one inline script, a full-width table. Since Nov 30 2026 it has one
 nav link (in `src/layouts/Base.astro`); otherwise nothing for it goes in
 `public/`, `src/` or the sitemap.
 
-- `functions/clinton-hill/index.js` is the password gate and the page;
+- `functions/clinton-hill/index.js` serves the page;
   `functions/clinton-hill/api/[[path]].js` routes the API.
 - `rentals/` holds the logic, tested in `rentals/rentals.test.mjs`.
   `match.js` is shared by the page, the API and the email, and must stay free
@@ -249,8 +251,19 @@ nav link (in `src/layouts/Base.astro`); otherwise nothing for it goes in
 - Data lives in the D1 database `clinton-hill` (binding `CH_DB`), never in
   the repository. `rentals/schema.sql` and `SCHEMA` in `rentals/db.js` must
   stay identical (a test checks); add columns, don't change them.
-- Secrets: `CH_PASSWORD`, `CH_COOKIE_SECRET`, `CH_INGEST_TOKEN`,
-  `RESEND_API_KEY`. Without the first two and the binding, nothing is served.
+- Secrets: `CH_COOKIE_SECRET` (keys the hashed visitor id for the write
+  rate limit), `CH_INGEST_TOKEN`, `RESEND_API_KEY`. Without
+  `CH_COOKIE_SECRET` and the binding, nothing is served. `CH_PASSWORD` is no
+  longer read.
+- With no password, the writes anyone can make are limited per visitor:
+  subscribe 3 a minute, defaults and agent phones 20 a minute.
+- Anchors named in `SEED` (Fort Greene Park, Brooklyn Heights) are public. Any
+  other anchor, such as a home address typed in on the page, is private: the
+  email uses it and the API never returns it (`publicCriteria` in
+  `rentals/service.js`). Saving from the page keeps stored private anchors.
+- `south_of_myrtle` only means something along Myrtle. West of Flatbush Ave
+  Ext, everything below 40.7015 (Brooklyn Heights, Downtown) counts as south,
+  DUMBO and Vinegar Hill as north (`southOfMyrtle` in `rentals/ingest.js`).
 - Never commit a listing, a subscriber or a private address.
 - An unknown location passes the distance filter and scores 0 for it. Ingest
   fills missing `lat`/`lng` from the US Census geocoder (no key), at most 40
@@ -267,15 +280,16 @@ America/New_York. `CH_INGEST_TOKEN` is in its environment, never in the
 prompt, the repository or a log. The prompt:
 
 ```
-Find two-bedroom rentals in Clinton Hill and Fort Greene, Brooklyn, listed on
-StreetEasy, Zillow, Craigslist, RentHop and Corcoran. Try each site once. If a
+Find two-bedroom rentals in Clinton Hill, Fort Greene and Brooklyn Heights,
+Brooklyn, listed on StreetEasy, Zillow, Craigslist, RentHop and Corcoran. Try each site once. If a
 site blocks the request (403, a captcha, or no results), report it as
 "failed: <reason>" and move on. No workarounds.
 
 For each listing, read the listing page and record: address, unit, price,
 net_effective, beds, baths, sqft, broker_fee, building_type (brownstone,
 walkup, elevator, new_dev or unknown), floor (a number, garden, basement, top
-or unknown), on_park_ave (true/false), south_of_myrtle (true/false if clear),
+or unknown), on_park_ave (true/false), south_of_myrtle (true/false if clear; true for
+every Brooklyn Heights listing),
 lat and lng if the page shows them, photo_url (the first photo's direct image
 URL, https, or null), light and ceilings (the listing's own words, or null),
 laundry (in_unit, building, none or unknown), dogs (yes, no or unknown),
