@@ -45,8 +45,18 @@
       el.style.transform = phone ? "" : "scale(" + size / 40 + ")";
     });
     if (!phone) return;
-    var mid = function (k) { return k < 0 ? 0 : items[k].offsetLeft + items[k].offsetWidth / 2; };
-    menu.scrollLeft = (1 - f) * mid(a) + f * mid(b) - menu.clientWidth / 2;
+    // Where the strip sits for item k: its word centred, clamped to the ends.
+    // Items near the end all clamp to the far edge, so take the furthest of
+    // any earlier item too: the strip then never slides back while you scroll down.
+    var room = menu.scrollWidth - menu.clientWidth;
+    var spot = function (k) {
+      var x = 0;
+      for (var j = 0; j <= k; j++) {
+        x = Math.max(x, Math.min(room, items[j].offsetLeft + items[j].offsetWidth / 2 - menu.clientWidth / 2));
+      }
+      return x;
+    };
+    menu.scrollLeft = (1 - f) * spot(a) + f * spot(b);
   }
   if (!screens.length && here < 0) return;
   // Browsers already fire scroll once per frame; deferring to
