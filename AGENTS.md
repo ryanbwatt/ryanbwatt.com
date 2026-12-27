@@ -14,7 +14,8 @@ Helvetica throughout, regular weight, hierarchy from size and space. No lines or
 rules, no cards, shadows, gradients, accents or colour. Little text: nobody
 reads it, so say it in a sentence. The menu is a vertical list in the right-hand
 third of every page. The homepage is a scroll of one plain statement per screen,
-each leading to a page, and the menu text grows with the scroll. On other
+each leading to a page, and the menu text grows with the scroll. The screens
+follow the menu order, so the large word only ever moves down the list. On other
 pages it keeps moving: the current page starts largest and the size glides to
 the next page by the bottom (`public/menu.js`, Dec 2026). On phones the menu is
 a strip pinned to the top, and the largest word slides to its middle. The About headshot is
