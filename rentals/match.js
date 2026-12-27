@@ -39,7 +39,10 @@ function makeMatcher() {
     laundry: "any",
     // Private anchors (a home address) are added on the page, not committed:
     // this repository is public.
-    anchors: [{ name: "Fort Greene Park", lat: 40.6903, lng: -73.9757 }],
+    anchors: [
+      { name: "Fort Greene Park", lat: 40.6903, lng: -73.9757 },
+      { name: "Brooklyn Heights", lat: 40.6955, lng: -73.9945 }, // Montague and Henry
+    ],
     max_anchor_miles: 1.0,
   };
 

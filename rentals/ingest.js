@@ -259,7 +259,14 @@ export function priceDrop(listing, day) {
 
 // Myrtle Ave from Flatbush Ave Ext to Classon Ave, west to east, from the
 // Census geocoder (100, 300, 450, 550 Myrtle Ave).
-// ponytail: four points, right for Fort Greene and Clinton Hill only; past either end the nearest segment is extended.
+// ponytail: four points, right for Fort Greene and Clinton Hill only; east of
+// Classon the last segment is extended.
+//
+// West of Flatbush Ave Ext there is no Myrtle to be south of, so the rule
+// stops meaning anything there. Brooklyn Heights, Downtown and Boerum Hill
+// (below MYRTLE_WEST_NORTH) count as south; DUMBO and Vinegar Hill, above it,
+// count as north. Brooklyn Heights joined the search in Dec 2026.
+const MYRTLE_WEST_NORTH = 40.7015;
 const MYRTLE = [
   [-73.9829, 40.6936],
   [-73.9738, 40.6932],
@@ -270,6 +277,7 @@ const MYRTLE = [
 // 1 south of Myrtle, 0 north, null when the point is unknown.
 export function southOfMyrtle(lat, lng) {
   if (typeof lat !== "number" || typeof lng !== "number") return null;
+  if (lng < MYRTLE[0][0]) return lat < MYRTLE_WEST_NORTH ? 1 : 0;
   let i = 0;
   while (i < MYRTLE.length - 2 && lng > MYRTLE[i + 1][0]) i++;
   const [[x1, y1], [x2, y2]] = [MYRTLE[i], MYRTLE[i + 1]];

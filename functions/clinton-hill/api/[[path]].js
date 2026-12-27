@@ -1,27 +1,34 @@
 // /clinton-hill/api/* — JSON for the page, the shared defaults, email
-// subscriptions, and the daily ingest. Every route needs the page cookie
-// except ingest (bearer token), confirm and unsubscribe (their own tokens).
+// subscriptions, and the daily ingest. Open since Dec 2026 (no password):
+// ingest needs its bearer token, confirm and unsubscribe their own tokens,
+// and the writes anyone can make (defaults, contact, subscribe) are limited
+// per visitor.
 //
-// Env: CH_PASSWORD, CH_COOKIE_SECRET, CH_INGEST_TOKEN, RESEND_API_KEY
+// Env: CH_COOKIE_SECRET, CH_INGEST_TOKEN, RESEND_API_KEY
 // (secrets); CH_DB (D1 binding); optional CH_FROM, CH_SITE.
 
 import {
+  addAttempt,
+  attemptsThisMinute,
   confirmSubscriber,
   findSubscriber,
   getDefaults,
   putPendingSubscriber,
-  saveDefaults,
   setContact,
   unsubscribe,
 } from "../../../rentals/db.js";
 import { renderConfirm, sendEmail } from "../../../rentals/email.js";
-import { hasValidCookie, html, json, missingConfig, sameSecret } from "../../../rentals/gate.js";
+import { html, json, minuteOf, missingConfig, sameSecret, visitorKey } from "../../../rentals/gate.js";
 import { renderMessage } from "../../../rentals/page.js";
-import { confirmUrl, ingest, listingsPayload } from "../../../rentals/service.js";
+import { confirmUrl, ingest, listingsPayload, publicCriteria, saveSharedDefaults } from "../../../rentals/service.js";
 
 // 10–15 digits, with the usual separators.
 const PHONE = /^\+?[\d\s().-]{10,24}$/;
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i;
+
+// Writes per visitor per minute. Subscribe sends an email, so it gets less.
+const WRITE_LIMIT = 20;
+const SUBSCRIBE_LIMIT = 3;
 
 function token() {
   return [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -77,9 +84,18 @@ export async function onRequest(context) {
       : html(renderMessage("Not found", "That link is not valid any more.", "warn"), 404);
   }
 
-  // --- Everything else needs the page cookie -----------------------------
+  // --- Open routes; writes are limited per visitor ------------------------
 
-  if (!(await hasValidCookie(request, env.CH_COOKIE_SECRET))) return json({ error: "password required" }, 401);
+  const isWrite = method !== "GET" && method !== "HEAD";
+  if (isWrite) {
+    const minute = minuteOf();
+    const limit = route === "subscribe" ? SUBSCRIBE_LIMIT : WRITE_LIMIT;
+    const key = `${route}|${await visitorKey(request, env.CH_COOKIE_SECRET)}`;
+    if ((await attemptsThisMinute(env.CH_DB, key, minute)) >= limit) {
+      return json({ error: "Too many changes. Wait a minute." }, 429);
+    }
+    await addAttempt(env.CH_DB, key, minute);
+  }
 
   if (route === "listings" && method === "GET") {
     return json(await listingsPayload(env));
@@ -88,12 +104,12 @@ export async function onRequest(context) {
   if (route === "defaults") {
     if (method === "GET") {
       const d = await getDefaults(env.CH_DB);
-      return json({ defaults: d.criteria, updated_at: d.updated_at });
+      return json({ defaults: publicCriteria(d.criteria), updated_at: d.updated_at });
     }
     if (method === "PUT") {
       const input = await body(request);
       if (!input || typeof input !== "object") return json({ error: "body must be JSON" }, 400);
-      return json({ defaults: await saveDefaults(env.CH_DB, input, now), updated_at: now });
+      return json({ defaults: await saveSharedDefaults(env.CH_DB, input, now), updated_at: now });
     }
     return json({ error: "GET or PUT" }, 405);
   }

@@ -232,7 +232,7 @@ export async function recordSent(db, email, ids, now) {
   );
 }
 
-// --- Wrong-password attempts, per hashed IP per minute -------------------
+// --- Writes per hashed visitor per minute (the rate limit) ---------------
 
 export async function attemptsThisMinute(db, key, minute) {
   await ensureSchema(db);

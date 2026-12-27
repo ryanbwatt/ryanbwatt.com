@@ -5,6 +5,7 @@ import {
   activeSubscribers,
   getDefaults,
   getRun,
+  saveDefaults,
   latestRun,
   loadListings,
   recordSent,
@@ -14,7 +15,7 @@ import {
 } from "./db.js";
 import { renderDigest, sendEmail, SITE } from "./email.js";
 import { listingId, parseRun, planIngest, priceDrop, southOfMyrtle } from "./ingest.js";
-import { bedRank, failures, matches, score } from "./match.js";
+import { bedRank, failures, matches, score, SEED } from "./match.js";
 
 const siteOf = (env) => (env.CH_SITE || SITE).replace(/\/$/, "");
 
@@ -194,6 +195,27 @@ export async function ingest(env, body, { dryRun = false, fetchImpl = fetch } = 
   return { status: errors.length ? 502 : 200, body: out };
 }
 
+// Anchors named in SEED are public places and go to the browser. Any other
+// anchor, such as a home address typed in on the page, stays on the server
+// since the page lost its password (Dec 2026): the email's distance filter
+// and score use it, the page never sees it. A private anchor is changed by
+// saving one with the same name, and removed in D1.
+const PUBLIC_ANCHORS = new Set(SEED.anchors.map((a) => a.name));
+
+export function publicCriteria(criteria) {
+  return { ...criteria, anchors: criteria.anchors.filter((a) => PUBLIC_ANCHORS.has(a.name)) };
+}
+
+// PUT /clinton-hill/api/defaults. Keeps the stored private anchors, which the
+// page never had, and returns what the page may see.
+export async function saveSharedDefaults(db, input, now) {
+  const stored = (await getDefaults(db)).criteria;
+  const given = input && Array.isArray(input.anchors) ? input.anchors : [];
+  const names = new Set(given.map((a) => String((a && a.name) || "").trim()));
+  const kept = stored.anchors.filter((a) => !PUBLIC_ANCHORS.has(a.name) && !names.has(a.name));
+  return publicCriteria(await saveDefaults(db, { ...input, anchors: [...kept, ...given] }, now));
+}
+
 const publicListing = (l) => {
   const { missed, ...rest } = l;
   return rest;
@@ -215,7 +237,7 @@ export async function listingsPayload(env, now = Date.now()) {
     listings,
     off_market: offMarket,
     run: run && { id: run.id, sources: run.sources, counts: run.counts },
-    defaults: defaults.criteria,
+    defaults: publicCriteria(defaults.criteria),
     defaults_updated_at: defaults.updated_at,
     now: new Date(now).toISOString(),
   };

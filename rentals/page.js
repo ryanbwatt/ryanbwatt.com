@@ -1,4 +1,4 @@
-// HTML for /clinton-hill: the password form, and the app shell with its one
+// HTML for /clinton-hill: the app shell with its one
 // inline script. Not a site page (DECISIONS.md, decision 17): own inline
 // styles, in the Brief app's palette with the site's restraint. Nothing here
 // goes in public/.
@@ -34,7 +34,7 @@ h2 { margin: 28px 0 4px; }
 p { margin: 0 0 12px; }
 a { color: var(--accent); }
 input, select, button, textarea { font: inherit; color: var(--text); }
-input[type=number], input[type=email], input[type=password], input[type=tel], input[type=text], select, textarea {
+input[type=number], input[type=email], input[type=tel], input[type=text], select, textarea {
   background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px;
 }
 input[type=number] { width: 84px; }
@@ -109,20 +109,6 @@ ${body}
 </div>
 </body>
 </html>`;
-}
-
-export function renderGate(message = "") {
-  return shell(
-    "Clinton Hill",
-    `<h1>Clinton Hill rentals</h1>
-<p class="muted">Enter the password.</p>
-${message ? `<p class="notice">${esc(message)}</p>` : ""}
-<form method="post" action="/clinton-hill" class="row">
-<input type="password" name="password" autocomplete="current-password" autofocus aria-label="Password">
-<button type="submit" class="btn">Enter</button>
-</form>`,
-    true,
-  );
 }
 
 export function renderMessage(title, text, status = "") {
@@ -483,7 +469,6 @@ function app(M) {
   // shows whatever the morning run last collected, it doesn't collect.
   async function load({ keepFilters = false } = {}) {
     const res = await fetch("/clinton-hill/api/listings", { credentials: "same-origin", cache: "no-store" });
-    if (res.status === 401) return location.reload();
     if (!res.ok) {
       $("line").textContent = "Could not load listings (" + res.status + ").";
       return;

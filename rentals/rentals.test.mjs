@@ -17,7 +17,7 @@ import {
   score,
   unverified,
 } from "./match.js";
-import { SCHEMA, writeListings } from "./db.js";
+import { getDefaults, SCHEMA, writeListings } from "./db.js";
 import { isListingUrl, listingId, parseRun, planIngest, priceDrop, southOfMyrtle } from "./ingest.js";
 
 test("search and building pages aren't listing links", () => {
@@ -49,7 +49,6 @@ test("a listing whose only links were search pages still goes off market", () =>
   assert.equal(stored.get(listing.id).off_market_at, "2026-12-02T11:30:00Z");
 });
 import { digestSubject, renderDigest } from "./email.js";
-import { makeCookie, MAX_AGE } from "./gate.js";
 import { renderApp } from "./page.js";
 import * as gatePage from "../functions/clinton-hill/index.js";
 import * as api from "../functions/clinton-hill/api/[[path]].js";
@@ -94,17 +93,12 @@ function fakeD1() {
 
 function fakeEnv(over = {}) {
   return {
-    CH_PASSWORD: "clinton-hill",
     CH_COOKIE_SECRET: "test-secret-0123456789",
     CH_INGEST_TOKEN: "ingest-token",
     RESEND_API_KEY: "re_test",
     CH_DB: fakeD1(),
     ...over,
   };
-}
-
-async function cookieHeader(env, now = Date.now()) {
-  return (await makeCookie(env.CH_COOKIE_SECRET, now)).split(";")[0];
 }
 
 function apiCall(env, path, init = {}) {
@@ -202,6 +196,18 @@ test("south of Myrtle from a point", () => {
   assert.equal(southOfMyrtle(40.6928, -73.9738), 1); // just south, mid-stretch
   assert.equal(southOfMyrtle(40.6936, -73.9738), 0); // just north, mid-stretch
   assert.equal(southOfMyrtle(null, -73.97), null);
+  // West of Flatbush Ave Ext: Brooklyn Heights counts as south, DUMBO north.
+  assert.equal(southOfMyrtle(40.6993, -73.9946), 1); // Clark St, north Heights
+  assert.equal(southOfMyrtle(40.6904, -73.9965), 1); // Atlantic Ave end of the Heights
+  assert.equal(southOfMyrtle(40.7033, -73.9881), 0); // DUMBO
+});
+
+test("seed anchors cover Brooklyn Heights", () => {
+  const seed = cleanCriteria(SEED);
+  const heights = good({ lat: 40.6976, lng: -73.9932 }); // Pierrepont St
+  assert.deepEqual(seed.anchors.map((a) => a.name), ["Fort Greene Park", "Brooklyn Heights"]);
+  assert.ok(matches({ ...heights, south_of_myrtle: southOfMyrtle(heights.lat, heights.lng) }, seed));
+  assert.ok(failures(heights, C).includes("distance"), "Fort Greene Park alone would drop it");
 });
 
 test("score weights", () => {
@@ -374,81 +380,41 @@ test("price drop is today's fall only", () => {
   assert.equal(priceDrop(h(["2026-12-02", 5450]), "2026-12-02"), null);
 });
 
-// --- The gate --------------------------------------------------------------
+// --- No password ---------------------------------------------------------
 
-test("gate: form when signed out, app with a valid cookie", async () => {
+test("open: the app and the API are served without a password", async () => {
   const env = fakeEnv();
-  const out = await gatePage.onRequestGet({ request: new Request("https://ryanwatt.ca/clinton-hill"), env });
-  assert.equal(out.status, 200);
-  assert.match(await out.text(), /type="password"/);
-  assert.equal(out.headers.get("x-robots-tag"), "noindex, nofollow");
-  const signedIn = await gatePage.onRequestGet({
-    request: new Request("https://ryanwatt.ca/clinton-hill", { headers: { cookie: await cookieHeader(env) } }),
-    env,
-  });
-  assert.match(await signedIn.text(), /Use these filters/);
+  const page = await gatePage.onRequestGet({ request: new Request("https://ryanwatt.ca/clinton-hill"), env });
+  assert.equal(page.status, 200);
+  const text = await page.text();
+  assert.match(text, /Use these filters/);
+  assert.doesNotMatch(text, /type="password"/);
+  assert.equal(page.headers.get("x-robots-tag"), "noindex, nofollow");
+  assert.equal((await apiCall(env, "listings")).status, 200);
+  assert.equal(gatePage.onRequestPost, undefined, "no password form to post to");
 });
 
-test("gate: bad password, then the right one", async () => {
+test("open: writes are limited per visitor, and no IP is stored", async (t) => {
+  captureEmail(t);
   const env = fakeEnv();
-  const post = (password) =>
-    gatePage.onRequestPost({
-      request: new Request("https://ryanwatt.ca/clinton-hill", {
-        method: "POST",
-        body: new URLSearchParams({ password }),
-        headers: { "cf-connecting-ip": "203.0.113.9" },
-      }),
-      env,
-    });
-  const wrong = await post("brooklyn");
-  assert.equal(wrong.status, 401);
-  assert.equal(wrong.headers.get("set-cookie"), null);
-  const right = await post("clinton-hill");
-  assert.equal(right.status, 303);
-  const cookie = right.headers.get("set-cookie");
-  assert.match(cookie, /^ch=\d+\.[0-9a-f]{64}; HttpOnly; Secure; SameSite=Lax; Path=\/clinton-hill; Max-Age=2592000$/);
-  // No IP address is stored, only a keyed hash.
+  const ip = (n) => ({ "cf-connecting-ip": `203.0.113.${n}`, "content-type": "application/json" });
+  const sub = (n) => apiCall(env, "subscribe", { method: "POST", headers: ip(n), body: JSON.stringify({ email: "a@example.com" }) });
+  for (let i = 0; i < 3; i++) assert.equal((await sub(9)).status, 200);
+  assert.equal((await sub(9)).status, 429);
+  assert.equal((await sub(10)).status, 200, "another visitor is not blocked");
+  const put = () => apiCall(env, "defaults", { method: "PUT", headers: ip(9), body: JSON.stringify(C) });
+  for (let i = 0; i < 20; i++) assert.equal((await put()).status, 200);
+  assert.equal((await put()).status, 429);
   const keys = env.CH_DB.sql.prepare("SELECT key FROM attempts").all();
-  assert.ok(keys.length && keys.every((k) => !k.key.includes("203.0.113.9")));
+  assert.ok(keys.length && keys.every((k) => !k.key.includes("203.0.113")));
 });
 
-test("gate: wrong passwords are limited to ten a minute", async () => {
-  const env = fakeEnv();
-  const post = (password) =>
-    gatePage.onRequestPost({
-      request: new Request("https://ryanwatt.ca/clinton-hill", {
-        method: "POST",
-        body: new URLSearchParams({ password }),
-        headers: { "cf-connecting-ip": "198.51.100.1" },
-      }),
-      env,
-    });
-  for (let i = 0; i < 10; i++) assert.equal((await post("nope")).status, 401);
-  assert.equal((await post("clinton-hill")).status, 429);
-});
-
-test("gate: forged and expired cookies, and the API without a cookie", async () => {
-  const env = fakeEnv();
-  const forged = `ch=${Date.now() + 1e9}.${"0".repeat(64)}`;
-  const other = (await makeCookie("someone-else's-secret")).split(";")[0];
-  const expired = await cookieHeader(env, Date.now() - (MAX_AGE + 60) * 1000);
-  for (const cookie of [forged, other, expired, "ch=garbage", ""]) {
-    const page = await gatePage.onRequestGet({
-      request: new Request("https://ryanwatt.ca/clinton-hill", { headers: { cookie } }),
-      env,
-    });
-    assert.match(await page.text(), /type="password"/, `cookie "${cookie.slice(0, 20)}" should not get in`);
-    const res = await apiCall(env, "listings", { headers: { cookie } });
-    assert.equal(res.status, 401);
+test("nothing is served without the secret and the database", async () => {
+  for (const env of [fakeEnv({ CH_COOKIE_SECRET: "" }), fakeEnv({ CH_DB: undefined })]) {
+    const res = await gatePage.onRequestGet({ request: new Request("https://ryanwatt.ca/clinton-hill"), env });
+    assert.equal(res.status, 503);
+    assert.equal((await apiCall(env, "listings")).status, 503);
   }
-  assert.equal((await apiCall(env, "listings", { headers: { cookie: await cookieHeader(env) } })).status, 200);
-});
-
-test("nothing is served without the secrets", async () => {
-  const env = fakeEnv({ CH_PASSWORD: "" });
-  const res = await gatePage.onRequestGet({ request: new Request("https://ryanwatt.ca/clinton-hill"), env });
-  assert.equal(res.status, 503);
-  assert.equal((await apiCall(env, "listings")).status, 503);
 });
 
 // --- Ingest endpoint -------------------------------------------------------
@@ -608,27 +574,40 @@ test("ingest: dry run counts and renders without writing or sending", async (t) 
 
 // --- Defaults and subscriptions -------------------------------------------
 
-test("defaults: shared, cleaned, cookie required", async () => {
+test("defaults: shared and cleaned", async () => {
   const env = fakeEnv();
-  const cookie = await cookieHeader(env);
-  assert.equal((await apiCall(env, "defaults", { method: "PUT", body: "{}" })).status, 401);
   const put = await apiCall(env, "defaults", {
     method: "PUT",
-    headers: { cookie, "content-type": "application/json" },
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ ...C, beds_min: 3, email_when_empty: true }),
   });
   assert.equal(put.status, 200);
-  const got = await (await apiCall(env, "defaults", { headers: { cookie } })).json();
+  const got = await (await apiCall(env, "defaults")).json();
   assert.equal(got.defaults.beds_min, 3);
   assert.equal("email_when_empty" in got.defaults, false);
+});
+
+test("defaults: a private anchor is used by the email but never sent to the page", async () => {
+  const env = fakeEnv();
+  const home = { name: "Home", lat: 40.6871, lng: -73.9661 };
+  const put = (anchors) =>
+    apiCall(env, "defaults", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...C, anchors }) });
+  const saved = await (await put([...C.anchors, home])).json();
+  assert.deepEqual(saved.defaults.anchors.map((a) => a.name), ["Fort Greene Park"]);
+  for (const path of ["defaults", "listings"]) {
+    assert.doesNotMatch(await (await apiCall(env, path)).text(), /Home|40\.6871/, path);
+  }
+  // Saving from the page (which never had it) keeps it for the email.
+  await put(C.anchors);
+  const stored = (await getDefaults(env.CH_DB)).criteria;
+  assert.deepEqual(stored.anchors.map((a) => a.name), ["Home", "Fort Greene Park"]);
 });
 
 test("subscribe, confirm, unsubscribe", async (t) => {
   const sent = captureEmail(t);
   const env = fakeEnv();
-  const cookie = await cookieHeader(env);
   const sub = (email) =>
-    apiCall(env, "subscribe", { method: "POST", headers: { cookie, "content-type": "application/json" }, body: JSON.stringify({ email }) });
+    apiCall(env, "subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email }) });
   assert.equal((await sub("not-an-email")).status, 400);
   assert.equal((await sub("Ryan@Example.com")).status, 200);
   assert.equal(sent.length, 1);
@@ -659,12 +638,10 @@ test("bedRank: 2 bedrooms first, then 3, then 4+, then the rest", () => {
 
 test("contact: a typed-in agent phone is saved on the listing", async () => {
   const env = fakeEnv();
-  const cookie = await cookieHeader(env);
-  await apiCall(env, "listings", { headers: { cookie } }); // creates the tables
+  await apiCall(env, "listings"); // creates the tables
   await writeListings(env.CH_DB, [{ id: "1-main-st|2", address: "1 Main St", unit: "2", beds: 2, first_seen: "2026-12-01T11:00:00Z", last_seen: "2026-12-01T11:00:00Z" }]);
-  const post = (body, headers = { cookie }) =>
+  const post = (body, headers = {}) =>
     apiCall(env, "contact", { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(body) });
-  assert.equal((await post({ id: "1-main-st|2", phone: "718" }, {})).status, 401, "needs the password");
   assert.equal((await post({ id: "1-main-st|2", phone: "call me" })).status, 400);
   assert.equal((await post({ id: "nope", phone: "(718) 555-0100" })).status, 404);
   const ok = await post({ id: "1-main-st|2", phone: "(718) 555-0100", name: "Dana" });
