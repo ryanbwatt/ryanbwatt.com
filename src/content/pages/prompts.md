@@ -12,9 +12,6 @@ Every Monday, for each account: read usage against contract and the last 60
 days of calls, pick the one signal worth raising, match it to a help article,
 and draft a four-sentence email. It never sends. Falling usage or an open
 escalation goes to me instead of the customer, because that needs a call.
-There is also a
-[version for Databricks Genie](https://github.com/ryanbwatt/account-command-center/blob/main/docs/databricks-pulse-tip-prompt.md),
-so the two can be run side by side and checked against each other.
 
 **[Value delivered](https://github.com/ryanbwatt/account-command-center/blob/main/.claude/skills/value-id/SKILL.md).**
 Turns twelve months of measured usage into dollars at published benchmark
