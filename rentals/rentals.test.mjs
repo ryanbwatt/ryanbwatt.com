@@ -254,6 +254,69 @@ test("the browser gets the same matcher", () => {
   assert.doesNotThrow(() => new Function(script), "the inline script parses");
 });
 
+// Runs the page's own script against a stub document, far enough to press
+// Refresh and read what it says.
+async function refreshPage(responses) {
+  const els = new Map();
+  const el = (id) => {
+    if (!els.has(id)) {
+      const on = {};
+      els.set(id, {
+        id, dataset: {}, style: {}, options: [], elements: {}, value: "", textContent: "", innerHTML: "", className: "", hidden: false, disabled: false, checked: false,
+        addEventListener: (type, fn) => (on[type] = fn),
+        setAttribute() {}, querySelector: () => null, querySelectorAll: () => [],
+        fire: (type) => on[type]({ target: {}, preventDefault() {} }),
+      });
+    }
+    return els.get(id);
+  };
+  const document = { getElementById: el, querySelector: () => null, querySelectorAll: () => [] };
+  const fetch = async () => {
+    const r = responses.shift();
+    if (r instanceof Error) throw r;
+    return r;
+  };
+  const page = renderApp();
+  const script = page.slice(page.indexOf("<script>") + 8, page.lastIndexOf("</script>"));
+  new Function("document", "window", "fetch", script)(document, {}, fetch);
+  const settle = () => new Promise((done) => setTimeout(done, 5));
+  await settle();
+  return { el, press: async () => { await el("refresh").fire("click"); await settle(); } };
+}
+
+const collected = (id) => Response.json({ listings: [], off_market: [], run: { id, sources: [] }, defaults: C, now: "2027-01-01T20:00:00Z" });
+
+test("Refresh says what happened: nothing new, a newer collection, or a failure", async () => {
+  const offline = new TypeError("Failed to fetch");
+  const { el, press } = await refreshPage([
+    collected("2026-12-30T00:02:00Z"),
+    collected("2026-12-30T00:02:00Z"),
+    collected("2027-01-01T11:30:00Z"),
+    offline,
+    new Response("", { status: 503 }),
+    new DOMException("timed out", "TimeoutError"),
+  ]);
+  assert.equal(el("refreshed").textContent, "", "quiet until pressed");
+  await press();
+  assert.match(el("refreshed").textContent, /^Nothing new/);
+  await press();
+  assert.match(el("refreshed").textContent, /^Updated/);
+  const shown = el("line").innerHTML;
+  for (const expected of [/connection/, /503/, /too long/]) {
+    await press();
+    assert.match(el("refreshed").textContent, expected);
+    assert.equal(el("refreshed").className, "warn");
+    assert.equal(el("line").innerHTML, shown, "listings stay on screen");
+    assert.equal(el("refresh").disabled, false);
+    assert.equal(el("refresh").textContent, "Refresh");
+  }
+});
+
+test("a failed first load says so", async () => {
+  const { el } = await refreshPage([new TypeError("Failed to fetch")]);
+  assert.match(el("line").textContent, /Could not load listings/);
+});
+
 test("schema.sql and db.js agree", () => {
   const norm = (s) => s.replace(/--.*$/gm, "").replace(/\s+/g, " ").trim();
   const fromFile = readFileSync(new URL("./schema.sql", import.meta.url), "utf8")
