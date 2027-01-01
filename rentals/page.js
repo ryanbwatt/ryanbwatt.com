@@ -50,6 +50,8 @@ textarea { width: 100%; height: 60px; }
 
 #summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; margin: 12px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 #summary p { margin: 0; flex: 1 1 360px; }
+#refreshed { margin: 8px 0 0; }
+#refreshed:empty { display: none; }
 .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
 .dot.stale { background: var(--bad); }
 
@@ -126,6 +128,7 @@ const BODY = `<h1>Clinton Hill rentals</h1>
 <p id="line">Loading…</p>
 <button type="button" class="btn plain" id="refresh">Refresh</button>
 </div>
+<p id="refreshed" class="muted" role="status"></p>
 <p id="stale" class="warn" hidden></p>
 
 <nav class="views" role="tablist">
@@ -466,14 +469,20 @@ function app(M) {
   }
 
   // Loads the latest listings from the database. Refresh calls this again; it
-  // shows whatever the morning run last collected, it doesn't collect.
+  // shows whatever the morning run last collected, it doesn't collect. Throws
+  // with a message for the page; listings already on screen stay as they are.
   async function load({ keepFilters = false } = {}) {
-    const res = await fetch("/clinton-hill/api/listings", { credentials: "same-origin", cache: "no-store" });
-    if (!res.ok) {
-      $("line").textContent = "Could not load listings (" + res.status + ").";
-      return;
+    let next;
+    try {
+      const res = await fetch("/clinton-hill/api/listings", { credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(15000) });
+      if (!res.ok) throw new Error("Could not load listings (" + res.status + ").");
+      next = await res.json();
+    } catch (e) {
+      if (e.name === "TimeoutError") throw new Error("Could not load listings: the site took too long to answer.");
+      if (e.name === "Error") throw e;
+      throw new Error("Could not load listings. Check your connection and try again.");
     }
-    data = await res.json();
+    data = next;
     checkedAt = new Date();
     defaults = M.cleanCriteria(data.defaults);
     if (!keepFilters || !criteria) {
@@ -496,8 +505,18 @@ function app(M) {
     const b = $("refresh");
     b.disabled = true;
     b.textContent = "Refreshing…";
+    $("refreshed").className = "muted";
+    $("refreshed").textContent = "";
+    const before = data && data.run && data.run.id;
     try {
       await load({ keepFilters: true });
+      const after = data.run && data.run.id;
+      $("refreshed").textContent = after !== before
+        ? "Updated with a newer collection."
+        : "Nothing new since the last collection. Listings are collected once a day, in the morning.";
+    } catch (e) {
+      $("refreshed").className = "warn";
+      $("refreshed").textContent = e.message;
     } finally {
       b.disabled = false;
       b.textContent = "Refresh";
@@ -603,5 +622,7 @@ function app(M) {
     $("subnote").textContent = body.message || body.error || "Failed (" + res.status + ").";
   });
 
-  load();
+  load().catch((e) => {
+    $("line").textContent = e.message;
+  });
 }
