@@ -1,68 +1,61 @@
-/* The menu grows with the scroll: the item nearest the reading position is
-   largest and its neighbours shrink away.
-   Homepage: each <section> names its page in data-page; a screen with no page
-   (the first) sits just above the list.
-   Other pages: the page you are on starts largest, and the size glides to the
-   next page in the list as you reach the bottom, so the menu keeps moving.
-   Phones: the menu is a strip pinned to the top, sizes are smaller, and the
-   strip slides so the largest word sits in the middle. */
+/* The menu has one large word.
+   Most pages: it is the page you are on, and style.css does all the work. This
+   script only slides the phone strip so that word is in the middle.
+   Homepage: the large word follows the scroll. Each <section> names its page in
+   data-page; between two screens one word shrinks as the next one grows. */
 (function () {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var menu = document.getElementById("menu");
-  var items = [].slice.call(document.querySelectorAll("#menu a"));
-  var at = function (href) {
-    var n = -1;
-    items.forEach(function (a, i) { if (a.getAttribute("href") === href) n = i; });
-    return n;
+  var items = [].slice.call(menu.querySelectorAll("a"));
+  var sections = [].slice.call(document.querySelectorAll("body.home section"));
+  var phone = matchMedia("(max-width: 720px)");
+  // Strip position that puts a word in the middle (the browser clamps the ends).
+  var centre = function (a) {
+    return Math.max(0, Math.min(menu.scrollWidth - menu.clientWidth,
+      a.offsetLeft + a.offsetWidth / 2 - menu.clientWidth / 2));
   };
-  var screens = [].slice.call(document.querySelectorAll("body.home section")).map(function (s) {
-    return at(s.getAttribute("data-page"));
+
+  if (!sections.length) {
+    var here = menu.querySelector("[aria-current]");
+    if (here) menu.scrollLeft = centre(here);
+    return;
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // The menu link for each screen; the first screen has none.
+  var words = sections.map(function (s) {
+    return items.filter(function (a) { return a.getAttribute("href") === s.getAttribute("data-page"); })[0];
   });
-  var here = at(location.pathname.replace(/\.html$/, ""));
-  // Where the reading position sits: between menu item a and menu item b,
-  // a fraction f of the way. The size profiles of a and b are blended rather
-  // than sliding through the items in between, so the homepage screens need
-  // not follow the menu order.
-  function position() {
-    if (screens.length) {
-      var last = screens.length - 1;
-      var first = document.querySelector("section"); // below the strip on phones
-      var t = Math.max(0, Math.min(last, (scrollY - first.offsetTop) / first.offsetHeight));
-      var i = Math.floor(t), j = Math.min(i + 1, last);
-      return [screens[i], screens[j], t - i];
-    }
-    var room = document.documentElement.scrollHeight - innerHeight;
-    return [here, Math.min(here + 1, items.length - 1), room > 0 ? Math.min(1, scrollY / room) : 0];
+  var spots = []; // phones: where the strip rests for each screen
+
+  // amount: 0 is small, 1 is large. Desktop scales the word, so scrolling never
+  // re-lays out text; on phones its neighbours must make room, so the size is real.
+  function grow(a, amount) {
+    a.style.fontSize = phone.matches ? 14 + 16 * amount + "px" : "";
+    a.firstElementChild.style.transform = phone.matches ? "" : "scale(" + (14 + 22 * amount) / 36 + ")";
   }
   function update() {
-    var p = position(), a = p[0], b = p[1], f = p[2], phone = innerWidth <= 720;
-    var near = function (k, at) { return Math.max(0, 1 - Math.abs(k - at) / (phone ? 1.6 : 2.2)); };
-    items.forEach(function (el, k) {
-      var size = 14 + (phone ? 16 : 26) * ((1 - f) * near(k, a) + f * near(k, b));
-      // Desktop: scale a 40px word (style.css, #menu.grow), so no re-layout.
-      // Phones: the strip's word widths must change, so the size is real.
-      el.style.fontSize = phone ? size + "px" : "";
-      el.style.transform = phone ? "" : "scale(" + size / 40 + ")";
+    var last = sections.length - 1;
+    var t = Math.max(0, Math.min(last, (scrollY - sections[0].offsetTop) / sections[0].offsetHeight));
+    var i = Math.floor(t), j = Math.min(i + 1, last), f = t - i;
+    f = f * f * (3 - 2 * f); // rest on each screen, change between them
+    items.forEach(function (a) {
+      grow(a, (a === words[i] ? 1 - f : 0) + (a === words[j] ? f : 0));
     });
-    if (!phone) return;
-    // Where the strip sits for item k: its word centred, clamped to the ends.
-    // Items near the end all clamp to the far edge, so take the furthest of
-    // any earlier item too: the strip then never slides back while you scroll down.
-    var room = menu.scrollWidth - menu.clientWidth;
-    var spot = function (k) {
-      var x = 0;
-      for (var j = 0; j <= k; j++) {
-        x = Math.max(x, Math.min(room, items[j].offsetLeft + items[j].offsetWidth / 2 - menu.clientWidth / 2));
-      }
-      return x;
-    };
-    menu.scrollLeft = (1 - f) * spot(a) + f * spot(b);
+    if (phone.matches) menu.scrollLeft = (1 - f) * spots[i] + f * spots[j];
   }
-  if (!screens.length && here < 0) return;
-  // Browsers already fire scroll once per frame; deferring to
-  // requestAnimationFrame would only make the menu trail the page by a frame.
+  // Measure each resting position once, so the strip glides straight between them.
+  function measure() {
+    spots = words.map(function (word) {
+      items.forEach(function (a) { grow(a, a === word ? 1 : 0); });
+      return word && phone.matches ? centre(word) : 0;
+    });
+    // Near the end every spot is the far edge, which moves with the word's
+    // width; never let one sit left of the one before.
+    spots.forEach(function (x, k) { if (k) spots[k] = Math.max(x, spots[k - 1]); });
+    update();
+  }
   menu.classList.add("grow");
   addEventListener("scroll", update, { passive: true });
-  addEventListener("resize", update);
-  update();
+  addEventListener("resize", measure);
+  measure();
 })();
