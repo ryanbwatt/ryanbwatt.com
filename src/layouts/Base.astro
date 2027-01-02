@@ -123,10 +123,10 @@ const jsonLd = JSON.stringify(
   </head>
   <body class={home ? "home" : photo ? "full-bleed" : undefined}>
     <nav id="menu" aria-label="Pages">
-      {!home && <a href="/">Home</a>}
+      {!home && <a href="/"><span>Home</span></a>}
       {nav.map((item) => (
         <a href={item.href} aria-current={(as ?? current) === item.href ? "page" : undefined}>
-          {item.title}
+          <span>{item.title}</span>
         </a>
       ))}
     </nav>

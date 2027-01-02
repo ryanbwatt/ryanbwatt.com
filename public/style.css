@@ -16,9 +16,9 @@ a {
   color: #000;
 }
 
-/* Menu. A vertical list in the right-hand third, on every page. Its text grows
-   with the scroll (public/menu.js); with no script, the page you are on is the
-   large one. */
+/* Menu. A vertical list in the right-hand third, on every page. One word is
+   large: the page you are on. On the homepage public/menu.js moves it with the
+   scroll. */
 
 #menu {
   position: fixed;
@@ -34,8 +34,8 @@ a {
   line-height: 1.15;
 }
 
-/* Each item keeps a fixed 34px slot and its text grows inside it, so as
-   menu.js resizes the words nothing below them moves. */
+/* Each item is a fixed 34px row, all of it clickable, and the word inside
+   changes size, so nothing else moves. */
 #menu a {
   display: block;
   height: 34px;
@@ -45,23 +45,35 @@ a {
   text-decoration: none;
 }
 
-#menu a:hover {
+#menu span {
+  display: inline-block;
+}
+
+#menu a:hover span {
   text-decoration: underline;
-  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 #menu a[aria-current="page"] {
   font-size: 36px;
 }
 
-/* With the script on, every word is set at the largest size and scaled down
-   with a transform, so the scroll only repaints and never re-lays out the
-   text. Scaling down, not up, keeps the glyphs sharp. */
+/* Homepage: every word is set at the largest size and scaled down, which keeps
+   the scroll smooth and the letters sharp. */
 @media (min-width: 721px) {
   #menu.grow a {
-    font-size: 40px;
+    font-size: 36px;
+  }
+
+  #menu.grow span {
     transform-origin: 0 50%;
     will-change: transform;
+  }
+
+  /* The underline is scaled with the word, so draw it thicker to match. */
+  #menu.grow a:hover span {
+    text-decoration-thickness: 2px;
   }
 }
 
@@ -393,27 +405,32 @@ body.agent {
     line-height: 24px;
   }
 
-  /* A strip pinned to the top. menu.js grows the current word and slides it
-     to the middle; it can also be swiped. */
+  /* A strip pinned to the top, with the large word in the middle (menu.js). It
+     can also be swiped. */
   #menu {
     position: sticky;
     top: 0;
     left: 0;
     width: auto;
-    height: 64px;
-    box-sizing: border-box;
-    padding: 0 24px 12px;
+    padding: 0 15px;
     background: #fff;
     flex-direction: row;
-    align-items: last baseline; /* words sit on one line at the bottom, so the strip never changes height */
-    gap: 0 18px;
     overflow-x: auto;
     scrollbar-width: none;
   }
 
+  /* Links fill the strip's height, so they are easy to tap. */
   #menu a {
-    height: auto;
+    height: 64px;
+    padding: 0 9px;
     line-height: 1.15;
+  }
+
+  /* An invisible 44px post: words of any size stand on the line at its foot. */
+  #menu a::before {
+    content: "";
+    display: inline-block;
+    height: 44px;
   }
 
   #menu::-webkit-scrollbar {
