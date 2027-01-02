@@ -275,9 +275,13 @@ nav link (in `src/layouts/Base.astro`); otherwise nothing for it goes in
 
 ### The daily run
 
-A Claude scheduled task, "Clinton Hill listings", at 06:30
-America/New_York. `CH_INGEST_TOKEN` is in its environment, never in the
-prompt, the repository or a log. The prompt:
+A Claude scheduled task, "Clinton Hill listings", weekdays at about 10 AM
+America/New_York (since Jan 2027). It runs in the "2br Search" cloud
+environment, which holds `CH_INGEST_TOKEN` (never in the prompt, the
+repository or a log), and reads StreetEasy, Zillow, RentHop and Corcoran
+through Claude in Chrome on Ryan's Mac, since those sites block cloud
+requests. The page's stale warning allows 74 hours over the weekend and 26
+on other days. The core of the prompt:
 
 ```
 Find two-bedroom rentals in Clinton Hill, Fort Greene and Brooklyn Heights,
@@ -320,7 +324,8 @@ rentals/ingest.js).
 ### Sunday check
 
 The web manager reports `/clinton-hill` as Broken unless the latest run
-(`/clinton-hill/api/listings`, `run.id`) is under 26 hours old with at least
+(`/clinton-hill/api/listings`, `run.id`) is under 74 hours old (Friday's run
+covers the weekend) with at least
 2 of 5 sources `ok`, and at least half of active listings have a location and
 a photo.
 

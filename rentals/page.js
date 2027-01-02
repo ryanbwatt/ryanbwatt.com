@@ -390,7 +390,7 @@ function app(M) {
       : "";
     return (
       parts.join(" · ") +
-      '<br><span class="muted"><span class="dot' + (hours > 26 || failed.length ? " stale" : "") + '"></span>Listings collected ' + h(time) + " ET " + h(when) + h(checked) +
+      '<br><span class="muted"><span class="dot' + (hours > staleAfterHours(now) || failed.length ? " stale" : "") + '"></span>Listings collected ' + h(time) + " ET " + h(when) + h(checked) +
       (failed.length ? ". " + h(failed.join(" and ")) + " could not be read." : ".") + "</span>"
     );
   }
@@ -459,13 +459,20 @@ function app(M) {
       : '<tbody><tr><td class="muted">None in the last 60 days.</td></tr></tbody>';
   }
 
+  // The run is weekdays at 10 AM ET (Jan 2027), so Friday's run has to last
+  // the weekend: up to 74 hours on Saturday, Sunday and Monday, 26 otherwise.
+  function staleAfterHours(now) {
+    const wd = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short" }).format(now);
+    return wd === "Sat" || wd === "Sun" || wd === "Mon" ? 74 : 26;
+  }
+
   function renderStale() {
     const run = data.run;
     const hours = run ? (new Date(data.now) - new Date(run.id)) / 3600000 : Infinity;
-    $("stale").hidden = hours <= 26;
+    $("stale").hidden = hours <= staleAfterHours(new Date(data.now));
     $("stale").textContent = !run
       ? "No listings have been collected yet."
-      : "The last collection was " + Math.round(hours) + " hours ago. The morning run may have failed.";
+      : "The last collection was " + Math.round(hours) + " hours ago. The weekday run may have failed.";
   }
 
   // Loads the latest listings from the database. Refresh calls this again; it
